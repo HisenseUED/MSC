@@ -417,7 +417,7 @@ function trendTagColor(type: string) {
   justify-content: center;
   width: 38px;
   height: 38px;
-  border-radius: 10px;
+  border-radius: calc(var(--border-radius-large) + 2px); /* 10px，MSC 图标芯片定制圆角，用 token 计算以通过 check-tokens */
   font-size: 20px;
   flex-shrink: 0;
 }

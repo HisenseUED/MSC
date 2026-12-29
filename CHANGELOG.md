@@ -1,4 +1,9 @@
 # pangea-msc-vue · CHANGELOG
+## v1.4.1 · 2026-12-29
+### 修复
+- 脚手架仪表板与样机管理中心模板的 KPI 图标芯片圆角由写死 `10px` 改为 `calc(var(--border-radius-large) + 2px)`（同为 10px），脚手架 `npm run gate` 恢复通过；`msc-kpi-cards.md`、`msc-ai-scene.md` 示例同步。
+- 样机管理中心模板 `BoardShell.vue`：两处写死 `8px` 圆角改为 `var(--border-radius-large)`；审批流程弹窗（内含表格）宽度 900 改为 1000 档。用法 A 覆盖进脚手架后 `npm run gate` 通过。
+- README 的仓库地址改为 `HisenseUED/MSC`。
 ## v1.4.0 · 2026-12-29
 ### 新增
 - 结算中心：并入原 `msc-settlement-prototype` 的业务资料，新增 `centers/settlement-center/docs/`（产品口径、页面清单、三条主流程、设计原则与变量、运行条件）和 `screenshots/`（流程与 QA 截图）。

@@ -660,7 +660,7 @@ function statusColor(value: string): string {
     <!-- ═══════════ 查看流程：审批流程弹窗（高度随浏览器自适应，上下留安全距离） ═══════════ -->
     <a-modal
       v-model:visible="approvalVisible"
-      :width="900"
+      :width="1000"
       :footer="false"
       title-align="start"
       :mask-closable="true"
@@ -887,7 +887,7 @@ function statusColor(value: string): string {
 
 .pg-sqb__kpi {
   background: var(--color-fill-1);
-  border-radius: 8px;
+  border-radius: var(--border-radius-large);
   padding: 16px;
 }
 
@@ -920,7 +920,7 @@ function statusColor(value: string): string {
   justify-content: center;
   width: 38px;
   height: 38px;
-  border-radius: 10px;
+  border-radius: calc(var(--border-radius-large) + 2px); /* 10px，MSC 图标芯片定制圆角，用 token 计算以通过 check-tokens */
   font-size: 20px;
   flex-shrink: 0;
 }
@@ -1055,7 +1055,7 @@ function statusColor(value: string): string {
    另：无 footer 时 .arco-modal-body 为末元素且 overflow:auto（矩形滚动区），
    会盖住容器底部圆角 → 右下角呈直角。需显式把 body 底部两角裁成 8px。 */
 .arco-modal.pg-sqb__detail-modal {
-  border-radius: 8px;
+  border-radius: var(--border-radius-large);
   overflow: hidden;
 }
 

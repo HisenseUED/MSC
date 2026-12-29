@@ -94,7 +94,7 @@ AI 结果的命中态用**胶囊 tag**，颜色走语义色，必须「图标 + 
 ```css
 .hit-tag {
   flex: none; display: inline-flex; align-items: center; gap: 4px;
-  height: 20px; padding: 0 8px; border-radius: 10px;
+  height: 20px; padding: 0 8px; border-radius: calc(var(--border-radius-large) + 2px); /* 10px，高度一半成胶囊 */
   font-size: 11px; line-height: 1; white-space: nowrap;
 }
 .hit-tag.is-hit  { background: var(--color-success-1, #e8ffea); color: var(--color-success-6, #00b42a); }

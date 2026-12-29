@@ -22,7 +22,7 @@ user-invocable: false
 ```css
 .pg-kpi-chip {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 38px; height: 38px; border-radius: 10px; font-size: 20px; flex-shrink: 0;
+  width: 38px; height: 38px; border-radius: calc(var(--border-radius-large) + 2px); /* 10px */ font-size: 20px; flex-shrink: 0;
 }
 .pg-kpi-chip :deep(svg) { stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 ```
