@@ -1,0 +1,11 @@
+<svg width="52" height="36" viewBox="0 0 52 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 认购弹窗标题装饰：左上角大引号，粉色自上而下淡出 -->
+  <defs>
+    <linearGradient id="q" x1="26" y1="0" x2="26" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF9C9C" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#FFD0D0" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M2 25C2 14 8 6 18 1L20.5 4.5C15 8 12.5 12 12 16.5C17 16.8 21 20.3 21 25.2C21 30.4 17 34 11.6 34C6 34 2 30.6 2 25Z" fill="url(#q)"/>
+  <path d="M28 25C28 14 34 6 44 1L46.5 4.5C41 8 38.5 12 38 16.5C43 16.8 47 20.3 47 25.2C47 30.4 43 34 37.6 34C32 34 28 30.6 28 25Z" fill="url(#q)"/>
+</svg>

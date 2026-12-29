@@ -1,0 +1,1014 @@
+[
+ {
+  "region": "中国区",
+  "code": "CN",
+  "countries": [
+   {
+    "name": "中国",
+    "code": "CN",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/cn/zh",
+      "l": "简体中文"
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "赵欣怡"
+      ],
+      "emails": [
+       "contact01@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "赵欣怡|contact01@example.com"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "region": "北美大区",
+  "code": "NAM",
+  "countries": [
+   {
+    "name": "美国",
+    "code": "US",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/us/en",
+      "l": "英语"
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "Alex Dawson"
+      ],
+      "emails": [
+       "contact02@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "Alex Dawson|contact02@example.com"
+     },
+     {
+      "names": [
+       "Brian Keller"
+      ],
+      "emails": [
+       "contact03@example.com"
+      ],
+      "role": "代理/供应商",
+      "key": "Brian Keller|contact03@example.com"
+     }
+    ]
+   },
+   {
+    "name": "加拿大",
+    "code": "CA",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/ca/en",
+      "l": "英语"
+     },
+     {
+      "u": "https://www.hisense.com/ca/fr",
+      "l": "法语"
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "Chloe Reed"
+      ],
+      "emails": [
+       "contact04@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "Chloe Reed|contact04@example.com"
+     }
+    ]
+   },
+   {
+    "name": "墨西哥",
+    "code": "MX",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/mx/es",
+      "l": "西班牙语"
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "Daniel Zimmer"
+      ],
+      "emails": [
+       "contact05@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "Daniel Zimmer|contact05@example.com"
+     },
+     {
+      "names": [
+       "Emma Gray"
+      ],
+      "emails": [
+       "contact06@example.com"
+      ],
+      "role": "代理/供应商",
+      "key": "Emma Gray|contact06@example.com"
+     },
+     {
+      "names": [
+       "墨西哥Agency"
+      ],
+      "emails": [
+       "contact07@example.com"
+      ],
+      "role": "代理/供应商",
+      "key": "墨西哥Agency|contact07@example.com"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "region": "中南美大区",
+  "code": "LATAM",
+  "countries": [
+   {
+    "name": "大区共享",
+    "code": "LATAM",
+    "sites": [
+     {
+      "u": "中南美全站",
+      "l": ""
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "钱梓涵（孙明轩 Joel）"
+      ],
+      "emails": [
+       "contact08@example.com"
+      ],
+      "role": "大区总负责人",
+      "key": "钱梓涵（孙明轩 Joel）|contact08@example.com"
+     }
+    ]
+   },
+   {
+    "name": "巴西",
+    "code": "BR",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/br/pt",
+      "l": "葡萄牙语"
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "Felix Nash"
+      ],
+      "emails": [
+       "contact09@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "Felix Nash|contact09@example.com"
+     },
+     {
+      "names": [
+       "Grace West"
+      ],
+      "emails": [
+       "contact10@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "Grace West|contact10@example.com"
+     },
+     {
+      "names": [
+       "Henry Ellis"
+      ],
+      "emails": [
+       "contact11@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "Henry Ellis|contact11@example.com"
+     }
+    ]
+   },
+   {
+    "name": "巴拿马",
+    "code": "PA",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/pa/es",
+      "l": "西班牙语"
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "Isla Lowe"
+      ],
+      "emails": [
+       "contact12@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "Isla Lowe|contact12@example.com"
+     }
+    ]
+   },
+   {
+    "name": "危地马拉",
+    "code": "GT",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/gt/es",
+      "l": "西班牙语"
+     }
+    ],
+    "contacts": []
+   },
+   {
+    "name": "萨尔瓦多",
+    "code": "SV",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/sv/es",
+      "l": "西班牙语"
+     }
+    ],
+    "contacts": []
+   },
+   {
+    "name": "洪都拉斯",
+    "code": "HN",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/hn/es",
+      "l": "西班牙语"
+     }
+    ],
+    "contacts": []
+   },
+   {
+    "name": "多米尼加",
+    "code": "DO",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/do/es",
+      "l": "西班牙语"
+     }
+    ],
+    "contacts": []
+   },
+   {
+    "name": "哥斯达黎加",
+    "code": "CR",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/cr/es",
+      "l": "西班牙语"
+     }
+    ],
+    "contacts": []
+   },
+   {
+    "name": "尼加拉瓜",
+    "code": "NI",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/ni/es",
+      "l": "西班牙语"
+     }
+    ],
+    "contacts": []
+   },
+   {
+    "name": "阿根廷",
+    "code": "AR",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/ar/es",
+      "l": "西班牙语"
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "Jason Stone"
+      ],
+      "emails": [
+       "contact13@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "Jason Stone|contact13@example.com"
+     },
+     {
+      "names": [
+       "阿根廷市场部公共邮箱"
+      ],
+      "emails": [
+       "contact14@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "阿根廷市场部公共邮箱|contact14@example.com"
+     },
+     {
+      "names": [
+       "Karen Archer"
+      ],
+      "emails": [
+       "contact15@example.com"
+      ],
+      "role": "代理/供应商",
+      "key": "Karen Archer|contact15@example.com"
+     }
+    ]
+   },
+   {
+    "name": "哥伦比亚",
+    "code": "CO",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/co/es",
+      "l": "西班牙语"
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "Leo Hart"
+      ],
+      "emails": [
+       "contact16@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "Leo Hart|contact16@example.com"
+     }
+    ]
+   },
+   {
+    "name": "智利",
+    "code": "CL",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/cl/es",
+      "l": "西班牙语"
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "Maya Osborne"
+      ],
+      "emails": [
+       "contact17@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "Maya Osborne|contact17@example.com"
+     },
+     {
+      "names": [
+       "Noah York"
+      ],
+      "emails": [
+       "contact18@example.com"
+      ],
+      "role": "代理/供应商",
+      "key": "Noah York|contact18@example.com"
+     },
+     {
+      "names": [
+       "Olivia Fischer"
+      ],
+      "emails": [
+       "contact19@example.com"
+      ],
+      "role": "板块负责人",
+      "key": "Olivia Fischer|contact19@example.com"
+     }
+    ]
+   },
+   {
+    "name": "秘鲁",
+    "code": "PE",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/pe/es",
+      "l": "西班牙语"
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "Paul Mason"
+      ],
+      "emails": [
+       "contact20@example.com"
+      ],
+      "role": "板块负责人",
+      "key": "Paul Mason|contact20@example.com"
+     },
+     {
+      "names": [
+       "Bruno"
+      ],
+      "emails": [
+       "contact21@example.com"
+      ],
+      "role": "代理/供应商",
+      "key": "Bruno|contact21@example.com"
+     },
+     {
+      "names": [
+       "Hector"
+      ],
+      "emails": [
+       "contact22@example.com"
+      ],
+      "role": "代理/供应商",
+      "key": "Hector|contact22@example.com"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "region": "中东非大区",
+  "code": "MEA",
+  "countries": [
+   {
+    "name": "大区共享",
+    "code": "MEA",
+    "sites": [
+     {
+      "u": "中东非全站",
+      "l": ""
+     },
+     {
+      "u": "中东非全站",
+      "l": ""
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "孙浩然"
+      ],
+      "emails": [
+       "contact23@example.com"
+      ],
+      "role": "大区总负责人",
+      "key": "孙浩然|contact23@example.com"
+     },
+     {
+      "names": [
+       "李子轩"
+      ],
+      "emails": [
+       "contact24@example.com"
+      ],
+      "role": "大区总负责人",
+      "key": "李子轩|contact24@example.com"
+     }
+    ]
+   },
+   {
+    "name": "阿尔及利亚",
+    "code": "DZ",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/dz/en",
+      "l": "英语"
+     },
+     {
+      "u": "https://www.hisense.com/dz/fr",
+      "l": "法语"
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "周雨桐（Quinn Turner）"
+      ],
+      "emails": [
+       "contact25@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "周雨桐（Quinn Turner）|contact25@example.com"
+     }
+    ]
+   },
+   {
+    "name": "摩洛哥",
+    "code": "MA",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/ma/en",
+      "l": "英语"
+     },
+     {
+      "u": "https://www.hisense.com/ma/fr",
+      "l": "法语"
+     }
+    ],
+    "contacts": []
+   },
+   {
+    "name": "突尼斯",
+    "code": "TN",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/tn/en",
+      "l": "英语"
+     },
+     {
+      "u": "https://www.hisense.com/tn/fr",
+      "l": "法语"
+     }
+    ],
+    "contacts": []
+   },
+   {
+    "name": "埃及",
+    "code": "EG",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/eg/en",
+      "l": "英语"
+     },
+     {
+      "u": "https://www.hisense.com/eg/ar",
+      "l": "阿拉伯语"
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "Ruby Blake"
+      ],
+      "emails": [
+       "contact26@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "Ruby Blake|contact26@example.com"
+     }
+    ]
+   },
+   {
+    "name": "坦桑尼亚",
+    "code": "TZ",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/tz/en",
+      "l": "英语"
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "Sam Ingram/吴若曦",
+       "Tina Price/郑明哲（南非DTC）"
+      ],
+      "emails": [
+       "contact27@example.com",
+       "contact28@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "Sam Ingram/吴若曦 / Tina Price/郑明哲（南非DTC）|contact27@example.com / contact28@example.com"
+     }
+    ]
+   },
+   {
+    "name": "赞比亚",
+    "code": "ZM",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/zm/en",
+      "l": "英语"
+     }
+    ],
+    "contacts": []
+   },
+   {
+    "name": "莫桑比克",
+    "code": "MZ",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/mz/pt",
+      "l": "英语"
+     }
+    ],
+    "contacts": []
+   },
+   {
+    "name": "博茨瓦纳",
+    "code": "BW",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/bw/en",
+      "l": "英语"
+     }
+    ],
+    "contacts": []
+   },
+   {
+    "name": "毛里求斯",
+    "code": "MU",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/mu/en",
+      "l": "英语"
+     },
+     {
+      "u": "https://www.hisense.com/mu/fr",
+      "l": "法语"
+     }
+    ],
+    "contacts": []
+   },
+   {
+    "name": "纳米比亚",
+    "code": "NA",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/na/en",
+      "l": "英语"
+     }
+    ],
+    "contacts": []
+   },
+   {
+    "name": "南非",
+    "code": "ZA",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/za/en",
+      "l": "英语"
+     }
+    ],
+    "contacts": []
+   },
+   {
+    "name": "迪拜",
+    "code": "AE",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/ae/en",
+      "l": "英语"
+     },
+     {
+      "u": "https://www.hisense.com/ae/ar",
+      "l": "阿拉伯语"
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "Samuel"
+      ],
+      "emails": [
+       "contact29@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "Samuel|contact29@example.com"
+     },
+     {
+      "names": [
+       "迪拜Agency"
+      ],
+      "emails": [
+       "contact30@example.com"
+      ],
+      "role": "板块负责人",
+      "key": "迪拜Agency|contact30@example.com"
+     },
+     {
+      "names": [
+       "迪拜Agency"
+      ],
+      "emails": [
+       "contact31@example.com"
+      ],
+      "role": "板块负责人",
+      "key": "迪拜Agency|contact31@example.com"
+     }
+    ]
+   },
+   {
+    "name": "沙特",
+    "code": "SA",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/sa/en",
+      "l": "英语"
+     },
+     {
+      "u": "https://www.hisense.com/sa/ar",
+      "l": "阿拉伯语"
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "Tomas"
+      ],
+      "emails": [
+       "contact32@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "Tomas|contact32@example.com"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "region": "印度",
+  "code": "IN",
+  "countries": [
+   {
+    "name": "印度",
+    "code": "IN",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/in/en",
+      "l": "英语"
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "王思远（Victor Abbott）"
+      ],
+      "emails": [
+       "contact33@example.com"
+      ],
+      "role": "大区总负责人",
+      "key": "王思远（Victor Abbott）|contact33@example.com"
+     },
+     {
+      "names": [
+       "Adit.Rao"
+      ],
+      "emails": [
+       "contact34@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "Adit.Rao|contact34@example.com"
+     },
+     {
+      "names": [
+       "Rohan.mehta"
+      ],
+      "emails": [
+       "contact35@example.com"
+      ],
+      "role": "板块负责人",
+      "key": "Rohan.mehta|contact35@example.com"
+     },
+     {
+      "names": [
+       "kiran.das"
+      ],
+      "emails": [
+       "contact36@example.com"
+      ],
+      "role": "代理/供应商",
+      "key": "kiran.das|contact36@example.com"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "region": "亚太大区",
+  "code": "APAC",
+  "countries": [
+   {
+    "name": "中国台湾",
+    "code": "TW",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/tw/zh-tw",
+      "l": "繁体中文"
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "冯嘉怡（Pepper）"
+      ],
+      "emails": [
+       "contact37@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "冯嘉怡（Pepper）|contact37@example.com"
+     },
+     {
+      "names": [
+       "陈俊杰（Wendy Grant）"
+      ],
+      "emails": [
+       "contact38@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "陈俊杰（Wendy Grant）|contact38@example.com"
+     }
+    ]
+   },
+   {
+    "name": "韩国",
+    "code": "KR",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/kr/ko",
+      "l": "韩语"
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "褚晓彤"
+      ],
+      "emails": [
+       "contact39@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "褚晓彤|contact39@example.com"
+     },
+     {
+      "names": [
+       "陈俊杰（Wendy Grant）"
+      ],
+      "emails": [
+       "contact38@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "陈俊杰（Wendy Grant）|contact38@example.com"
+     }
+    ]
+   },
+   {
+    "name": "巴基斯坦",
+    "code": "PK",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/pk/en",
+      "l": "英语"
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "卫雅静（Xavier Nolan）"
+      ],
+      "emails": [
+       "contact40@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "卫雅静（Xavier Nolan）|contact40@example.com"
+     },
+     {
+      "names": [
+       "陈俊杰（Wendy Grant）"
+      ],
+      "emails": [
+       "contact38@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "陈俊杰（Wendy Grant）|contact38@example.com"
+     }
+    ]
+   },
+   {
+    "name": "斯里兰卡",
+    "code": "LK",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/lk/en",
+      "l": "英语"
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "蒋天佑/Yara Upton"
+      ],
+      "emails": [
+       "contact41@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "蒋天佑/Yara Upton|contact41@example.com"
+     },
+     {
+      "names": [
+       "陈俊杰（Wendy Grant）"
+      ],
+      "emails": [
+       "contact38@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "陈俊杰（Wendy Grant）|contact38@example.com"
+     }
+    ]
+   },
+   {
+    "name": "日本",
+    "code": "JP",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/jp/ja",
+      "l": "日语"
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "沈欣妍"
+      ],
+      "emails": [
+       "contact42@example.com"
+      ],
+      "role": "板块负责人",
+      "key": "沈欣妍|contact42@example.com"
+     },
+     {
+      "names": [
+       "韩泽宇"
+      ],
+      "emails": [
+       "contact43@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "韩泽宇|contact43@example.com"
+     },
+     {
+      "names": [
+       "t.sato"
+      ],
+      "emails": [
+       "contact44@example.com"
+      ],
+      "role": "板块负责人",
+      "key": "t.sato|contact44@example.com"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "region": "东盟大区",
+  "code": "ASEAN",
+  "countries": [
+   {
+    "name": "泰国",
+    "code": "TH",
+    "sites": [
+     {
+      "u": "https://www.hisense.com/th/th",
+      "l": "泰语"
+     }
+    ],
+    "contacts": [
+     {
+      "names": [
+       "杨可馨（Elsa）"
+      ],
+      "emails": [
+       "contact45@example.com"
+      ],
+      "role": "大区总负责人",
+      "key": "杨可馨（Elsa）|contact45@example.com"
+     },
+     {
+      "names": [
+       "Narin.k(TUA)"
+      ],
+      "emails": [
+       "contact46@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "Narin.k(TUA)|contact46@example.com"
+     },
+     {
+      "names": [
+       "Elena"
+      ],
+      "emails": [
+       "contact47@example.com"
+      ],
+      "role": "站点总负责人",
+      "key": "Elena|contact47@example.com"
+     }
+    ]
+   }
+  ]
+ }
+]

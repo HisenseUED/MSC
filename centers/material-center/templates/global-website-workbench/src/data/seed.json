@@ -1,0 +1,2571 @@
+{
+ "COUNTRIES": [
+  {
+   "c": "US",
+   "n": "美国",
+   "r": "中南美",
+   "m": "迈克尔·布朗",
+   "e": "contact48@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense-usa.com",
+     "l": "英文"
+    },
+    {
+     "u": "https://www.hisense.com/en-us",
+     "l": "英文"
+    }
+   ]
+  },
+  {
+   "c": "CA",
+   "n": "加拿大",
+   "r": "中南美",
+   "m": "艾米丽·戴维斯",
+   "e": "contact49@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense-canada.com",
+     "l": "英文"
+    },
+    {
+     "u": "https://www.hisense-canada.com/fr",
+     "l": "法文"
+    }
+   ]
+  },
+  {
+   "c": "MX",
+   "n": "墨西哥",
+   "r": "中南美",
+   "m": "索菲亚·埃尔南德斯",
+   "e": "contact50@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.com.mx",
+     "l": "西班牙文"
+    }
+   ]
+  },
+  {
+   "c": "BR",
+   "n": "巴西",
+   "r": "中南美",
+   "m": "卢卡斯·席尔瓦",
+   "e": "contact51@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.com.br",
+     "l": "葡萄牙文"
+    }
+   ]
+  },
+  {
+   "c": "AR",
+   "n": "阿根廷",
+   "r": "中南美",
+   "m": "马丁·洛佩斯",
+   "e": "contact52@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.com.ar",
+     "l": "西班牙文"
+    }
+   ]
+  },
+  {
+   "c": "CL",
+   "n": "智利",
+   "r": "中南美",
+   "m": "瓦伦蒂娜·罗哈斯",
+   "e": "contact53@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.cl",
+     "l": "西班牙文"
+    }
+   ]
+  },
+  {
+   "c": "CO",
+   "n": "哥伦比亚",
+   "r": "中南美",
+   "m": "安德烈斯·戈麦斯",
+   "e": "contact54@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.com.co",
+     "l": "西班牙文"
+    }
+   ]
+  },
+  {
+   "c": "PE",
+   "n": "秘鲁",
+   "r": "中南美",
+   "m": "迭戈·巴尔加斯",
+   "e": "contact55@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.com.pe",
+     "l": "西班牙文"
+    }
+   ]
+  },
+  {
+   "c": "EC",
+   "n": "厄瓜多尔",
+   "r": "中南美",
+   "m": "卡米拉·托雷斯",
+   "e": "contact56@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.com.ec",
+     "l": "西班牙文"
+    }
+   ]
+  },
+  {
+   "c": "CR",
+   "n": "哥斯达黎加",
+   "r": "中南美",
+   "m": "何塞·拉米雷斯",
+   "e": "contact57@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.co.cr",
+     "l": "西班牙文"
+    }
+   ]
+  },
+  {
+   "c": "EG",
+   "n": "埃及",
+   "r": "中东非",
+   "m": "艾曼·巴克里",
+   "e": "contact58@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.com/eg/ar",
+     "l": "阿拉伯文"
+    },
+    {
+     "u": "https://www.hisense.com/eg/en",
+     "l": "英文"
+    }
+   ]
+  },
+  {
+   "c": "SA",
+   "n": "沙特阿拉伯",
+   "r": "中东非",
+   "m": "艾曼·巴克里",
+   "e": "contact58@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.com/sa/en",
+     "l": "英文"
+    },
+    {
+     "u": "https://www.hisense.com/sa/ar",
+     "l": "阿拉伯文"
+    }
+   ]
+  },
+  {
+   "c": "AE",
+   "n": "阿联酋",
+   "r": "中东非",
+   "m": "艾曼·巴克里",
+   "e": "contact58@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.com/ae/en",
+     "l": "英文"
+    }
+   ]
+  },
+  {
+   "c": "MA",
+   "n": "摩洛哥",
+   "r": "中东非",
+   "m": "周雨桐",
+   "e": "contact25@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.com/ma/en",
+     "l": "英文"
+    },
+    {
+     "u": "https://www.hisense.com/ma/ar",
+     "l": "阿拉伯文"
+    }
+   ]
+  },
+  {
+   "c": "TN",
+   "n": "突尼斯",
+   "r": "中东非",
+   "m": "周雨桐",
+   "e": "contact25@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.com/tn/en",
+     "l": "英文"
+    }
+   ]
+  },
+  {
+   "c": "DZ",
+   "n": "阿尔及利亚",
+   "r": "中东非",
+   "m": "周雨桐",
+   "e": "contact25@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.com/dz/en",
+     "l": "英文"
+    }
+   ]
+  },
+  {
+   "c": "ZA",
+   "n": "南非",
+   "r": "中东非",
+   "m": "万杰婷",
+   "e": "contact27@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.co.za",
+     "l": "英文"
+    }
+   ]
+  },
+  {
+   "c": "ZM",
+   "n": "赞比亚",
+   "r": "中东非",
+   "m": "万杰婷",
+   "e": "contact27@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.com/zm/en",
+     "l": "英文"
+    }
+   ]
+  },
+  {
+   "c": "NG",
+   "n": "尼日利亚",
+   "r": "中东非",
+   "m": "万杰婷",
+   "e": "contact27@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.com.ng",
+     "l": "英文"
+    }
+   ]
+  },
+  {
+   "c": "KE",
+   "n": "肯尼亚",
+   "r": "中东非",
+   "m": "万杰婷",
+   "e": "contact27@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.co.ke",
+     "l": "英文"
+    }
+   ]
+  },
+  {
+   "c": "HK",
+   "n": "中国香港",
+   "r": "亚洲",
+   "m": "陈嘉明",
+   "e": "contact59@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.com.hk",
+     "l": "繁体中文"
+    }
+   ]
+  },
+  {
+   "c": "TW",
+   "n": "中国台湾",
+   "r": "亚洲",
+   "m": "王志豪",
+   "e": "contact60@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.com.tw",
+     "l": "繁体中文"
+    }
+   ]
+  },
+  {
+   "c": "SG",
+   "n": "新加坡",
+   "r": "亚洲",
+   "m": "林伟强",
+   "e": "contact61@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.com.sg",
+     "l": "英文"
+    },
+    {
+     "u": "https://www.hisense.com.sg/zh",
+     "l": "简体中文"
+    }
+   ]
+  },
+  {
+   "c": "MY",
+   "n": "马来西亚",
+   "r": "亚洲",
+   "m": "林伟强",
+   "e": "contact61@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.com.my",
+     "l": "英文"
+    },
+    {
+     "u": "https://www.hisense.com.my/zh",
+     "l": "简体中文"
+    }
+   ]
+  },
+  {
+   "c": "TH",
+   "n": "泰国",
+   "r": "亚洲",
+   "m": "颂帕善",
+   "e": "contact62@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.co.th",
+     "l": "泰文"
+    }
+   ]
+  },
+  {
+   "c": "VN",
+   "n": "越南",
+   "r": "亚洲",
+   "m": "阮文清",
+   "e": "contact63@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.com.vn",
+     "l": "越南文"
+    }
+   ]
+  },
+  {
+   "c": "ID",
+   "n": "印尼",
+   "r": "亚洲",
+   "m": "阿迪·普拉塔玛",
+   "e": "contact64@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.co.id",
+     "l": "印尼文"
+    }
+   ]
+  },
+  {
+   "c": "PH",
+   "n": "菲律宾",
+   "r": "亚洲",
+   "m": "阿迪·普拉塔玛",
+   "e": "contact64@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.com.ph",
+     "l": "英文"
+    }
+   ]
+  },
+  {
+   "c": "JP",
+   "n": "日本",
+   "r": "亚洲",
+   "m": "田中健太",
+   "e": "contact65@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.co.jp",
+     "l": "日文"
+    }
+   ]
+  },
+  {
+   "c": "KR",
+   "n": "韩国",
+   "r": "亚洲",
+   "m": "金秀贤",
+   "e": "contact66@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.co.kr",
+     "l": "韩文"
+    }
+   ]
+  },
+  {
+   "c": "IN",
+   "n": "印度",
+   "r": "印度",
+   "m": "桑卡尔·库马尔",
+   "e": "contact32@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.com/in/en",
+     "l": "英文"
+    }
+   ]
+  },
+  {
+   "c": "LK",
+   "n": "斯里兰卡",
+   "r": "印度",
+   "m": "桑卡尔·库马尔",
+   "e": "contact32@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.com/lk/en",
+     "l": "英文"
+    }
+   ]
+  },
+  {
+   "c": "PK",
+   "n": "巴基斯坦",
+   "r": "印度",
+   "m": "阿米特·夏尔马",
+   "e": "contact67@example.com",
+   "s": [
+    {
+     "u": "https://www.hisensepakistan.com",
+     "l": "英文"
+    }
+   ]
+  },
+  {
+   "c": "BD",
+   "n": "孟加拉国",
+   "r": "印度",
+   "m": "阿米特·夏尔马",
+   "e": "contact67@example.com",
+   "s": [
+    {
+     "u": "https://www.hisense.com/bd/en",
+     "l": "英文"
+    }
+   ]
+  }
+ ],
+ "t1s": [
+  {
+   "id": "GD-US-001",
+   "parentId": "GD-US-001",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "US"
+   ],
+   "c": "US",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-18",
+   "extendDeadline": null,
+   "status": "pending",
+   "priority": "中",
+   "desc": "首页头图替换为 Q4 主推 Mini LED 系列视觉，同步更新本区域语言版本的标题与副标题。变更前为 U7 系列头图，变更后为 U8N 系列头图。",
+   "attachments": [
+    {
+     "name": "美国-Q4-hero-master.psd",
+     "size": "38.6 MB"
+    }
+   ],
+   "feedbacks": [],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-10 10:21",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-10 10:21",
+     "a": "需求已发送至 迈克尔·布朗 邮箱（美国）"
+    }
+   ]
+  },
+  {
+   "id": "GD-CA-002",
+   "parentId": "GD-CA-002",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "CA"
+   ],
+   "c": "CA",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-18",
+   "extendDeadline": null,
+   "status": "pending",
+   "priority": "中",
+   "desc": "首页头图替换为 Q4 主推 Mini LED 系列视觉，同步更新本区域语言版本的标题与副标题。变更前为 U7 系列头图，变更后为 U8N 系列头图。",
+   "attachments": [
+    {
+     "name": "加拿大-Q4-hero-master.psd",
+     "size": "38.6 MB"
+    }
+   ],
+   "feedbacks": [],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-10 10:21",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-10 10:21",
+     "a": "需求已发送至 艾米丽·戴维斯 邮箱（加拿大）"
+    }
+   ]
+  },
+  {
+   "id": "GD-MX-003",
+   "parentId": "GD-MX-003",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "MX"
+   ],
+   "c": "MX",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-18",
+   "extendDeadline": "2026-11-24",
+   "status": "extended",
+   "priority": "中",
+   "desc": "首页头图替换为 Q4 主推 Mini LED 系列视觉，同步更新本区域语言版本的标题与副标题。变更前为 U7 系列头图，变更后为 U8N 系列头图。",
+   "attachments": [
+    {
+     "name": "墨西哥-Q4-hero-master.psd",
+     "size": "38.6 MB"
+    }
+   ],
+   "feedbacks": [],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-09 14:20",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-10 10:21",
+     "a": "需求已发送至 索菲亚·埃尔南德斯 邮箱（墨西哥）"
+    },
+    {
+     "t": "2026-11-09 14:20",
+     "a": "总部发起人再次发送，延期审批截止至 2026-11-24"
+    }
+   ]
+  },
+  {
+   "id": "GD-BR-004",
+   "parentId": "GD-BR-004",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "BR"
+   ],
+   "c": "BR",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-18",
+   "extendDeadline": null,
+   "status": "modify",
+   "priority": "中",
+   "desc": "首页头图替换为 Q4 主推 Mini LED 系列视觉，同步更新本区域语言版本的标题与副标题。变更前为 U7 系列头图，变更后为 U8N 系列头图。",
+   "attachments": [
+    {
+     "name": "巴西-Q4-hero-master.psd",
+     "size": "38.6 MB"
+    }
+   ],
+   "feedbacks": [
+    {
+     "round": 1,
+     "role": "区域负责人 · 卢卡斯·席尔瓦",
+     "type": "意见反馈",
+     "text": "本地化文案中的产品型号与当地在售型号不一致，需确认后替换。",
+     "attachments": [],
+     "time": "2026-11-09 11:20"
+    }
+   ],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-09 11:20",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-10 10:21",
+     "a": "需求已发送至 卢卡斯·席尔瓦 邮箱（巴西）"
+    },
+    {
+     "t": "2026-11-09 11:20",
+     "a": "区域负责人提交意见反馈，状态变更为待修改"
+    }
+   ]
+  },
+  {
+   "id": "GD-AR-005",
+   "parentId": "GD-AR-005",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "AR"
+   ],
+   "c": "AR",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-18",
+   "extendDeadline": null,
+   "status": "second",
+   "priority": "中",
+   "desc": "首页头图替换为 Q4 主推 Mini LED 系列视觉，同步更新本区域语言版本的标题与副标题。变更前为 U7 系列头图，变更后为 U8N 系列头图。",
+   "attachments": [
+    {
+     "name": "阿根廷-Q4-hero-master.psd",
+     "size": "38.6 MB"
+    }
+   ],
+   "feedbacks": [
+    {
+     "round": 1,
+     "role": "区域负责人 · 马丁·洛佩斯",
+     "type": "意见反馈",
+     "text": "首屏主标题区域留白过多，移动端需压缩两层。",
+     "attachments": [],
+     "time": "2026-11-08 10:12"
+    },
+    {
+     "round": 1,
+     "role": "总部运营人 · 刘扬",
+     "type": "修改反馈",
+     "text": "已按反馈调整标题区域留白并更新预览链接。",
+     "url": "https://preview.example.com/q4-hero-v2",
+     "attachments": [],
+     "time": "2026-11-09 16:20"
+    }
+   ],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-09 16:20",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-10 10:21",
+     "a": "需求已发送至 马丁·洛佩斯 邮箱（阿根廷）"
+    },
+    {
+     "t": "2026-11-08 10:12",
+     "a": "区域负责人提交意见反馈"
+    },
+    {
+     "t": "2026-11-09 16:20",
+     "a": "总部运营人提交修改反馈，状态变更为已修改待确认"
+    }
+   ]
+  },
+  {
+   "id": "GD-CL-006",
+   "parentId": "GD-CL-006",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "CL"
+   ],
+   "c": "CL",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-18",
+   "extendDeadline": null,
+   "status": "pending",
+   "priority": "中",
+   "desc": "首页头图替换为 Q4 主推 Mini LED 系列视觉，同步更新本区域语言版本的标题与副标题。变更前为 U7 系列头图，变更后为 U8N 系列头图。",
+   "attachments": [
+    {
+     "name": "智利-Q4-hero-master.psd",
+     "size": "38.6 MB"
+    }
+   ],
+   "feedbacks": [],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-10 10:21",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-10 10:21",
+     "a": "需求已发送至 瓦伦蒂娜·罗哈斯 邮箱（智利）"
+    }
+   ]
+  },
+  {
+   "id": "GD-CO-007",
+   "parentId": "GD-CO-007",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "CO"
+   ],
+   "c": "CO",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-18",
+   "extendDeadline": null,
+   "status": "confirmed",
+   "priority": "中",
+   "desc": "首页头图替换为 Q4 主推 Mini LED 系列视觉，同步更新本区域语言版本的标题与副标题。变更前为 U7 系列头图，变更后为 U8N 系列头图。",
+   "attachments": [
+    {
+     "name": "哥伦比亚-Q4-hero-master.psd",
+     "size": "38.6 MB"
+    }
+   ],
+   "feedbacks": [],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-09 09:40",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-10 10:21",
+     "a": "需求已发送至 安德烈斯·戈麦斯 邮箱（哥伦比亚）"
+    },
+    {
+     "t": "2026-11-09 09:40",
+     "a": "区域负责人确认素材正确，状态变更为已确认待上线"
+    }
+   ]
+  },
+  {
+   "id": "GD-PE-008",
+   "parentId": "GD-PE-008",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "PE"
+   ],
+   "c": "PE",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-18",
+   "extendDeadline": null,
+   "status": "online",
+   "priority": "中",
+   "desc": "首页头图替换为 Q4 主推 Mini LED 系列视觉，同步更新本区域语言版本的标题与副标题。变更前为 U7 系列头图，变更后为 U8N 系列头图。",
+   "attachments": [
+    {
+     "name": "秘鲁-Q4-hero-master.psd",
+     "size": "38.6 MB"
+    }
+   ],
+   "feedbacks": [],
+   "online": {
+    "date": "2026-11-09",
+    "link": "https://www.hisense.com.pe",
+    "shot": "秘鲁-Q4-online.png"
+   },
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-09 18:00",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-10 10:21",
+     "a": "需求已发送至 迭戈·巴尔加斯 邮箱（秘鲁）"
+    },
+    {
+     "t": "2026-11-09 18:00",
+     "a": "总部运营人提交上线信息，状态变更为已上线"
+    }
+   ]
+  },
+  {
+   "id": "GD-EC-009",
+   "parentId": "GD-EC-009",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "EC"
+   ],
+   "c": "EC",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-18",
+   "extendDeadline": null,
+   "status": "pending",
+   "priority": "中",
+   "desc": "首页头图替换为 Q4 主推 Mini LED 系列视觉，同步更新本区域语言版本的标题与副标题。变更前为 U7 系列头图，变更后为 U8N 系列头图。",
+   "attachments": [
+    {
+     "name": "厄瓜多尔-Q4-hero-master.psd",
+     "size": "38.6 MB"
+    }
+   ],
+   "feedbacks": [],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-10 10:21",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-10 10:21",
+     "a": "需求已发送至 卡米拉·托雷斯 邮箱（厄瓜多尔）"
+    }
+   ]
+  },
+  {
+   "id": "GD-CR-010",
+   "parentId": "GD-CR-010",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "CR"
+   ],
+   "c": "CR",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-18",
+   "extendDeadline": null,
+   "status": "pending",
+   "priority": "中",
+   "desc": "首页头图替换为 Q4 主推 Mini LED 系列视觉，同步更新本区域语言版本的标题与副标题。变更前为 U7 系列头图，变更后为 U8N 系列头图。",
+   "attachments": [
+    {
+     "name": "哥斯达黎加-Q4-hero-master.psd",
+     "size": "38.6 MB"
+    }
+   ],
+   "feedbacks": [],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-10 10:21",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-10 10:21",
+     "a": "需求已发送至 何塞·拉米雷斯 邮箱（哥斯达黎加）"
+    }
+   ]
+  },
+  {
+   "id": "GD-EG|SA|AE-011",
+   "parentId": "GD-EG|SA|AE-011",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "EG",
+    "SA",
+    "AE"
+   ],
+   "c": "EG",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-18",
+   "extendDeadline": "2026-11-24",
+   "status": "extended",
+   "priority": "中",
+   "desc": "首页头图替换为 Q4 主推 Mini LED 系列视觉，同步更新本区域语言版本的标题与副标题。变更前为 U7 系列头图，变更后为 U8N 系列头图。",
+   "attachments": [
+    {
+     "name": "EG 等 3 国-Q4-hero-master.psd",
+     "size": "38.6 MB"
+    }
+   ],
+   "feedbacks": [],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-09 14:20",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-10 10:21",
+     "a": "需求已发送至 艾曼·巴克里 邮箱（埃及、沙特阿拉伯、阿联酋）"
+    },
+    {
+     "t": "2026-11-09 14:20",
+     "a": "总部发起人再次发送，延期审批截止至 2026-11-24"
+    }
+   ]
+  },
+  {
+   "id": "GD-MA|TN|DZ-012",
+   "parentId": "GD-MA|TN|DZ-012",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "MA",
+    "TN",
+    "DZ"
+   ],
+   "c": "MA",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-18",
+   "extendDeadline": null,
+   "status": "modify",
+   "priority": "中",
+   "desc": "首页头图替换为 Q4 主推 Mini LED 系列视觉，同步更新本区域语言版本的标题与副标题。变更前为 U7 系列头图，变更后为 U8N 系列头图。",
+   "attachments": [
+    {
+     "name": "MA 等 3 国-Q4-hero-master.psd",
+     "size": "38.6 MB"
+    }
+   ],
+   "feedbacks": [
+    {
+     "round": 1,
+     "role": "区域负责人 · 周雨桐",
+     "type": "意见反馈",
+     "text": "本地化文案中的产品型号与当地在售型号不一致，需确认后替换。",
+     "attachments": [],
+     "time": "2026-11-09 11:20"
+    }
+   ],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-09 11:20",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-10 10:21",
+     "a": "需求已发送至 周雨桐 邮箱（摩洛哥、突尼斯、阿尔及利亚）"
+    },
+    {
+     "t": "2026-11-09 11:20",
+     "a": "区域负责人提交意见反馈，状态变更为待修改"
+    }
+   ]
+  },
+  {
+   "id": "GD-ZA|ZM|NG|KE-013",
+   "parentId": "GD-ZA|ZM|NG|KE-013",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "ZA",
+    "ZM",
+    "NG",
+    "KE"
+   ],
+   "c": "ZA",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-18",
+   "extendDeadline": null,
+   "status": "second",
+   "priority": "中",
+   "desc": "首页头图替换为 Q4 主推 Mini LED 系列视觉，同步更新本区域语言版本的标题与副标题。变更前为 U7 系列头图，变更后为 U8N 系列头图。",
+   "attachments": [
+    {
+     "name": "ZA 等 4 国-Q4-hero-master.psd",
+     "size": "38.6 MB"
+    }
+   ],
+   "feedbacks": [
+    {
+     "round": 1,
+     "role": "区域负责人 · 万杰婷",
+     "type": "意见反馈",
+     "text": "首屏主标题区域留白过多，移动端需压缩两层。",
+     "attachments": [],
+     "time": "2026-11-08 10:12"
+    },
+    {
+     "round": 1,
+     "role": "总部运营人 · 刘扬",
+     "type": "修改反馈",
+     "text": "已按反馈调整标题区域留白并更新预览链接。",
+     "url": "https://preview.example.com/q4-hero-v2",
+     "attachments": [],
+     "time": "2026-11-09 16:20"
+    }
+   ],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-09 16:20",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-10 10:21",
+     "a": "需求已发送至 万杰婷 邮箱（南非、赞比亚、尼日利亚、肯尼亚）"
+    },
+    {
+     "t": "2026-11-08 10:12",
+     "a": "区域负责人提交意见反馈"
+    },
+    {
+     "t": "2026-11-09 16:20",
+     "a": "总部运营人提交修改反馈，状态变更为已修改待确认"
+    }
+   ]
+  },
+  {
+   "id": "GD-HK-014",
+   "parentId": "GD-HK-014",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "HK"
+   ],
+   "c": "HK",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-18",
+   "extendDeadline": null,
+   "status": "pending",
+   "priority": "中",
+   "desc": "首页头图替换为 Q4 主推 Mini LED 系列视觉，同步更新本区域语言版本的标题与副标题。变更前为 U7 系列头图，变更后为 U8N 系列头图。",
+   "attachments": [
+    {
+     "name": "中国香港-Q4-hero-master.psd",
+     "size": "38.6 MB"
+    }
+   ],
+   "feedbacks": [],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-10 10:21",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-10 10:21",
+     "a": "需求已发送至 陈嘉明 邮箱（中国香港）"
+    }
+   ]
+  },
+  {
+   "id": "GD-TW-015",
+   "parentId": "GD-TW-015",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "TW"
+   ],
+   "c": "TW",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-18",
+   "extendDeadline": null,
+   "status": "confirmed",
+   "priority": "中",
+   "desc": "首页头图替换为 Q4 主推 Mini LED 系列视觉，同步更新本区域语言版本的标题与副标题。变更前为 U7 系列头图，变更后为 U8N 系列头图。",
+   "attachments": [
+    {
+     "name": "中国台湾-Q4-hero-master.psd",
+     "size": "38.6 MB"
+    }
+   ],
+   "feedbacks": [],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-09 09:40",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-10 10:21",
+     "a": "需求已发送至 王志豪 邮箱（中国台湾）"
+    },
+    {
+     "t": "2026-11-09 09:40",
+     "a": "区域负责人确认素材正确，状态变更为已确认待上线"
+    }
+   ]
+  },
+  {
+   "id": "GD-SG|MY-016",
+   "parentId": "GD-SG|MY-016",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "SG",
+    "MY"
+   ],
+   "c": "SG",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-18",
+   "extendDeadline": null,
+   "status": "online",
+   "priority": "中",
+   "desc": "首页头图替换为 Q4 主推 Mini LED 系列视觉，同步更新本区域语言版本的标题与副标题。变更前为 U7 系列头图，变更后为 U8N 系列头图。",
+   "attachments": [
+    {
+     "name": "SG 等 2 国-Q4-hero-master.psd",
+     "size": "38.6 MB"
+    }
+   ],
+   "feedbacks": [],
+   "online": {
+    "date": "2026-11-09",
+    "link": "https://www.hisense.com.sg",
+    "shot": "新加坡-Q4-online.png"
+   },
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-09 18:00",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-10 10:21",
+     "a": "需求已发送至 林伟强 邮箱（新加坡、马来西亚）"
+    },
+    {
+     "t": "2026-11-09 18:00",
+     "a": "总部运营人提交上线信息，状态变更为已上线"
+    }
+   ]
+  },
+  {
+   "id": "GD-TH-017",
+   "parentId": "GD-TH-017",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "TH"
+   ],
+   "c": "TH",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-18",
+   "extendDeadline": null,
+   "status": "pending",
+   "priority": "中",
+   "desc": "首页头图替换为 Q4 主推 Mini LED 系列视觉，同步更新本区域语言版本的标题与副标题。变更前为 U7 系列头图，变更后为 U8N 系列头图。",
+   "attachments": [
+    {
+     "name": "泰国-Q4-hero-master.psd",
+     "size": "38.6 MB"
+    }
+   ],
+   "feedbacks": [],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-10 10:21",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-10 10:21",
+     "a": "需求已发送至 颂帕善 邮箱（泰国）"
+    }
+   ]
+  },
+  {
+   "id": "GD-VN-018",
+   "parentId": "GD-VN-018",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "VN"
+   ],
+   "c": "VN",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-18",
+   "extendDeadline": null,
+   "status": "pending",
+   "priority": "中",
+   "desc": "首页头图替换为 Q4 主推 Mini LED 系列视觉，同步更新本区域语言版本的标题与副标题。变更前为 U7 系列头图，变更后为 U8N 系列头图。",
+   "attachments": [
+    {
+     "name": "越南-Q4-hero-master.psd",
+     "size": "38.6 MB"
+    }
+   ],
+   "feedbacks": [],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-10 10:21",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-10 10:21",
+     "a": "需求已发送至 阮文清 邮箱（越南）"
+    }
+   ]
+  },
+  {
+   "id": "GD-ID|PH-019",
+   "parentId": "GD-ID|PH-019",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "ID",
+    "PH"
+   ],
+   "c": "ID",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-18",
+   "extendDeadline": "2026-11-24",
+   "status": "extended",
+   "priority": "中",
+   "desc": "首页头图替换为 Q4 主推 Mini LED 系列视觉，同步更新本区域语言版本的标题与副标题。变更前为 U7 系列头图，变更后为 U8N 系列头图。",
+   "attachments": [
+    {
+     "name": "ID 等 2 国-Q4-hero-master.psd",
+     "size": "38.6 MB"
+    }
+   ],
+   "feedbacks": [],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-09 14:20",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-10 10:21",
+     "a": "需求已发送至 阿迪·普拉塔玛 邮箱（印尼、菲律宾）"
+    },
+    {
+     "t": "2026-11-09 14:20",
+     "a": "总部发起人再次发送，延期审批截止至 2026-11-24"
+    }
+   ]
+  },
+  {
+   "id": "GD-JP-020",
+   "parentId": "GD-JP-020",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "JP"
+   ],
+   "c": "JP",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-18",
+   "extendDeadline": null,
+   "status": "modify",
+   "priority": "中",
+   "desc": "首页头图替换为 Q4 主推 Mini LED 系列视觉，同步更新本区域语言版本的标题与副标题。变更前为 U7 系列头图，变更后为 U8N 系列头图。",
+   "attachments": [
+    {
+     "name": "日本-Q4-hero-master.psd",
+     "size": "38.6 MB"
+    }
+   ],
+   "feedbacks": [
+    {
+     "round": 1,
+     "role": "区域负责人 · 田中健太",
+     "type": "意见反馈",
+     "text": "本地化文案中的产品型号与当地在售型号不一致，需确认后替换。",
+     "attachments": [],
+     "time": "2026-11-09 11:20"
+    }
+   ],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-09 11:20",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-10 10:21",
+     "a": "需求已发送至 田中健太 邮箱（日本）"
+    },
+    {
+     "t": "2026-11-09 11:20",
+     "a": "区域负责人提交意见反馈，状态变更为待修改"
+    }
+   ]
+  },
+  {
+   "id": "GD-KR-021",
+   "parentId": "GD-KR-021",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "KR"
+   ],
+   "c": "KR",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-18",
+   "extendDeadline": null,
+   "status": "second",
+   "priority": "中",
+   "desc": "首页头图替换为 Q4 主推 Mini LED 系列视觉，同步更新本区域语言版本的标题与副标题。变更前为 U7 系列头图，变更后为 U8N 系列头图。",
+   "attachments": [
+    {
+     "name": "韩国-Q4-hero-master.psd",
+     "size": "38.6 MB"
+    }
+   ],
+   "feedbacks": [
+    {
+     "round": 1,
+     "role": "区域负责人 · 金秀贤",
+     "type": "意见反馈",
+     "text": "首屏主标题区域留白过多，移动端需压缩两层。",
+     "attachments": [],
+     "time": "2026-11-08 10:12"
+    },
+    {
+     "round": 1,
+     "role": "总部运营人 · 刘扬",
+     "type": "修改反馈",
+     "text": "已按反馈调整标题区域留白并更新预览链接。",
+     "url": "https://preview.example.com/q4-hero-v2",
+     "attachments": [],
+     "time": "2026-11-09 16:20"
+    }
+   ],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-09 16:20",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-10 10:21",
+     "a": "需求已发送至 金秀贤 邮箱（韩国）"
+    },
+    {
+     "t": "2026-11-08 10:12",
+     "a": "区域负责人提交意见反馈"
+    },
+    {
+     "t": "2026-11-09 16:20",
+     "a": "总部运营人提交修改反馈，状态变更为已修改待确认"
+    }
+   ]
+  },
+  {
+   "id": "GD-IN|LK-022",
+   "parentId": "GD-IN|LK-022",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "IN",
+    "LK"
+   ],
+   "c": "IN",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-18",
+   "extendDeadline": null,
+   "status": "pending",
+   "priority": "中",
+   "desc": "首页头图替换为 Q4 主推 Mini LED 系列视觉，同步更新本区域语言版本的标题与副标题。变更前为 U7 系列头图，变更后为 U8N 系列头图。",
+   "attachments": [
+    {
+     "name": "IN 等 2 国-Q4-hero-master.psd",
+     "size": "38.6 MB"
+    }
+   ],
+   "feedbacks": [],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-10 10:21",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-10 10:21",
+     "a": "需求已发送至 桑卡尔·库马尔 邮箱（印度、斯里兰卡）"
+    }
+   ]
+  },
+  {
+   "id": "GD-PK|BD-023",
+   "parentId": "GD-PK|BD-023",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "PK",
+    "BD"
+   ],
+   "c": "PK",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-18",
+   "extendDeadline": null,
+   "status": "confirmed",
+   "priority": "中",
+   "desc": "首页头图替换为 Q4 主推 Mini LED 系列视觉，同步更新本区域语言版本的标题与副标题。变更前为 U7 系列头图，变更后为 U8N 系列头图。",
+   "attachments": [
+    {
+     "name": "PK 等 2 国-Q4-hero-master.psd",
+     "size": "38.6 MB"
+    }
+   ],
+   "feedbacks": [],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-09 09:40",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-10 10:21",
+     "a": "需求已发送至 阿米特·夏尔马 邮箱（巴基斯坦、孟加拉国）"
+    },
+    {
+     "t": "2026-11-09 09:40",
+     "a": "区域负责人确认素材正确，状态变更为已确认待上线"
+    }
+   ]
+  },
+  {
+   "id": "GD-SG-024",
+   "parentId": "GD-SG-024",
+   "name": "NLP 全球活动页上线",
+   "types": [
+    "NLP全球活动页"
+   ],
+   "sections": [
+    "首页 Hero",
+    "公司介绍"
+   ],
+   "codes": [
+    "SG"
+   ],
+   "c": "SG",
+   "launchStart": "2026-11-25",
+   "launchEnd": "2026-12-05",
+   "deadline": "2026-11-18",
+   "extendDeadline": "2026-11-23",
+   "status": "extended",
+   "priority": "中",
+   "desc": "新加坡站点 NLP 活动页上线，需调整品牌合规文案与活动页脚备案信息。",
+   "attachments": [
+    {
+     "name": "SG-NLP-plan.pdf",
+     "size": "2.4 MB"
+    }
+   ],
+   "feedbacks": [],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-08 09:30",
+   "updatedAt": "2026-11-09 15:12",
+   "logs": [
+    {
+     "t": "2026-11-08 09:30",
+     "a": "总部发起人创建并群发需求"
+    },
+    {
+     "t": "2026-11-09 15:12",
+     "a": "总部发起人再次发送，延期审批截止至 2026-11-23"
+    }
+   ]
+  },
+  {
+   "id": "GD-TH-025",
+   "parentId": "GD-TH-025",
+   "name": "公司介绍页 2026 财报亮点更新",
+   "types": [
+    "公司介绍",
+    "多语言文案"
+   ],
+   "sections": [
+    "公司介绍"
+   ],
+   "codes": [
+    "TH"
+   ],
+   "c": "TH",
+   "launchStart": "2026-11-22",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-16",
+   "extendDeadline": null,
+   "status": "modify",
+   "priority": "中",
+   "desc": "泰国站点公司介绍页增加 2026 年财报亮点，需同步泰语本地化文案。",
+   "attachments": [
+    {
+     "name": "TH-annual-report-highlight.docx",
+     "size": "1.8 MB"
+    }
+   ],
+   "feedbacks": [
+    {
+     "round": 1,
+     "role": "区域负责人 · 颂帕善",
+     "type": "意见反馈",
+     "text": "财报数据需补充泰铢口径，且公司简介中的成立年份需按泰国官网口径调整。",
+     "attachments": [
+      {
+       "name": "TH-feedback-01.png",
+       "size": "820 KB"
+      }
+     ],
+     "time": "2026-11-09 11:05"
+    }
+   ],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-06 14:10",
+   "updatedAt": "2026-11-09 11:05",
+   "logs": [
+    {
+     "t": "2026-11-06 14:10",
+     "a": "总部发起人创建并群发需求"
+    },
+    {
+     "t": "2026-11-08 16:40",
+     "a": "区域负责人确认素材正确"
+    },
+    {
+     "t": "2026-11-09 11:05",
+     "a": "区域负责人提交意见反馈，状态变更为待修改"
+    }
+   ]
+  },
+  {
+   "id": "GD-MY-026",
+   "parentId": "GD-MY-026",
+   "name": "全球导航结构改版",
+   "types": [
+    "全球导航"
+   ],
+   "sections": [
+    "全球导航"
+   ],
+   "codes": [
+    "MY"
+   ],
+   "c": "MY",
+   "launchStart": "2026-11-18",
+   "launchEnd": "2026-11-28",
+   "deadline": "2026-11-14",
+   "extendDeadline": null,
+   "status": "second",
+   "priority": "中",
+   "desc": "马来西亚站点按总部新导航规范调整一级、二级菜单结构。",
+   "attachments": [
+    {
+     "name": "MY-nav-spec-v2.png",
+     "size": "3.1 MB"
+    }
+   ],
+   "feedbacks": [
+    {
+     "round": 1,
+     "role": "区域负责人 · 林伟强",
+     "type": "意见反馈",
+     "text": "二级菜单缺少「服务支持」入口，请补充。",
+     "attachments": [],
+     "time": "2026-11-08 10:12"
+    },
+    {
+     "round": 1,
+     "role": "总部运营人 · 刘扬",
+     "type": "修改反馈",
+     "text": "已补充服务支持入口并更新预览。",
+     "url": "https://preview.example.com/nav-v3",
+     "attachments": [],
+     "time": "2026-11-09 16:20"
+    }
+   ],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-05 09:00",
+   "updatedAt": "2026-11-09 16:20",
+   "logs": [
+    {
+     "t": "2026-11-05 09:00",
+     "a": "总部发起人创建并群发需求"
+    },
+    {
+     "t": "2026-11-08 10:12",
+     "a": "区域负责人提交意见反馈"
+    },
+    {
+     "t": "2026-11-09 16:20",
+     "a": "总部运营人提交修改反馈，状态变更为已修改待确认"
+    }
+   ]
+  },
+  {
+   "id": "GD-VN-027",
+   "parentId": "GD-VN-027",
+   "name": "页脚多语言法律文案替换",
+   "types": [
+    "多语言文案",
+    "品牌合规"
+   ],
+   "sections": [
+    "页脚"
+   ],
+   "codes": [
+    "VN"
+   ],
+   "c": "VN",
+   "launchStart": "2026-11-15",
+   "launchEnd": "2026-11-22",
+   "deadline": "2026-11-12",
+   "extendDeadline": null,
+   "status": "confirmed",
+   "priority": "中",
+   "desc": "越南站点页脚隐私政策、cookie 声明按当地法规更新为越语版本。",
+   "attachments": [
+    {
+     "name": "VN-footer-copy.docx",
+     "size": "320 KB"
+    }
+   ],
+   "feedbacks": [],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-01 15:20",
+   "updatedAt": "2026-11-09 09:40",
+   "logs": [
+    {
+     "t": "2026-11-01 15:20",
+     "a": "总部发起人创建并群发需求"
+    },
+    {
+     "t": "2026-11-09 09:40",
+     "a": "区域负责人确认素材正确，状态变更为已确认待上线"
+    }
+   ]
+  },
+  {
+   "id": "GD-ID-028",
+   "parentId": "GD-ID-028",
+   "name": "品牌合规全站检查落地",
+   "types": [
+    "品牌合规"
+   ],
+   "sections": [
+    "首页 Hero",
+    "公司介绍",
+    "全球导航"
+   ],
+   "codes": [
+    "ID"
+   ],
+   "c": "ID",
+   "launchStart": "2026-10-26",
+   "launchEnd": "2026-10-31",
+   "deadline": "2026-10-24",
+   "extendDeadline": null,
+   "status": "online",
+   "priority": "中",
+   "desc": "印尼站点全站品牌合规检查结果落地，替换过期品牌标识与错误表述。",
+   "attachments": [
+    {
+     "name": "ID-brand-checklist.xlsx",
+     "size": "640 KB"
+    }
+   ],
+   "feedbacks": [],
+   "online": {
+    "date": "2026-10-26",
+    "link": "https://www.hisense.co.id",
+    "shot": "ID-online-desktop.png"
+   },
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-10-20 09:15",
+   "updatedAt": "2026-10-26 18:00",
+   "logs": [
+    {
+     "t": "2026-10-20 09:15",
+     "a": "总部发起人创建并群发需求"
+    },
+    {
+     "t": "2026-10-25 10:00",
+     "a": "区域负责人确认素材正确"
+    },
+    {
+     "t": "2026-10-26 18:00",
+     "a": "总部运营人提交上线信息，状态变更为已上线"
+    }
+   ]
+  },
+  {
+   "id": "GD-JP-029",
+   "parentId": "GD-JP-029",
+   "name": "首页头图2 双十一活动主视觉",
+   "types": [
+    "首页头图2"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "JP"
+   ],
+   "c": "JP",
+   "launchStart": "2026-11-08",
+   "launchEnd": "2026-11-15",
+   "deadline": "2026-11-06",
+   "extendDeadline": null,
+   "status": "pending",
+   "priority": "中",
+   "desc": "日本站点首页头图 2 位替换为双十一活动主视觉，需本地化日语文案。",
+   "attachments": [
+    {
+     "name": "JP-hero2-master.ai",
+     "size": "52.0 MB"
+    }
+   ],
+   "feedbacks": [],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-10-30 11:00",
+   "updatedAt": "2026-11-07 00:05",
+   "logs": [
+    {
+     "t": "2026-10-30 11:00",
+     "a": "总部发起人创建并群发需求"
+    },
+    {
+     "t": "2026-11-07 00:05",
+     "a": "总部发起人再次发送，等待区域确认"
+    }
+   ]
+  },
+  {
+   "id": "GD-HK-030",
+   "parentId": "GD-HK-030",
+   "name": "Q4 全球官网首页头图更新",
+   "types": [
+    "首页头图1",
+    "多语言文案"
+   ],
+   "sections": [
+    "首页 Hero"
+   ],
+   "codes": [
+    "HK"
+   ],
+   "c": "HK",
+   "launchStart": "2026-11-20",
+   "launchEnd": "2026-11-30",
+   "deadline": "2026-11-24",
+   "extendDeadline": "2026-11-24",
+   "status": "extended",
+   "priority": "中",
+   "desc": "香港站首页头图与繁体中文文案二次更新，按区域补充的文案重新出图。",
+   "attachments": [
+    {
+     "name": "中国香港-Q4-hero-master-v2.psd",
+     "size": "41.2 MB"
+    }
+   ],
+   "feedbacks": [],
+   "online": null,
+   "initiator": "6800-空调总部 / 总部发起人",
+   "opsName": "刘扬",
+   "createdAt": "2026-11-10 10:20",
+   "updatedAt": "2026-11-09 14:20",
+   "logs": [
+    {
+     "t": "2026-11-10 10:20",
+     "a": "总部发起人创建并按区域负责人群发需求"
+    },
+    {
+     "t": "2026-11-09 14:20",
+     "a": "总部发起人再次发送，延期审批截止至 2026-11-24"
+    }
+   ]
+  }
+ ],
+ "t2s": [
+  {
+   "id": "LO-HK-001",
+   "name": "2026-11 香港站年末大促活动页",
+   "type": "新增",
+   "section": "活动落地页",
+   "expectDate": "2026-11-28",
+   "offline": {
+    "date": "2026-12-05",
+    "longterm": false
+   },
+   "urls": "https://www.hisense.com.hk/promo/2026-double11",
+   "desc": "香港站年末大促活动落地页，需按总部模板搭建并在本地译制文案。",
+   "sites": [
+    "https://www.hisense.com.hk"
+   ],
+   "pages": [
+    {
+     "site": "https://www.hisense.com.hk",
+     "urls": [
+      "https://www.hisense.com.hk/promo/2026-double11"
+     ]
+    }
+   ],
+   "previews": [],
+   "feedbacks": [],
+   "online": null,
+   "opsName": "刘扬",
+   "manager": "陈嘉明",
+   "createdAt": "2026-11-10 09:00",
+   "updatedAt": "2026-11-10 09:00",
+   "status": "wait",
+   "logs": [
+    {
+     "t": "2026-11-10 09:00",
+     "a": "区域负责人创建并提交需求，状态：待运营确认"
+    }
+   ],
+   "c": "HK"
+  },
+  {
+   "id": "LO-SG-002",
+   "name": "新加坡站 U8N 新品上市专题",
+   "type": "新增",
+   "section": "主题页",
+   "expectDate": "2026-11-25",
+   "offline": null,
+   "urls": "https://www.hisense.com.sg/u8n",
+   "desc": "U8N 新品上市专题页，需要 3 个预览链接（首页 / 产品详情 / 购买引导）。",
+   "sites": [
+    "https://www.hisense.com.sg"
+   ],
+   "pages": [
+    {
+     "site": "https://www.hisense.com.sg",
+     "urls": [
+      "https://www.hisense.com.sg/u8n"
+     ]
+    }
+   ],
+   "previews": [
+    {
+     "url": "https://preview.example.com/u8n/home",
+     "time": "2026-11-09 17:30"
+    },
+    {
+     "url": "https://preview.example.com/u8n/pdp",
+     "time": "2026-11-09 17:31"
+    },
+    {
+     "url": "https://preview.example.com/u8n/buy",
+     "time": "2026-11-09 17:32"
+    }
+   ],
+   "feedbacks": [],
+   "online": null,
+   "opsName": "刘扬",
+   "manager": "林伟强",
+   "createdAt": "2026-11-06 10:15",
+   "updatedAt": "2026-11-10 09:00",
+   "status": "review",
+   "logs": [
+    {
+     "t": "2026-11-06 10:15",
+     "a": "区域负责人创建需求"
+    },
+    {
+     "t": "2026-11-09 17:32",
+     "a": "总部运营人提交 3 条效果预览，状态变更为待区域审核"
+    }
+   ],
+   "c": "SG"
+  },
+  {
+   "id": "LO-MY-003",
+   "name": "马来西亚站开斋节主题营销页",
+   "type": "新增",
+   "section": "节日页",
+   "expectDate": "2026-11-20",
+   "offline": {
+    "date": "2026-11-30",
+    "longterm": false
+   },
+   "urls": "https://www.hisense.com.my/hari-raya",
+   "desc": "开斋节主题页，需使用本地节日视觉元素。",
+   "sites": [
+    "https://www.hisense.com.my"
+   ],
+   "pages": [
+    {
+     "site": "https://www.hisense.com.my",
+     "urls": [
+      "https://www.hisense.com.my/hari-raya"
+     ]
+    }
+   ],
+   "previews": [
+    {
+     "url": "https://preview.example.com/raya",
+     "time": "2026-11-08 14:00"
+    }
+   ],
+   "feedbacks": [
+    {
+     "round": 1,
+     "role": "区域负责人 · 林伟强",
+     "type": "意见反馈",
+     "text": "主视觉灯笼元素位置偏移，页面首屏高度在移动端超过一屏。",
+     "attachments": [
+      {
+       "name": "MY-raya-mobile.png",
+       "size": "640 KB"
+      }
+     ],
+     "time": "2026-11-09 10:20"
+    }
+   ],
+   "online": null,
+   "opsName": "刘扬",
+   "manager": "林伟强",
+   "createdAt": "2026-11-06 11:20",
+   "updatedAt": "2026-11-10 09:00",
+   "status": "modify",
+   "logs": [
+    {
+     "t": "2026-11-06 11:20",
+     "a": "区域负责人创建需求"
+    },
+    {
+     "t": "2026-11-08 14:00",
+     "a": "总部运营人提交效果预览"
+    },
+    {
+     "t": "2026-11-09 10:20",
+     "a": "区域负责人提交意见反馈，状态变更为待运营修改"
+    }
+   ],
+   "c": "MY"
+  },
+  {
+   "id": "LO-TH-004",
+   "name": "泰国站保修售后政策说明页",
+   "type": "翻新",
+   "section": "服务支持",
+   "expectDate": "2026-11-18",
+   "offline": null,
+   "urls": "https://www.hisense.co.th/support/warranty",
+   "desc": "保修政策说明页按 2026 新政策更新，含泰语本地化版本。",
+   "sites": [
+    "https://www.hisense.co.th"
+   ],
+   "pages": [
+    {
+     "site": "https://www.hisense.co.th",
+     "urls": [
+      "https://www.hisense.co.th/support/warranty"
+     ]
+    }
+   ],
+   "previews": [
+    {
+     "url": "https://preview.example.com/warranty-v2",
+     "time": "2026-11-07 16:10"
+    }
+   ],
+   "feedbacks": [],
+   "online": null,
+   "opsName": "刘扬",
+   "manager": "颂帕善",
+   "createdAt": "2026-11-02 09:40",
+   "updatedAt": "2026-11-10 09:00",
+   "status": "confirmed",
+   "logs": [
+    {
+     "t": "2026-11-02 09:40",
+     "a": "区域负责人创建需求"
+    },
+    {
+     "t": "2026-11-07 16:10",
+     "a": "总部运营人提交效果预览"
+    },
+    {
+     "t": "2026-11-08 09:30",
+     "a": "区域负责人确认，状态变更为待上线"
+    }
+   ],
+   "c": "TH"
+  },
+  {
+   "id": "LO-VN-005",
+   "name": "越南站招聘信息页面改版",
+   "type": "翻新",
+   "section": "招聘",
+   "expectDate": "2026-10-28",
+   "offline": {
+    "date": "",
+    "longterm": true
+   },
+   "urls": "https://www.hisense.com.vn/careers",
+   "desc": "招聘页面结构调整，增加本地招聘邮箱与福利模块。",
+   "sites": [
+    "https://www.hisense.com.vn"
+   ],
+   "pages": [
+    {
+     "site": "https://www.hisense.com.vn",
+     "urls": [
+      "https://www.hisense.com.vn/careers"
+     ]
+    }
+   ],
+   "previews": [
+    {
+     "url": "https://preview.example.com/careers-v2",
+     "time": "2026-10-23 11:00"
+    }
+   ],
+   "feedbacks": [],
+   "online": {
+    "date": "2026-10-26",
+    "link": "https://www.hisense.com.vn/careers",
+    "shot": "VN-careers-online.png"
+   },
+   "opsName": "刘扬",
+   "manager": "阮文清",
+   "createdAt": "2026-10-20 08:50",
+   "updatedAt": "2026-11-10 09:00",
+   "status": "online",
+   "logs": [
+    {
+     "t": "2026-10-20 08:50",
+     "a": "区域负责人创建需求"
+    },
+    {
+     "t": "2026-10-23 11:00",
+     "a": "总部运营人提交效果预览"
+    },
+    {
+     "t": "2026-10-24 09:00",
+     "a": "区域负责人确认"
+    },
+    {
+     "t": "2026-10-26 10:20",
+     "a": "总部运营人提交上线信息，状态变更为已上线"
+    }
+   ],
+   "c": "VN"
+  },
+  {
+   "id": "LO-HK-006",
+   "name": "香港站会员中心改版上线页",
+   "type": "翻新",
+   "section": "主题页",
+   "expectDate": "2026-11-22",
+   "offline": {
+    "date": "2026-12-01",
+    "longterm": false
+   },
+   "urls": "https://www.hisense.com.hk/member",
+   "desc": "会员中心改版上线页，需补充香港地区隐私政策与会员权益说明材料。",
+   "sites": [
+    "https://www.hisense.com.hk"
+   ],
+   "pages": [
+    {
+     "site": "https://www.hisense.com.hk",
+     "urls": [
+      "https://www.hisense.com.hk/member"
+     ]
+    }
+   ],
+   "previews": [],
+   "feedbacks": [
+    {
+     "round": 1,
+     "role": "总部运营人 · 刘扬",
+     "type": "资料补充要求",
+     "text": "请补充香港地区隐私政策链接与会员权益说明文案，另需移动端效果预览链接后提交审核。",
+     "attachments": [],
+     "time": "2026-11-10 11:20"
+    }
+   ],
+   "online": null,
+   "opsName": "刘扬",
+   "manager": "陈嘉明",
+   "createdAt": "2026-11-08 10:30",
+   "updatedAt": "2026-11-10 11:20",
+   "status": "supplement",
+   "logs": [
+    {
+     "t": "2026-11-08 10:30",
+     "a": "区域负责人创建需求，状态：待运营确认"
+    },
+    {
+     "t": "2026-11-10 11:20",
+     "a": "总部运营人提交意见，告知区域需补充资料，状态变更为待补充资料"
+    }
+   ],
+   "c": "HK"
+  },
+  {
+   "id": "LO-HK-007",
+   "name": "香港站线下门店查询页",
+   "type": "新增",
+   "section": "活动落地页",
+   "expectDate": "2026-11-30",
+   "offline": {
+    "date": "2026-12-31",
+    "longterm": false
+   },
+   "urls": "",
+   "desc": "线下门店查询页，按区域门店清单初稿搭建。",
+   "sites": [
+    "https://www.hisense.com.hk"
+   ],
+   "pages": [
+    {
+     "site": "https://www.hisense.com.hk",
+     "urls": []
+    }
+   ],
+   "previews": [],
+   "feedbacks": [
+    {
+     "round": 1,
+     "role": "总部运营人 · 刘扬",
+     "type": "驳回",
+     "text": "页面板块选择有误，门店查询属于服务支持页；请补充各门店地址与营业时间素材后重新提交。",
+     "attachments": [],
+     "time": "2026-11-09 15:40"
+    }
+   ],
+   "online": null,
+   "opsName": "刘扬",
+   "manager": "陈嘉明",
+   "createdAt": "2026-11-07 14:20",
+   "updatedAt": "2026-11-09 15:40",
+   "status": "rejected",
+   "logs": [
+    {
+     "t": "2026-11-07 14:20",
+     "a": "区域负责人创建需求，状态：待运营确认"
+    },
+    {
+     "t": "2026-11-09 15:40",
+     "a": "总部运营人驳回需求，状态变更为已驳回"
+    }
+   ],
+   "c": "HK"
+  }
+ ],
+ "MESSAGES": [
+  {
+   "type": "warn",
+   "text": "【信鸿预警】全球派发需求「首页头图2 双十一活动主视觉」区域 日本 / 田中健太，审核截止日 2026-11-06，状态：未确认。",
+   "time": "2026-11-07 00:05"
+  },
+  {
+   "type": "info",
+   "text": "区域负责人 颂帕善 对「公司介绍页 2026 财报亮点更新」提交了意见反馈。",
+   "time": "2026-11-09 11:05"
+  },
+  {
+   "type": "info",
+   "text": "全球派发需求「页脚多语言法律文案替换」已被越南区域确认，待上线发布。",
+   "time": "2026-11-09 09:40"
+  },
+  {
+   "type": "info",
+   "text": "区域提交需求「新加坡站 U8N 新品上市专题」已提交 3 条效果预览，等待区域审核。",
+   "time": "2026-11-09 17:32"
+  }
+ ],
+ "T1_STATUS": {
+  "pending": {
+   "label": "待确认",
+   "cls": "tag-green",
+   "progress": 20
+  },
+  "extended": {
+   "label": "延期待确认",
+   "cls": "tag-green",
+   "progress": 20
+  },
+  "modify": {
+   "label": "待修改",
+   "cls": "tag-green",
+   "progress": 40
+  },
+  "second": {
+   "label": "已修改待确认",
+   "cls": "tag-green",
+   "progress": 60
+  },
+  "confirmed": {
+   "label": "已确认待上线",
+   "cls": "tag-green",
+   "progress": 80
+  },
+  "online": {
+   "label": "已上线",
+   "cls": "tag-green",
+   "progress": 100
+  },
+  "abolished": {
+   "label": "废止",
+   "cls": "tag-gray",
+   "progress": 0
+  }
+ },
+ "T2_STATUS": {
+  "wait": {
+   "label": "待运营确认",
+   "cls": "tag-green",
+   "progress": 20
+  },
+  "supplement": {
+   "label": "待补充资料",
+   "cls": "tag-green",
+   "progress": 30
+  },
+  "review": {
+   "label": "待区域审核",
+   "cls": "tag-green",
+   "progress": 60
+  },
+  "modify": {
+   "label": "待运营修改",
+   "cls": "tag-green",
+   "progress": 60
+  },
+  "rejected": {
+   "label": "已驳回",
+   "cls": "tag-red",
+   "progress": 0
+  },
+  "confirmed": {
+   "label": "待上线",
+   "cls": "tag-green",
+   "progress": 85
+  },
+  "online": {
+   "label": "已上线",
+   "cls": "tag-green",
+   "progress": 100
+  }
+ },
+ "ROLE_META": {
+  "initiator": {
+   "name": "6800-空调总部...",
+   "avatar": "总",
+   "title": "总部发起人"
+  },
+  "owner": {
+   "name": "6800-空调总部...",
+   "avatar": "总",
+   "title": "总部负责人"
+  },
+  "ops": {
+   "name": "6800-官网运营中心",
+   "avatar": "运",
+   "title": "总部运营人"
+  },
+  "regional": {
+   "name": "陈嘉明 · 区域负责人",
+   "avatar": "区",
+   "title": "区域负责人"
+  }
+ },
+ "OPS_SCOPE": null,
+ "T1_TYPES": [
+  "首页头图1",
+  "首页头图2",
+  "NLP全球活动页",
+  "公司介绍",
+  "多语言文案",
+  "全球导航",
+  "品牌合规"
+ ],
+ "T1_SECTIONS": [
+  "首页 Hero",
+  "公司介绍",
+  "全球导航",
+  "页脚",
+  "其他"
+ ],
+ "T2_TYPES": [
+  "新增",
+  "翻新"
+ ],
+ "T2_SECTIONS": [
+  "活动落地页",
+  "主题页",
+  "节日页",
+  "新闻博客",
+  "服务支持",
+  "招聘",
+  "隐私与法律",
+  "产品 PLP",
+  "产品 PDP"
+ ],
+ "REGION_ORDER": [
+  "中南美",
+  "中东非",
+  "亚洲",
+  "印度"
+ ],
+ "t1Seq": 30,
+ "t2Seq": 7,
+ "DASH": null
+}

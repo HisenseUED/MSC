@@ -1,0 +1,116 @@
+/**
+ * Arco 全局样式覆盖（非 scoped，全局生效）
+ * ------------------------------------------------------------------
+ * 只放**跨页面的设计约束级**覆盖；页面局部样式请写在各自组件的 <style scoped> 里。
+ * 引入位置：src/main.ts（在主题 theme.css 之后）。
+ */
+
+/* 确认类对话框（Modal.confirm / warning / info / error / success —— simple 模式）宽度 = 400px。
+ *
+ * 为什么需要这条覆盖：Arco 的 `.arco-modal` 是 **content-box**。
+ *   - 普通对话框：水平内边距在 `.arco-modal-body` 上，根节点 padding 为 0
+ *     → `width: 520/720/1000` 就是实际视觉宽度，无需处理。
+ *   - simple 模式：Arco 把 `padding: 24px 32px 32px` 加在**根节点**上，并设 `width: 400px`
+ *     → content-box 下实际渲染成 400 + 32 + 32 = **464px**，比规范宽 64px。
+ * 改成 border-box 后，Arco 自带的 `width: 400px` 才等于规范要求的视觉宽度 400px。
+ * 因此确认类弹窗**不需要也不应该再传 width**，保持默认即可。 */
+.arco-modal-simple {
+  box-sizing: border-box;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ * MSC 定制：弹窗四角统一 8px + 底部圆角修复
+ * ───────────────────────────────────────────────────────────────────
+ * 背景（两个坑）：
+ *  1) Arco `.arco-modal` 默认圆角取 --border-radius-medium = 4px，并非 8px。
+ *  2) 无 footer 时 `.arco-modal-body` 是弹窗最后一个元素、且 overflow:auto 为矩形滚动
+ *     容器，默认不带圆角 → 会盖住容器底部圆角，右下角（和左下角）呈直角。
+ * 选择器铁律：modal-class 的类名加在 `.arco-modal` 元素**本身**，必须用同元素复合
+ *     选择器 `.arco-modal.xxx`；用后代选择器 `.xxx .arco-modal` 匹配不到，等于没写。
+ *
+ * 用法：给需要 8px 圆角的弹窗加 modal-class="pg-modal"（表格类/内容型弹窗推荐默认带上）。
+ */
+.arco-modal.pg-modal {
+  border-radius: var(--border-radius-large);
+  overflow: hidden;
+  /* 高度随视口自适应：整体 ≤ 视口 − 80px（上下各 40px 安全距离）。
+   * 不要覆盖 display（保留 Arco 的 inline-block），否则破坏 align-center 居中。
+   * body 的 maxHeight 由组件内联 body-style 动态控制并内部滚动。 */
+  top: 0;
+  max-height: calc(100vh - 80px);
+}
+
+.arco-modal.pg-modal .arco-modal-body {
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+/* ========== 折叠分组（详情页 / 分组表单同款）==========
+ * 用法：给 a-collapse 加 class="pg-collapse-group"，并设 :bordered="false" expand-icon-position="left"
+ * 标题 16px semibold、隐藏头部下边框、分组间 16px、去内容左右 padding、caret 贴左 */
+.pg-collapse-group .arco-collapse-item-header-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-1);
+}
+.pg-collapse-group .arco-collapse-item-header {
+  border-bottom: none;
+}
+.pg-collapse-group .arco-collapse-item {
+  margin-bottom: 16px;
+  border-bottom: none;
+}
+.pg-collapse-group .arco-collapse-item:last-child {
+  margin-bottom: 0;
+}
+.pg-collapse-group .arco-collapse-item-content {
+  padding-left: 0;
+  padding-right: 0;
+  background: transparent;
+}
+.pg-collapse-group .arco-collapse-item-header-left {
+  padding-left: 20px;
+}
+.pg-collapse-group .arco-collapse-item .arco-collapse-item-icon-hover {
+  left: 0;
+}
+
+/* 折叠头自定义内容（header 插槽）撑满宽度，用于标题 + 说明 + 右侧操作 */
+.pg-collapse-group .arco-collapse-item-header-title {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 弹窗顶部提示条（MSC 规范）：Alert 紧贴标题栏下方，左右拉通到弹窗边缘，无圆角。
+ * 抵消 .arco-modal-body 默认内边距（上 24px / 左右 20px）；与下方内容间距 12px。
+ * 仅用于弹窗内「第一个」说明类 Alert；正文里的其它提示仍用普通 a-alert。 */
+.arco-modal.pg-modal .pg-modal-alert {
+  width: calc(100% + 40px);
+  margin: -24px -20px 12px;
+  border-radius: 0;
+}
+
+/* 状态点文字（a-badge status）与同行纯文字同为 14px。
+ * Arco 默认 12px，选择器为 .arco-badge .arco-badge-status-text（0,2,0）。
+ * Badge 样式随组件懒加载，晚于本文件注入，同优先级会被它覆盖——
+ * 所以这里加 body 前缀把优先级抬到 0,2,1，不依赖加载顺序。 */
+body .arco-badge .arco-badge-status-text {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+/* 弹窗标题统一左对齐（兜底）：Arco 默认居中，pg-modal 一律靠左；
+ * 组件上仍应显式写 title-align="start"，两者同时生效 */
+.arco-modal.pg-modal .arco-modal-header .arco-modal-title {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+/* 弹窗标题下方带一行副标题（标题 + 说明两行）：标题栏高度随内容自适应，最小 48px。
+ * 用法：modal-class="pg-modal pg-modal--sub"，#title 插槽里放两行文字 */
+.arco-modal.pg-modal--sub .arco-modal-header {
+  height: auto;
+  min-height: 48px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}

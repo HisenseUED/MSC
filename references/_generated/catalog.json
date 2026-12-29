@@ -1,0 +1,1097 @@
+{
+  "generatedAt": "2026-09-01T14:37:10.227Z",
+  "counts": {
+    "pageTemplates": 10,
+    "components": 10,
+    "sharedComponents": 1,
+    "businessComponents": 1
+  },
+  "pageTemplates": [
+    {
+      "id": "page-approval-detail",
+      "kind": "page-template",
+      "title": "审批详情页",
+      "status": "stable",
+      "whenToUse": [
+        "流程审批详情",
+        "待我审批打开的单据",
+        "需展示审批记录与处理意见",
+        "公司流程审批场景（强制）"
+      ],
+      "whenNotToUse": [
+        "无审批流的普通数据查看→详情页",
+        "录入/编辑→表单类模板"
+      ],
+      "keyStructure": [
+        "页头(流程标题+状态tag+全屏/打印/传阅)",
+        "提交人信息行(头像/姓名/部门/提交时间)",
+        "左侧悬浮快速审批",
+        "灰底+白卡分区",
+        "业务详情卡(复用DetailContent含只读子表单)",
+        "审批流程卡(Tabs：流程处理/流程图占位/传阅记录 + 显示审批记录与以发起人身份操作同行 + 记录表格 + 处理区(行序随操作变化))",
+        "传阅对话框",
+        "以发起人身份操作对话框"
+      ],
+      "variants": [
+        "可处理（显示处理区）",
+        "只读查看（actionable=false 隐藏处理区）",
+        "全屏沉浸（模拟邮件/待办入口）",
+        "六种操作各自的处理区行序（通过/转办/沟通/驳回/不通过/加签）"
+      ],
+      "composeWith": [
+        "a-tabs",
+        "a-checkbox",
+        "a-table",
+        "a-radio-group",
+        "a-textarea",
+        "a-upload",
+        "a-tag",
+        "a-avatar",
+        "a-link",
+        "a-modal",
+        "a-select",
+        "a-dropdown",
+        "a-tooltip",
+        "a-alert"
+      ],
+      "composeBoundary": [
+        "页面用灰底白卡不设白底",
+        "业务详情复用 DetailContent 需 embedded",
+        "处理区为左label右内容边框网格",
+        "记录表最后一列承载意见+附件链接",
+        "两个对话框复用同一套 pg-approval-grid 样式"
+      ],
+      "pitfalls": [
+        "页面根设白底导致白卡失去区隔",
+        "处理区用 a-descriptions 难放 textarea+按钮",
+        "审批记录表格列宽未固定导致意见列被压缩",
+        "快速审批悬浮标在窄屏挡内容",
+        "全屏只靠 z-index 盖不住Layout需Teleport到body",
+        "tab下边框自己再加一条会与Arco的::before重复",
+        "处理区不同操作行的顺序不同不能用固定超集+v-if显隐",
+        "处理意见行在v-for内模板ref会变数组须用函数ref",
+        "传阅对象未选中时确定必须禁用"
+      ],
+      "previewRoute": "/approval-detail",
+      "source": "src/pages/ApprovalDetail/index.vue",
+      "tags": [
+        "审批",
+        "流程",
+        "详情",
+        "强制模板"
+      ],
+      "doc": "references/patterns/page-approval-detail.md"
+    },
+    {
+      "id": "page-card-list",
+      "kind": "page-template",
+      "title": "卡片列表页",
+      "status": "stable",
+      "whenToUse": [
+        "以卡片形式呈现数据列表",
+        "应用/项目/资源卡片墙",
+        "图文混合每条信息较丰富"
+      ],
+      "whenNotToUse": [
+        "规整多列数据→简单列表页",
+        "需录入/编辑→表单页"
+      ],
+      "keyStructure": [
+        "页头",
+        "操作栏(按钮组+搜索/筛选)",
+        "卡片网格(a-card)",
+        "分页",
+        "筛选面板(可选)"
+      ],
+      "variants": [
+        "基础卡片",
+        "带筛选面板"
+      ],
+      "composeWith": [
+        "a-card",
+        "a-pagination",
+        "filter-bar"
+      ],
+      "composeBoundary": [
+        "卡片统一用 a-card 不自造",
+        "网格用 auto-fill 不写死列数",
+        "页头筛选区用共享组件 FilterBar 不重新实现"
+      ],
+      "pitfalls": [
+        "卡片操作图标用 icon-hover 文本按钮而非裸 Icon",
+        "筛选面板栅格用 auto-fit 收敛"
+      ],
+      "previewRoute": "/card-list",
+      "source": "src/pages/CardList/index.vue",
+      "tags": [
+        "列表",
+        "卡片",
+        "展示"
+      ],
+      "doc": "references/patterns/page-card-list.md"
+    },
+    {
+      "id": "page-detail",
+      "kind": "page-template",
+      "title": "详情页",
+      "status": "stable",
+      "whenToUse": [
+        "查看已录入数据",
+        "列表页「查看详情」入口",
+        "需在抽屉或弹窗中展示详情",
+        "只读展示含附件与子表单"
+      ],
+      "whenNotToUse": [
+        "需要录入或编辑→表单类模板",
+        "仅少量键值且无分组→直接用 a-descriptions"
+      ],
+      "keyStructure": [
+        "页头(返回+标题+删除/编辑)",
+        "详情内容组件(可复用)",
+        "折叠分组",
+        "只读字段label在上值在下",
+        "整行长文本",
+        "只读附件列表",
+        "只读子表单表格"
+      ],
+      "variants": [
+        "独立页面",
+        "a-drawer 抽屉",
+        "a-modal 对话框"
+      ],
+      "composeWith": [
+        "a-collapse",
+        "a-grid",
+        "a-table",
+        "a-drawer",
+        "a-modal",
+        "a-tooltip",
+        "a-button"
+      ],
+      "composeBoundary": [
+        "内容组件不含页头由容器提供",
+        "embedded 模式去掉外层padding",
+        "栅格断点看视口不看容器宽度需显式传 cols",
+        "空值统一占位"
+      ],
+      "pitfalls": [
+        "详情页里放录入控件",
+        "抽屉内沿用3列过挤",
+        "空值留白无占位",
+        "附件图标自造SVG"
+      ],
+      "previewRoute": "/detail",
+      "source": "src/pages/DetailPage/index.vue",
+      "tags": [
+        "详情",
+        "只读",
+        "抽屉",
+        "弹窗",
+        "附件"
+      ],
+      "doc": "references/patterns/page-detail.md"
+    },
+    {
+      "id": "page-filter-list",
+      "kind": "page-template",
+      "title": "基础列表页",
+      "status": "stable",
+      "whenToUse": [
+        "表格列表且筛选条件较多",
+        "需要多字段同时查询",
+        "需要保存/复用筛选方案",
+        "基础 CRUD 列表但单字段搜索不够用"
+      ],
+      "whenNotToUse": [
+        "只需单关键词或单字段筛选→简单列表页",
+        "图文卡片呈现→卡片列表页",
+        "主子表结构→左树右表列表页"
+      ],
+      "keyStructure": [
+        "页头(标题+筛选方案+搜索+展开钮)",
+        "筛选面板(可选展开/多字段栅格)",
+        "按钮组",
+        "表格(行选择+撑满高度)",
+        "分页"
+      ],
+      "variants": [
+        "筛选面板收起",
+        "筛选面板展开(多字段查询)"
+      ],
+      "composeWith": [
+        "a-table",
+        "a-pagination",
+        "a-badge",
+        "filter-bar"
+      ],
+      "composeBoundary": [
+        "页头筛选区用共享组件 FilterBar 不重新实现",
+        "表格/分页沿用简单列表页的形态",
+        "控件统一 size=small",
+        "状态列用 a-badge 不只靠颜色"
+      ],
+      "pitfalls": [
+        "条件很少时不要硬套筛选面板改用简单列表页",
+        "筛选面板查询后忘记复位分页到第1页",
+        "筛选方案与筛选面板表单值不同步"
+      ],
+      "previewRoute": "/filter-list",
+      "source": "src/pages/FilterList/index.vue",
+      "tags": [
+        "列表",
+        "表格",
+        "筛选"
+      ],
+      "doc": "references/patterns/page-filter-list.md"
+    },
+    {
+      "id": "page-form",
+      "kind": "page-template",
+      "title": "基础表单页",
+      "status": "stable",
+      "whenToUse": [
+        "字段较多的独立页面录入/编辑",
+        "创建/编辑业务单据"
+      ],
+      "whenNotToUse": [
+        "字段少→对话框表单",
+        "字段极多需分组锚点→分组表单页"
+      ],
+      "keyStructure": [
+        "顶部操作栏(返回+标题+帮助+提交)",
+        "可选Alert",
+        "垂直表单(3列响应式栅格)",
+        "子表单(可编辑a-table)"
+      ],
+      "variants": [
+        "纯表单",
+        "带子表单"
+      ],
+      "composeWith": [
+        "a-form",
+        "a-grid",
+        "a-input",
+        "a-select",
+        "a-switch",
+        "a-date-picker",
+        "a-radio-group",
+        "a-table"
+      ],
+      "composeBoundary": [
+        "栅格用响应式断点 xs/sm/lg 不写死 span",
+        "整行字段 span=24",
+        "头部按钮默认尺寸"
+      ],
+      "pitfalls": [
+        "返回按钮用 text 类型",
+        "帮助文档用 text 按钮+IconFile",
+        "提交与校验二选一"
+      ],
+      "previewRoute": "/contract-form",
+      "source": "src/pages/ContractForm/index.vue",
+      "tags": [
+        "表单",
+        "录入"
+      ],
+      "doc": "references/patterns/page-form.md"
+    },
+    {
+      "id": "page-grouped-form",
+      "kind": "page-template",
+      "title": "分组表单页",
+      "status": "stable",
+      "whenToUse": [
+        "字段极多的长表单",
+        "需划分多个分组填写",
+        "需锚点快速定位"
+      ],
+      "whenNotToUse": [
+        "字段较少→基础表单页",
+        "弹窗轻量→对话框表单"
+      ],
+      "keyStructure": [
+        "顶部操作栏",
+        "左侧折叠分组(a-collapse)",
+        "右侧锚点导航(a-anchor)",
+        "多样表单形态"
+      ],
+      "variants": [
+        "折叠分组+锚点"
+      ],
+      "composeWith": [
+        "a-collapse",
+        "a-anchor",
+        "a-form",
+        "a-grid",
+        "a-table"
+      ],
+      "composeBoundary": [
+        "a-anchor 绑定 scroll-container",
+        "a-anchor 必须 change-hash=false（hash 路由）",
+        "分组间 16px 间距",
+        "栅格响应式",
+        "窄屏(≤992px)隐藏锚点"
+      ],
+      "pitfalls": [
+        "a-anchor 默认改写 location.hash 会顶掉 hash 路由导致点锚点变空白页（必须 change-hash=false）",
+        "隐藏 collapse header 边框线",
+        "content 去左右 padding",
+        "caret 图标 left:0"
+      ],
+      "previewRoute": "/grouped-form",
+      "source": "src/pages/GroupedForm/index.vue",
+      "tags": [
+        "表单",
+        "分组",
+        "长表单"
+      ],
+      "doc": "references/patterns/page-grouped-form.md"
+    },
+    {
+      "id": "page-modal-form",
+      "kind": "page-template",
+      "title": "对话框表单",
+      "status": "stable",
+      "whenToUse": [
+        "字段少而轻量的录入/编辑",
+        "弹窗内完成不跳转",
+        "列表页点新建/编辑弹出"
+      ],
+      "whenNotToUse": [
+        "字段多→基础表单页",
+        "字段极多需分组→分组表单页"
+      ],
+      "keyStructure": [
+        "a-modal",
+        "标题(title-align=start)",
+        "2列栅格垂直表单",
+        "取消/确定底部按钮"
+      ],
+      "variants": [
+        "1列(字段极少)",
+        "2列",
+        "3列(字段较多)"
+      ],
+      "composeWith": [
+        "a-modal",
+        "a-form",
+        "a-grid",
+        "a-input",
+        "a-select",
+        "a-switch",
+        "a-textarea"
+      ],
+      "composeBoundary": [
+        "宽度只有 520/720/1000 三档不超过 1000",
+        "本模板用 720",
+        "1000 档仅当弹窗内含表格",
+        "列数≤3",
+        "body 设 max-height 内联滚动保证底部按钮可见",
+        "用 on-before-ok 控制校验后关闭"
+      ],
+      "pitfalls": [
+        "写 712/800/960 这类非档位宽度",
+        "弹窗里没表格却用 1000 档",
+        "栅格用响应式断点不写死 span",
+        "窄屏宽度不超视口"
+      ],
+      "previewRoute": "/",
+      "source": "src/pages/Example/ContractModal.vue",
+      "tags": [
+        "表单",
+        "弹窗"
+      ],
+      "doc": "references/patterns/page-modal-form.md"
+    },
+    {
+      "id": "page-simple-list",
+      "kind": "page-template",
+      "title": "简单列表页",
+      "status": "stable",
+      "whenToUse": [
+        "基础表格列表页",
+        "只需单关键词或单字段筛选",
+        "基础 CRUD 列表"
+      ],
+      "whenNotToUse": [
+        "图文卡片呈现→卡片列表页",
+        "需录入/编辑→表单页"
+      ],
+      "keyStructure": [
+        "页标题",
+        "操作栏(按钮组+简单搜索)",
+        "表格(行选择+撑满高度)",
+        "分页"
+      ],
+      "variants": [
+        "基础列表",
+        "带状态列(a-badge)"
+      ],
+      "composeWith": [
+        "a-table",
+        "a-pagination",
+        "a-badge",
+        "filter-bar"
+      ],
+      "composeBoundary": [
+        "控件统一 small",
+        "分页 total 与真实数据联动",
+        "状态列用 a-badge 不只靠颜色",
+        "搜索框用共享组件 FilterBar 不重新实现"
+      ],
+      "pitfalls": [
+        "表格高度撑满父容器需 scroll y 100%",
+        "分页总数左对齐翻页器右对齐"
+      ],
+      "previewRoute": "/",
+      "source": "src/pages/Example/index.vue",
+      "tags": [
+        "列表",
+        "表格"
+      ],
+      "doc": "references/patterns/page-simple-list.md"
+    },
+    {
+      "id": "page-step-form",
+      "kind": "page-template",
+      "title": "分步表单页",
+      "status": "stable",
+      "whenToUse": [
+        "大型复杂数据录入",
+        "录入需拆成多个阶段",
+        "同时存在多种录入交互",
+        "需逐步校验与最终复核"
+      ],
+      "whenNotToUse": [
+        "字段较少→基础表单页",
+        "一屏可填完但需分组定位→分组表单页",
+        "弹窗轻量→对话框表单"
+      ],
+      "keyStructure": [
+        "页头两行(操作栏+步骤条)",
+        "步骤条居中最大900px",
+        "每步内折叠分组",
+        "最多3列响应式栅格",
+        "只读/可编辑子表单表格",
+        "末步复核(a-descriptions)"
+      ],
+      "variants": [
+        "三步(信息→明细附件→确认)",
+        "步数可增减"
+      ],
+      "composeWith": [
+        "a-steps",
+        "a-collapse",
+        "a-form",
+        "a-grid",
+        "a-table",
+        "a-upload",
+        "a-descriptions"
+      ],
+      "composeBoundary": [
+        "步骤条放页头不随内容滚动",
+        "分步用 v-show 保留已填状态",
+        "每步只校验本步字段",
+        "末步为只读复核不放录入"
+      ],
+      "pitfalls": [
+        "用 v-if 会丢失已填数据与校验",
+        "一次校验全表单会误报后续步骤",
+        "步骤条不要放进滚动区"
+      ],
+      "previewRoute": "/step-form",
+      "source": "src/pages/StepForm/index.vue",
+      "tags": [
+        "表单",
+        "分步",
+        "步骤条",
+        "大型录入",
+        "子表单"
+      ],
+      "doc": "references/patterns/page-step-form.md"
+    },
+    {
+      "id": "page-tree-table",
+      "kind": "page-template",
+      "title": "左树右表列表页",
+      "status": "stable",
+      "whenToUse": [
+        "主子表结构的列表页",
+        "数据按层级归属（组织/分类/仓库/项目）",
+        "需先选主数据再看子数据",
+        "主子各自增删改查"
+      ],
+      "whenNotToUse": [
+        "单表列表→简单列表页",
+        "卡片化呈现→卡片列表页",
+        "层级只用于筛选而非归属→简单列表页加筛选项"
+      ],
+      "keyStructure": [
+        "页头(标题+帮助文档)",
+        "左树面板260px(新增下拉+搜索+a-tree)",
+        "右侧子表区(操作栏+表格+分页)",
+        "首屏不预选+未选主数据时右侧空状态"
+      ],
+      "variants": [
+        "已选主数据（展示子表）",
+        "未选主数据（空状态引导）",
+        "树搜索过滤"
+      ],
+      "composeWith": [
+        "a-tree",
+        "a-table",
+        "a-pagination",
+        "a-input",
+        "a-dropdown",
+        "a-button",
+        "a-empty",
+        "a-link",
+        "filter-bar"
+      ],
+      "composeBoundary": [
+        "左树固定260px右侧自适应",
+        "左右各自内部滚动页面不整体滚",
+        "树选中项是右侧数据的唯一来源",
+        "子表创建依赖当前主数据"
+      ],
+      "pitfalls": [
+        "切主数据后忘记复位分页与清空勾选",
+        "未选主数据时直接显示空表格让用户困惑",
+        "子表创建没绑定当前主数据产生挂空记录",
+        "删除主数据未提示会级联删除子数据",
+        "树节点操作常驻显示干扰浏览"
+      ],
+      "previewRoute": "/tree-table",
+      "source": "src/pages/TreeTable/index.vue",
+      "figma": "219:4241",
+      "tags": [
+        "列表",
+        "主子表",
+        "树",
+        "表格"
+      ],
+      "doc": "references/patterns/page-tree-table.md"
+    }
+  ],
+  "components": [
+    {
+      "id": "alert",
+      "kind": "component",
+      "title": "警告提示 Alert",
+      "whenToUse": [
+        "页内持久的提示/警告/说明",
+        "表单顶部填写须知"
+      ],
+      "whenNotToUse": [
+        "操作后瞬时反馈→Message",
+        "需用户确认→Modal/Popconfirm",
+        "全局富通知→Notification"
+      ],
+      "variants": [
+        "info/success/warning/error 四类型",
+        "可关闭",
+        "带标题+描述"
+      ],
+      "composeWith": [
+        "表单顶部",
+        "页面提示区"
+      ],
+      "composeBoundary": [
+        "用于页内内联提示不用于瞬时反馈"
+      ],
+      "pitfalls": [
+        "不要用 Alert 做瞬时操作反馈(那是 Message)"
+      ],
+      "tags": [
+        "反馈",
+        "提示"
+      ],
+      "doc": "references/component-selection/alert.md"
+    },
+    {
+      "id": "badge",
+      "kind": "component",
+      "title": "徽标 Badge",
+      "whenToUse": [
+        "状态点+文字",
+        "数字/未读计数",
+        "通知标记"
+      ],
+      "whenNotToUse": [
+        "分类标注→a-tag",
+        "大段说明→文字"
+      ],
+      "variants": [
+        "status 状态点(processing/success/warning/danger/normal)",
+        "count 计数",
+        "dot 圆点"
+      ],
+      "composeWith": [
+        "a-table(状态列)",
+        "文字"
+      ],
+      "composeBoundary": [
+        "状态不只靠颜色需带文字",
+        "表格状态列用 status+text"
+      ],
+      "pitfalls": [
+        "独立计数徽标注意垂直居中"
+      ],
+      "tags": [
+        "数据展示",
+        "状态"
+      ],
+      "doc": "references/component-selection/badge.md"
+    },
+    {
+      "id": "card",
+      "kind": "component",
+      "title": "卡片 Card",
+      "whenToUse": [
+        "内容分块承载",
+        "卡片列表/网格项",
+        "仪表板区块"
+      ],
+      "whenNotToUse": [
+        "规整多列数据→表格",
+        "纯分隔用间距即可不必卡片"
+      ],
+      "variants": [
+        "带标题(title+extra)",
+        "无标题纯 body",
+        "网格项"
+      ],
+      "composeWith": [
+        "a-card-meta",
+        "a-grid",
+        "a-avatar",
+        "a-link"
+      ],
+      "composeBoundary": [
+        "白页面上用边框(默认 bordered)",
+        "灰底仪表板上用无边框白卡(:bordered=false)+大圆角+极轻阴影",
+        "圆角用 var(--border-radius-large)"
+      ],
+      "pitfalls": [
+        "卡片网格用 CSS auto-fill/minmax 不写死列数"
+      ],
+      "tags": [
+        "数据展示",
+        "容器"
+      ],
+      "doc": "references/component-selection/card.md"
+    },
+    {
+      "id": "form",
+      "kind": "component",
+      "title": "表单 Form",
+      "whenToUse": [
+        "结构化字段录入/编辑",
+        "需要校验"
+      ],
+      "whenNotToUse": [
+        "纯展示→描述列表",
+        "单个开关/输入→直接用控件"
+      ],
+      "variants": [
+        "垂直布局(label 在上)",
+        "水平布局",
+        "内联 inline"
+      ],
+      "composeWith": [
+        "a-form-item",
+        "a-grid(a-row/a-col)",
+        "a-input",
+        "a-select",
+        "a-switch",
+        "a-date-picker",
+        "a-radio-group"
+      ],
+      "composeBoundary": [
+        "多列用响应式断点 xs/sm/lg 不写死 span",
+        "整行字段 span=24",
+        "提交与校验二选一不混用"
+      ],
+      "pitfalls": [
+        "声明式 @submit-success 与命令式 validate() 二选一",
+        "校验规则写在 rules"
+      ],
+      "tags": [
+        "表单",
+        "录入"
+      ],
+      "doc": "references/component-selection/form.md"
+    },
+    {
+      "id": "menu",
+      "kind": "component",
+      "title": "菜单 Menu",
+      "whenToUse": [
+        "侧边/顶部导航",
+        "多级子菜单"
+      ],
+      "whenNotToUse": [
+        "页内内容切换→a-tabs",
+        "命令浮层→a-dropdown"
+      ],
+      "variants": [
+        "垂直(侧边)",
+        "水平(顶部)",
+        "含子菜单"
+      ],
+      "composeWith": [
+        "a-sub-menu",
+        "a-menu-item"
+      ],
+      "composeBoundary": [
+        "全局 Layout 已封装侧边菜单+layout-menu.less 样式",
+        "新增页面在 menuItems 追加而非重写 Layout"
+      ],
+      "pitfalls": [
+        "选中态样式已定制(白底+primary-7+medium)",
+        "激活时 hover 保持白色"
+      ],
+      "tags": [
+        "导航"
+      ],
+      "doc": "references/component-selection/menu.md"
+    },
+    {
+      "id": "modal",
+      "kind": "component",
+      "title": "对话框 Modal",
+      "whenToUse": [
+        "轻量确认",
+        "弹窗内录入/编辑",
+        "不跳转的临时任务"
+      ],
+      "whenNotToUse": [
+        "字段极多的长流程→独立表单页",
+        "侧向持久面板→a-drawer"
+      ],
+      "variants": [
+        "确认弹窗(400)",
+        "弹窗表单(520/720)",
+        "含表格弹窗(1000)",
+        "全屏 fullscreen"
+      ],
+      "composeWith": [
+        "a-form",
+        "a-button"
+      ],
+      "composeBoundary": [
+        "宽度只有 520/720/1000 三档且不超过 1000",
+        "1000 档仅当弹窗内含表格等宽组件",
+        "确认类(simple)固定 400 不传 width",
+        "列≤3",
+        "body max-height 内联滚动保证底部按钮可见",
+        "on-before-ok 返回 Promise 控制校验后关闭",
+        "窄屏宽不超视口"
+      ],
+      "pitfalls": [
+        "写 712/800/960 这类非档位宽度",
+        "弹窗里没表格却用 1000 档",
+        "给确认类弹窗传 width",
+        "arco-modal 是 content-box 导致 simple 模式 400 实际渲染成 464（需 box-sizing:border-box 覆盖）",
+        "关闭图标用 Arco 默认不替换",
+        "unmount-on-close 重置状态"
+      ],
+      "tags": [
+        "反馈",
+        "弹窗",
+        "表单"
+      ],
+      "doc": "references/component-selection/modal.md"
+    },
+    {
+      "id": "pagination",
+      "kind": "component",
+      "title": "分页 Pagination",
+      "whenToUse": [
+        "列表/表格分页"
+      ],
+      "whenNotToUse": [
+        "无限滚动场景",
+        "数据量极小无需分页"
+      ],
+      "variants": [
+        "基础",
+        "带跳转(show-jumper)",
+        "带页大小(show-page-size)",
+        "simple"
+      ],
+      "composeWith": [
+        "a-table",
+        "a-list",
+        "卡片网格"
+      ],
+      "composeBoundary": [
+        "total 与真实数据联动不写死",
+        "筛选后复位 current=1",
+        "列表页布局总数左对齐翻页器右对齐"
+      ],
+      "pitfalls": [
+        "服务端分页 total 取接口返回",
+        "客户端取数据长度"
+      ],
+      "tags": [
+        "导航",
+        "列表"
+      ],
+      "doc": "references/component-selection/pagination.md"
+    },
+    {
+      "id": "select",
+      "kind": "component",
+      "title": "选择器 Select",
+      "whenToUse": [
+        "从有限选项单选/多选",
+        "需搜索或远程搜索的选择"
+      ],
+      "whenNotToUse": [
+        "选项极少(2-3)→a-radio-group",
+        "布尔→a-switch",
+        "层级数据→a-tree-select"
+      ],
+      "variants": [
+        "单选",
+        "多选",
+        "可搜索",
+        "远程加载",
+        "选项分组"
+      ],
+      "composeWith": [
+        "a-option",
+        "a-optgroup",
+        "a-input-group"
+      ],
+      "composeBoundary": [
+        "下拉箭头用 Arco 默认不替换",
+        "提供 allow-clear 清除"
+      ],
+      "pitfalls": [
+        "远程搜索加防抖",
+        "大数据量用虚拟列表"
+      ],
+      "tags": [
+        "表单",
+        "选择"
+      ],
+      "doc": "references/component-selection/select.md"
+    },
+    {
+      "id": "table",
+      "kind": "component",
+      "title": "表格 Table",
+      "whenToUse": [
+        "规整多列结构化数据",
+        "需要行选择/排序/分页",
+        "需状态列"
+      ],
+      "whenNotToUse": [
+        "图文混合每条信息丰富→卡片(a-card)",
+        "少量键值展示→描述列表/详情摘要"
+      ],
+      "variants": [
+        "基础表格",
+        "行选择(checkbox)",
+        "可编辑子表格",
+        "撑满父容器高度"
+      ],
+      "composeWith": [
+        "a-pagination",
+        "a-badge",
+        "a-input-group",
+        "a-button"
+      ],
+      "composeBoundary": [
+        "分页独立于表格且 total 与真实数据联动",
+        "状态列用 a-badge 不只靠颜色",
+        "操作列用 a-link/text 按钮"
+      ],
+      "pitfalls": [
+        "插槽 record 为 any 用接受 string 的 helper 查表避免 TS7053",
+        "撑满高度需 scroll y 100% + 容器 flex"
+      ],
+      "tags": [
+        "数据展示",
+        "列表"
+      ],
+      "doc": "references/component-selection/table.md"
+    },
+    {
+      "id": "tabs",
+      "kind": "component",
+      "title": "标签页 Tabs",
+      "whenToUse": [
+        "同一区域切换多组内容",
+        "列表页多状态切换(待办/已办)"
+      ],
+      "whenNotToUse": [
+        "页面级导航→菜单/路由",
+        "步骤流程→a-steps"
+      ],
+      "variants": [
+        "line(默认)",
+        "card",
+        "capsule(胶囊)",
+        "rounded",
+        "text"
+      ],
+      "composeWith": [
+        "a-tab-pane",
+        "a-badge"
+      ],
+      "composeBoundary": [
+        "页内内容切换不做页面跳转",
+        "胶囊型默认右对齐需按需覆盖为左对齐"
+      ],
+      "pitfalls": [
+        "胶囊 tabs 默认 justify-content flex-end 右对齐",
+        "需覆盖为 flex-start 改左对齐"
+      ],
+      "tags": [
+        "数据展示",
+        "切换"
+      ],
+      "doc": "references/component-selection/tabs.md"
+    }
+  ],
+  "sharedComponents": [
+    {
+      "id": "filter-bar",
+      "kind": "shared-component",
+      "title": "复合筛选器 FilterBar",
+      "status": "stable",
+      "whenToUse": [
+        "任何列表类页面模板的搜索/筛选区都应引用本组件",
+        "只需筛选方案/搜索框/筛选面板中的任意组合",
+        "标题位置需要放置动态内容而非纯文字"
+      ],
+      "whenNotToUse": [
+        "页头结构与本组件差异较大→不要硬套"
+      ],
+      "keyStructure": [
+        "标题slot",
+        "筛选方案下拉(开关)",
+        "搜索框(开关，内含可选字段下拉)",
+        "筛选面板展开按钮+面板(开关)"
+      ],
+      "variants": [
+        "三个开关全开(基础列表页)",
+        "只留搜索框",
+        "标题为纯文本",
+        "标题为radio-button切换视图"
+      ],
+      "composeWith": [
+        "a-select",
+        "a-input-group",
+        "a-button",
+        "a-radio-group"
+      ],
+      "composeBoundary": [
+        "组件只管筛选行与面板本身",
+        "外层header的padding/分割线由页面容器决定",
+        "筛选面板表单值的存取逻辑由页面实现"
+      ],
+      "pitfalls": [
+        "显隐只能走三个开关不能靠options/fields长度自动判断否则异步数据未到位时会误判",
+        "三个开关默认全开不需要的要显式传false",
+        "筛选面板查询后要记得复位分页",
+        "不推荐关掉搜索框只留筛选面板因为面板默认折叠会导致进页面看不到任何筛选条件"
+      ],
+      "source": "src/components/FilterBar.vue",
+      "tags": [
+        "列表",
+        "筛选",
+        "共享组件"
+      ],
+      "doc": "references/components-shared/filter-bar.md"
+    }
+  ],
+  "businessProducts": [
+    {
+      "product": "msc",
+      "productName": "MSC · 全球营销云中台",
+      "triggers": [
+        "MSC",
+        "全球营销云中台",
+        "营销云中台",
+        "营销中台"
+      ],
+      "components": [
+        "msc-attachment-upload"
+      ]
+    }
+  ],
+  "businessComponents": [
+    {
+      "id": "msc-attachment-upload",
+      "kind": "business-component",
+      "product": "msc",
+      "productName": "MSC · 全球营销云中台",
+      "triggers": [
+        "MSC",
+        "全球营销云中台",
+        "营销云中台",
+        "营销中台"
+      ],
+      "title": "MSC 附件上传",
+      "status": "stable",
+      "whenToUse": [
+        "MSC 表单中的附件上传",
+        "需要详细呈现已上传附件",
+        "需要对已上传附件预览/下载/删除",
+        "需要批量下载附件"
+      ],
+      "whenNotToUse": [
+        "非 MSC 产品→用原生 a-upload",
+        "只需上传不需要附件明细表→用原生 a-upload",
+        "图片墙/头像裁剪等场景→用 a-upload 的图片模式"
+      ],
+      "replaces": "a-upload",
+      "keyStructure": [
+        "字段名label",
+        "点击上传按钮",
+        "格式与大小提示",
+        "已上传附件表格(附件名称/文件大小/状态/操作)",
+        "批量下载"
+      ],
+      "variants": [
+        "默认态（空列表）",
+        "上传后（含成功/失败行）",
+        "仅查看（readOnly）"
+      ],
+      "composeWith": [
+        "a-upload",
+        "a-table",
+        "a-badge",
+        "a-link",
+        "a-button"
+      ],
+      "composeBoundary": [
+        "组件只呈现+抛事件不实现真实上传下载",
+        "fileList 由宿主受控",
+        "size 为展示用字符串不在组件内格式化",
+        "操作列 fixed right 需配 scroll"
+      ],
+      "pitfalls": [
+        "非 MSC 场景误用",
+        "表格插槽 record 是 any 直接索引会 TS7053",
+        "上传失败行不该出现下载/预览",
+        "仅查看态忘了去掉删除与上传入口",
+        "无成功文件时批量下载要禁用"
+      ],
+      "source": "src/components/msc/MscAttachmentUpload.vue",
+      "figma": "5926:53694",
+      "tags": [
+        "MSC",
+        "业务组件",
+        "附件",
+        "上传",
+        "表单"
+      ],
+      "doc": "references/components-business/msc/attachment-upload.md"
+    }
+  ]
+}

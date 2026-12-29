@@ -1,0 +1,160 @@
+/*
+ * MSC 移动端设计 token
+ * 来源：Figma Variables（fileKey S8QYNfrcCBwMcjiuhUlJZT，node 2537:10951）
+ * 命名沿用 Pangea / Arco 体系，前缀 --m-；再映射给 Vant 的 --van-* 变量。
+ */
+:root {
+  /* 品牌 */
+  --m-primary: #22bbb3;          /* primary-5：移动端主色（有意比 PC 的 primary-6 浅一档） */
+  --m-primary-active: #00aaa6;   /* primary-6：按下态 */
+  --m-primary-light: #e8fffb;    /* primary-1：浅底 */
+  --m-primary-3: #90ddd9;        /* 描边按钮边框（信天翁按钮规范 26:2291） */
+  --m-primary-soft: #ecf8f8;     /* 浅色按钮底（信天翁按钮规范 26:2291） */
+  --m-primary-alpha-15: color-mix(in srgb, var(--m-primary) 15%, transparent); /* 独立按钮底（Figma 5350:5632） */
+
+  /* 语义（Figma 暂无，沿用 Pangea PC 语义色；red 用 Figma 场景红） */
+  --m-danger: #ff3333;           /* 场景 color/red：金额、负数、欠款、错误 */
+  --m-danger-light: #ffece8;
+  --m-success: #00b42a;
+  --m-success-light: #e8ffea;
+  --m-warning: #ff7d00;
+  --m-warning-light: #fff7e8;
+  --m-info: #165dff;
+  --m-info-light: #e8f3ff;
+  /* 通知栏（信天翁 198:5223）：底 / 字 */
+  --m-notice-warning-bg: #fff3e8; --m-notice-warning-fg: #ff7d00;
+  --m-notice-success-bg: #ecf8f8; --m-notice-success-fg: #22bbb3;
+  --m-notice-danger-bg: #fff2f0;  --m-notice-danger-fg: #f83a3a;
+  --m-notice-info-bg: #edf6ff;    --m-notice-info-fg: #1890ff;
+
+  /* 文字 */
+  --m-text-1: #1d2129;
+  --m-text-2: #4e5969;
+  --m-text-3: #86909c;
+  --m-text-4: #c9cdd4;           /* gray-4：禁用 / 占位 */
+
+  /* 背景与线 */
+  --m-bg-page: #f2f3f5;          /* gray-2：页面底色 */
+  --m-bg-card: #ffffff;
+  --m-fill-1: #f7f8fa;           /* 卡片内分组底色 */
+  --m-border: #e5e6eb;           /* border-2 */
+
+  /* 字号 / 行高（Figma 文字样式档位） */
+  --m-font-10: 10px; --m-lh-10: 14px;
+  --m-font-12: 12px; --m-lh-12: 18px;
+  --m-font-14: 14px; --m-lh-14: 20px;
+  --m-font-16: 16px; --m-lh-16: 22px;
+  --m-font-18: 18px; --m-lh-18: 26px;   /* 导航标题、金额整数 */
+  --m-weight-regular: 400;
+  --m-weight-medium: 500;
+
+  /* 间距 / 圆角 / 尺寸 */
+  --m-page-gutter: 12px;         /* 规范：页面内左右边距 12 */
+  --m-section-gap: 20px;         /* 区块之间 */
+  --m-block-gap: 8px;            /* 区块内（标题与卡片、卡片与卡片） */
+  --m-card-padding: 12px;
+  --m-radius-card: 12px;         /* 规范：所有卡片圆角 12 */
+  --m-radius-ctrl: 4px;          /* 按钮、tag、输入框 */
+  --m-navbar-height: 44px;
+  --m-btn-height: 44px;
+  --m-touch-min: 44px;
+
+  /* 浮层（信天翁移动端规范） */
+  --m-mask: rgba(0, 0, 0, 0.65);           /* 遮罩 62:3368 */
+  --m-toast-bg: rgba(29, 33, 41, 0.7);     /* 轻提示 63:3111：text-1 @70% */
+  --m-radius-toast: 12px;
+  --m-radius-dialog: 16px;
+  --m-dialog-width: 303px;
+  --m-radius-pill: 999px;                  /* 按钮一律胶囊 26:2291 */
+
+  --m-font-family: 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+
+  /* ---------- 映射到 Vant 4 ---------- */
+  --van-primary-color: var(--m-primary);
+  --van-success-color: var(--m-success);
+  --van-danger-color: var(--m-danger);
+  --van-warning-color: var(--m-warning);
+  --van-text-color: var(--m-text-1);
+  --van-text-color-2: var(--m-text-3);
+  --van-text-color-3: var(--m-text-4);
+  --van-active-color: var(--m-bg-page);
+  --van-background: var(--m-bg-page);
+  --van-background-2: var(--m-bg-card);
+  --van-border-color: var(--m-border);
+  --van-base-font: var(--m-font-family);
+  --van-font-size-md: 14px;
+  --van-line-height-md: 20px;
+  --van-radius-md: var(--m-radius-ctrl);
+
+  /* 按钮 · 信天翁 26:2291：全部胶囊；large 44/16 · normal 40/16 · small 32/12 · mini 28/12 */
+  --van-button-radius: var(--m-radius-pill);
+  --van-button-round-radius: var(--m-radius-pill);
+  --van-button-large-height: 44px;
+  --van-button-default-height: 40px;
+  --van-button-default-font-size: 16px;
+  --van-button-normal-padding: 0 16px;
+  --van-button-normal-font-size: 16px;
+  --van-button-small-height: 32px;
+  --van-button-small-font-size: 12px;
+  --van-button-small-padding: 0 16px;
+  --van-button-mini-height: 28px;
+  --van-button-mini-font-size: 12px;
+  --van-button-mini-padding: 0 12px;
+  --van-button-default-background: var(--m-bg-page);
+  --van-button-default-border-color: var(--m-bg-page);
+  --van-button-default-color: var(--m-text-1);
+  --van-button-plain-background: transparent; /* 描边按钮无填充（取消 / 次要按钮浮在灰底上） */
+  --van-button-disabled-opacity: 0.4;
+
+  /* 轻提示 · 信天翁 63:3111 */
+  --van-toast-background: var(--m-toast-bg);
+  --van-toast-radius: var(--m-radius-toast);
+  --van-toast-font-size: 14px;
+  --van-toast-line-height: 20px;
+  --van-toast-max-width: 272px;
+  --van-toast-text-padding: 16px 24px;
+  --van-toast-text-min-width: 0;
+  --van-toast-default-padding: 16px;
+  --van-toast-default-width: auto;
+  --van-toast-default-min-height: 84px;
+  --van-toast-icon-size: 24px;
+
+  /* 对话框 · 信天翁 72:1595 */
+  --van-dialog-width: var(--m-dialog-width);
+  --van-dialog-radius: var(--m-radius-dialog);
+  --van-dialog-font-size: 16px;
+  --van-dialog-header-font-weight: 500;
+  --van-dialog-header-line-height: 22px;
+  --van-dialog-header-padding-top: 20px;
+  --van-dialog-header-isolated-padding: 36px 24px;
+  --van-dialog-message-font-size: 14px;
+  --van-dialog-message-line-height: 20px;
+  --van-dialog-message-padding: 24px;
+  --van-dialog-has-title-message-padding-top: 12px;
+  --van-dialog-has-title-message-text-color: var(--m-text-1);
+  --van-dialog-round-button-height: 40px;
+
+  /* 遮罩 · 信天翁 62:3368 */
+  --van-overlay-background: var(--m-mask);
+
+  --van-cell-font-size: 14px;
+  --van-cell-line-height: 20px;
+  /* 表单项 · 信天翁 field-input 204:1333：行高 48 = 14 + 20 + 14，左右 12，label 14 Medium 黑，值 14 右对齐，占位 text-3 */
+  --van-cell-vertical-padding: 14px;
+  --van-cell-horizontal-padding: 12px;
+  --van-cell-right-icon-color: var(--m-text-3);
+  --van-field-label-width: auto;
+  --van-field-label-margin-right: 12px;
+  --van-field-label-color: var(--m-text-1);
+  --van-field-input-text-color: var(--m-text-1);
+  --van-field-placeholder-text-color: var(--m-text-3);
+  --van-field-required-mark-color: #f83a3a;
+
+  --van-checkbox-size: 18px;
+  --van-radio-size: 18px;
+  --van-tag-radius: var(--m-radius-ctrl);
+  --van-popup-round-radius: 12px;
+  --van-dropdown-menu-height: 44px;
+  --van-dropdown-menu-title-font-size: 14px;
+  --van-dropdown-menu-box-shadow: none;
+}

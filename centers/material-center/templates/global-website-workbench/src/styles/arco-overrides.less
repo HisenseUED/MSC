@@ -1,0 +1,121 @@
+/**
+ * Arco 全局样式覆盖（非 scoped，全局生效）
+ * ------------------------------------------------------------------
+ * 只放**跨页面的设计约束级**覆盖；页面局部样式请写在各自组件的 <style scoped> 里。
+ * 引入位置：src/main.ts（在主题 theme.css 之后）。
+ */
+
+/* 确认类对话框（Modal.confirm / warning / info / error / success —— simple 模式）宽度 = 400px。
+ *
+ * 为什么需要这条覆盖：Arco 的 `.arco-modal` 是 **content-box**。
+ *   - 普通对话框：水平内边距在 `.arco-modal-body` 上，根节点 padding 为 0
+ *     → `width: 520/720/1000` 就是实际视觉宽度，无需处理。
+ *   - simple 模式：Arco 把 `padding: 24px 32px 32px` 加在**根节点**上，并设 `width: 400px`
+ *     → content-box 下实际渲染成 400 + 32 + 32 = **464px**，比规范宽 64px。
+ * 改成 border-box 后，Arco 自带的 `width: 400px` 才等于规范要求的视觉宽度 400px。
+ * 因此确认类弹窗**不需要也不应该再传 width**，保持默认即可。 */
+.arco-modal-simple {
+  box-sizing: border-box;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ * MSC 定制：弹窗四角统一 8px + 底部圆角修复
+ * ───────────────────────────────────────────────────────────────────
+ * 背景（两个坑）：
+ *  1) Arco `.arco-modal` 默认圆角取 --border-radius-medium = 4px，并非 8px。
+ *  2) 无 footer 时 `.arco-modal-body` 是弹窗最后一个元素、且 overflow:auto 为矩形滚动
+ *     容器，默认不带圆角 → 会盖住容器底部圆角，右下角（和左下角）呈直角。
+ * 选择器铁律：modal-class 的类名加在 `.arco-modal` 元素**本身**，必须用同元素复合
+ *     选择器 `.arco-modal.xxx`；用后代选择器 `.xxx .arco-modal` 匹配不到，等于没写。
+ *
+ * 用法：给需要 8px 圆角的弹窗加 modal-class="pg-modal"（表格类/内容型弹窗推荐默认带上）。
+ */
+.arco-modal.pg-modal {
+  border-radius: var(--border-radius-large); /* 8px，用 token 以通过 check-tokens */
+  overflow: hidden;
+  /* 高度随视口自适应：整体 ≤ 视口 − 80px（上下各 40px 安全距离）。
+   * 不要覆盖 display（保留 Arco 的 inline-block），否则破坏 align-center 居中。
+   * body 的 maxHeight 由组件内联 body-style 动态控制并内部滚动。 */
+  top: 0;
+  max-height: calc(100vh - 80px);
+}
+
+.arco-modal.pg-modal .arco-modal-body {
+  border-bottom-left-radius: var(--border-radius-large);
+  border-bottom-right-radius: var(--border-radius-large);
+}
+
+/* 弹窗顶部提示条（Alert）：紧贴标题栏、左右拉通、无圆角。
+ * 必须是 .arco-modal-body 的直接第一个子节点；抵消 body 默认内边距（上 24px / 左右 20px）。 */
+.arco-modal.pg-modal .pg-modal-alert {
+  width: calc(100% + 40px);
+  margin: -24px -20px 12px;
+  border-radius: 0;
+}
+
+/* ═══ 确认类弹窗（Modal.confirm / warning / info … simple 模式）：标题居左、按钮居右 ═══
+ * Arco 默认标题与按钮都居中（标题带 .arco-modal-title-align-center）；MSC 规范统一为：
+ * 图标 + 标题靠左，底部「取消 / 确定」靠右。选择器需叠加类提高优先级，否则被按需加载的组件样式盖住。 */
+.arco-modal.arco-modal-simple .arco-modal-header {
+  justify-content: flex-start;
+}
+.arco-modal.arco-modal-simple .arco-modal-title,
+.arco-modal.arco-modal-simple .arco-modal-title.arco-modal-title-align-center {
+  justify-content: flex-start;
+  text-align: left;
+}
+.arco-modal.arco-modal-simple .arco-modal-footer {
+  text-align: right;
+}
+
+/* ═══ 分页器宽度填充（MSC 全局统一）：「共 N 条」靠最左，页码 / 每页条数 / 跳转靠最右，整条撑满容器宽度 ═══
+ * 适用于所有表格 / 列表分页（页面、弹窗、抽屉一律如此）。 */
+.arco-pagination {
+  width: 100%;
+  justify-content: flex-end;
+}
+/* 叠加父类提高优先级：Arco 组件样式（按需加载、后注入）里 .arco-pagination-total 自带 margin-right:8px，同权重会被盖住 */
+.arco-pagination .arco-pagination-total {
+  margin-right: auto;
+}
+
+/* 状态 Badge 的文字字号跟随所在容器：Arco 默认写死 12px，放进 14px 的表格 / 详情字段里会比纯文本小一号。
+ * 选择器多叠一层类：Arco 组件样式按需加载、后注入，同权重会被盖住 */
+.arco-badge.arco-badge-status .arco-badge-status-text {
+  font-size: inherit;
+  line-height: 1.5715;
+}
+
+/* 表单项标题右侧的小问号（a-form-item 的 tooltip）统一用 fill-5；
+ * 多叠一层 .arco-form-item，否则同权重会被按需加载、后注入的 Arco 样式盖住 */
+.arco-form-item .arco-form-item-label-tooltip {
+  color: var(--color-fill-5);
+}
+
+/* 表格外框圆角 8px（加 .pg-round-table 的带边框表格）
+ * Arco 的外框由「容器上 / 左边线 + 单元格右 / 下边线」拼出，容器只有上两个角有圆角，下面是直角。
+ * 做法：边框画在最外层 .arco-table 上并裁切圆角；容器自己的线去掉，单元格多出来的右 / 下边线用负外边距挤到外层之外被裁掉。 */
+.arco-table.pg-round-table {
+  overflow: hidden;
+  border: 1px solid var(--color-neutral-3);
+  border-radius: var(--border-radius-large);
+}
+.arco-table.pg-round-table .arco-table-container {
+  margin: 0 -1px -1px 0;
+  border: 0;
+  border-radius: 0;
+}
+
+/* 语言切换下拉：当前语言用主色 + 对勾 */
+.arco-dropdown-option.is-current {
+  color: rgb(var(--primary-6));
+}
+.lang-opt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 96px;
+}
+.lang-opt__check {
+  margin-left: 12px;
+}

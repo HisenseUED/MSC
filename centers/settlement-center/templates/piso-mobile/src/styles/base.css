@@ -1,0 +1,46 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--m-font-family);
+  font-size: var(--m-font-14);
+  line-height: var(--m-lh-14);
+  color: var(--m-text-1);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  /* 桌面预览时手机外的底色 */
+  background: #dfe2e7;
+}
+
+#app {
+  height: 100%;
+}
+
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+/* 数字等宽，金额、编号对齐更稳 */
+.m-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 全局隐藏滚动条（仍可滚动） */
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}

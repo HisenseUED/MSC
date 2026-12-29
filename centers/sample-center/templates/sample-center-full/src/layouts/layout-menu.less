@@ -1,0 +1,204 @@
+/**
+ * Pangea 侧边栏菜单自定义样式
+ * ------------------------------------------------------------------
+ * 覆盖 Arco Design Menu 组件默认样式，匹配 Figma 设计稿「Pangea Design PC Templates」。
+ *
+ * 核心差异（vs Arco 默认）：
+ * - 菜单背景透明（继承 sidebar 的 fill-2 背景）
+ * - 一级菜单文字 13px，图标 12px，padding 8px/6px，圆角 4px
+ * - 选中态：白色背景 + primary-7 文字 + medium 字重（非 Arco 默认的 primary-6 背景色块）
+ * - 二级菜单文字 12px，左缩进 28px
+ * - 菜单项间距 4px
+ * - 无边框、无底部分割线
+ */
+
+/* ═══════════ 顶部横向模块菜单（a-menu mode="horizontal"） ═══════════ */
+/* Arco 组件样式懒加载注入在全局 less 之后，且 `.arco-menu-horizontal .arco-menu-item`
+ * 与本文选择器同级；覆盖 Arco 默认（inner padding 14/20、item 高度等）需**更高特异性 + !important**，
+ * 否则会退回 Arco 默认样式、看起来「不像 horizontal 菜单」。 */
+.pg-layout__module-menu.arco-menu {
+  height: 48px !important;
+  background: transparent !important;
+  border-bottom: none !important;
+}
+
+/* 去掉 Arco 默认 inner 的 14px/20px 内边距，让菜单与 Header 等高；
+ * overflow:hidden 覆盖 Arco 基础 `.arco-menu-inner{overflow:auto}`——否则强制 48px 高时内容
+ * 略超出会在 header 右侧冒出一条竖向滚动条。 */
+.pg-layout__module-menu.arco-menu .arco-menu-inner {
+  height: 48px !important;
+  padding: 0 !important;
+  align-items: center !important;
+  overflow: hidden !important;
+}
+
+/* 菜单项：撑满 48px 高、文字垂直居中；下划线贴 header 底 */
+.pg-layout__module-menu.arco-menu .arco-menu-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 48px !important;
+  line-height: 48px !important;
+  margin: 0 !important;
+  padding: 0 16px !important;
+  font-size: 14px !important;
+  color: var(--color-text-2) !important;
+  background: transparent !important;
+}
+
+.pg-layout__module-menu.arco-menu .arco-menu-item:not(:first-child) {
+  margin-left: 8px !important;
+}
+
+.pg-layout__module-menu.arco-menu .arco-menu-item:hover {
+  color: var(--color-text-1) !important;
+  background: transparent !important;
+}
+
+.pg-layout__module-menu.arco-menu .arco-menu-item.arco-menu-selected {
+  color: rgb(var(--primary-6)) !important;
+  font-weight: 500 !important;
+}
+
+/* 选中态：底部青绿下划线（贴合设计稿），盖住 Arco 默认指示器 */
+.pg-layout__module-menu.arco-menu .arco-menu-item.arco-menu-selected::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 2px;
+  background: rgb(var(--primary-6));
+  border-radius: var(--border-radius-small);
+}
+
+/* ═══════════ 侧边栏菜单容器 ═══════════ */
+.pg-layout__menu-wrap .arco-menu {
+  background: transparent;
+  border-right: none;
+}
+
+/* 去掉 arco 默认内边距（含 vertical 变体） */
+.pg-layout__menu-wrap .arco-menu-inner,
+.pg-layout__menu-wrap .arco-menu-vertical .arco-menu-inner {
+  padding: 0;
+}
+
+/* ═══════════ 一级菜单项 ═══════════ */
+/* 默认态：透明背景（用 !important 覆盖 arco 懒加载注入的组件样式） */
+.pg-layout__menu-wrap .arco-menu-item,
+.pg-layout__menu-wrap .arco-menu-inline-header {
+  margin-bottom: 4px;
+  padding: 6px 8px;
+  border-radius: var(--border-radius-medium);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-text-1);
+  background: transparent !important;
+  height: auto;
+  min-height: unset;
+}
+
+/* 菜单项图标 */
+.pg-layout__menu-wrap .arco-menu-item .arco-menu-icon,
+.pg-layout__menu-wrap .arco-menu-inline-header .arco-menu-icon {
+  font-size: 12px;
+  margin-right: 8px;
+}
+
+/* Hover（未选中）：浅灰遮罩 rgba(0,0,0,0.06） */
+.pg-layout__menu-wrap .arco-menu-item:not(.arco-menu-selected):hover,
+.pg-layout__menu-wrap .arco-menu-inline-header:hover {
+  background: rgba(0, 0, 0, 0.06) !important;
+  color: var(--color-text-1);
+}
+
+/* ═══════════ 选中态（核心差异） ═══════════ */
+/* 选中：白色背景 + primary-7 文字 + medium 字重
+   （color 必须 !important：Arco 的 .arco-menu-light .arco-menu-item.arco-menu-selected
+    特异性 0,4,0 高于本选择器，不加 !important 会被 Arco 默认色覆盖） */
+.pg-layout__menu-wrap .arco-menu-item.arco-menu-selected {
+  background: var(--color-bg-1) !important;
+  color: rgb(var(--primary-7)) !important;
+  font-weight: 500;
+}
+
+/* 选中 + hover：保持白色背景不变 */
+.pg-layout__menu-wrap .arco-menu-item.arco-menu-selected:hover {
+  background: var(--color-bg-1) !important;
+  color: rgb(var(--primary-7)) !important;
+}
+
+/* 选中项图标同步 primary-7 */
+.pg-layout__menu-wrap .arco-menu-item.arco-menu-selected .arco-menu-icon {
+  color: rgb(var(--primary-7)) !important;
+}
+
+/* 去掉 Arco 默认的左侧竖条指示器 */
+.pg-layout__menu-wrap .arco-menu-item.arco-menu-selected::before {
+  display: none;
+}
+
+/* ═══════════ 子菜单（二级） ═══════════ */
+/* 二级菜单不使用图标：隐藏 Arco 的图标缩进占位（arco-menu-indent-list），
+   二级缩进改由下面的 padding-left 控制 */
+.pg-layout__menu-wrap .arco-menu-indent-list {
+  display: none;
+}
+
+/* 二级项高度用 padding 调到 32px（line-height 20 + 上下 6） */
+.pg-layout__menu-wrap .arco-menu-inline .arco-menu-item {
+  padding: 6px 8px 6px 28px !important;
+  font-size: 12px;
+  line-height: 20px;
+  margin-bottom: 2px;
+  color: var(--color-text-2);
+}
+
+.pg-layout__menu-wrap .arco-menu-inline .arco-menu-item:not(.arco-menu-selected):hover {
+  background: rgba(0, 0, 0, 0.06) !important;
+  color: var(--color-text-2);
+}
+
+.pg-layout__menu-wrap .arco-menu-inline .arco-menu-item.arco-menu-selected,
+.pg-layout__menu-wrap .arco-menu-inline .arco-menu-item.arco-menu-selected:hover {
+  color: rgb(var(--primary-7)) !important;
+  background: var(--color-bg-1) !important;
+  font-weight: 500;
+}
+
+/* 子菜单展开区域 */
+.pg-layout__menu-wrap .arco-menu-inline-content {
+  padding: 4px 0;
+}
+
+/* ═══════════ 展开/折叠箭头 ═══════════ */
+.pg-layout__menu-wrap .arco-menu-icon-suffix {
+  font-size: 10px;
+  color: var(--color-text-3);
+}
+
+/* ═══════════ 去除多余装饰 ═══════════ */
+.pg-layout__menu-wrap .arco-menu-pop-header,
+.pg-layout__menu-wrap .arco-menu-has-icon {
+  /* 保持 consistent padding */
+}
+
+/* 去掉 light 模式下的底部 border */
+.pg-layout__menu-wrap .arco-menu-light {
+  border-right: none;
+}
+
+/* 滚动条美化 */
+.pg-layout__menu-wrap::-webkit-scrollbar {
+  width: 4px;
+}
+
+.pg-layout__menu-wrap::-webkit-scrollbar-thumb {
+  background: var(--color-fill-3);
+  border-radius: var(--border-radius-small);
+}
+
+.pg-layout__menu-wrap::-webkit-scrollbar-track {
+  background: transparent;
+}

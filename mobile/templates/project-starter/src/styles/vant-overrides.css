@@ -1,0 +1,165 @@
+/*
+ * Vant 结构级覆盖（CSS 变量覆盖不到的部分）。全局、非 scoped：
+ * Toast / Dialog 由函数调用挂到 body，scoped 样式和 :deep 都够不到。
+ * 来源：信天翁 · 营销领域移动端规范（fileKey AhOuZSKobKwRsFV09qdMDv）
+ */
+
+/* ---------- 按钮 26:2291 ---------- */
+.van-button {
+  font-weight: 500;
+}
+
+/* 描边按钮：白底 + primary-3 边框 + 主色字（Vant 默认边框是主色实色） */
+.van-button--plain.van-button--primary {
+  border-color: var(--m-primary-3);
+}
+
+/* 浅色按钮：Vant 没有对应 type，用 class 叠加：<van-button class="m-btn-light"> */
+.van-button.m-btn-light {
+  color: var(--m-primary);
+  background: var(--m-primary-soft);
+  border-color: var(--m-primary-soft);
+}
+
+/* 线框灰按钮（次要按钮）：白底 + gray-4 边框 + 灰字，配合 size="small" 用于卡片操作：<van-button plain class="m-btn-gray" size="small"> */
+.van-button.m-btn-gray {
+  color: var(--m-text-1);
+  background: var(--m-bg-card);
+  border-color: var(--m-text-4);
+}
+/* 36 高中号按钮（规范第 3 档，Vant 无对应 size） */
+.van-button.m-btn-36 {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+/* ---------- 表单项 field-input 204:1333 ---------- */
+/* 默认横排：左 label（14 Medium，必填红星在前 gap 2）、右值右对齐；分割线左右各缩进 12 */
+.van-cell::after {
+  right: 12px;
+  left: 12px;
+}
+.van-field__label {
+  font-weight: 500;
+  white-space: nowrap;
+}
+.van-field__control {
+  text-align: right;
+}
+/* 单位后缀：<template #extra><span class="m-field__unit">元</span></template> */
+.m-field__unit {
+  margin-left: 4px;
+  font-weight: 500;
+  color: var(--m-text-1);
+}
+/* 竖排（72 高）：label 在上，值在下左对齐。用法：<van-field class="m-field--stacked"> */
+.van-field.m-field--stacked {
+  flex-wrap: wrap;
+}
+.van-field.m-field--stacked .van-field__label {
+  width: 100%;
+  margin: 0 0 4px;
+}
+.van-field.m-field--stacked .van-cell__value {
+  flex: 1 0 100%;
+}
+.van-field.m-field--stacked .van-field__control {
+  text-align: left;
+}
+/* ---------- 轻提示 63:3111 ---------- */
+/* Vant toast 是 content-box，max-width 会再加上 padding；改 border-box 让 272 就是外框最大宽 */
+.van-toast {
+  box-sizing: border-box;
+  width: fit-content;
+  font-weight: 400;
+}
+
+.van-toast--text {
+  padding: var(--van-toast-text-padding);
+}
+
+/* 图标型：左右 16、最小宽 88，图标 24 与文字间距 8 */
+.van-toast--icon,
+.van-toast--loading {
+  min-width: 88px;
+}
+
+.van-toast__text {
+  margin-top: 8px;
+}
+
+.van-toast--text .van-toast__text {
+  margin-top: 0;
+}
+
+.van-toast__loading {
+  padding: 0;
+}
+
+.van-toast__loading .van-loading__spinner {
+  width: 24px;
+  height: 24px;
+}
+
+/* ---------- 对话框 72:1595 ---------- */
+.van-dialog__header {
+  padding-left: 24px;
+  padding-right: 24px;
+  color: var(--m-text-1);
+}
+
+.van-dialog__message {
+  color: var(--m-text-1);
+}
+
+.van-dialog--round-button .van-dialog__message {
+  padding-bottom: 24px;
+}
+
+/* 只有正文没有标题：上下 36（同仅标题） */
+.van-dialog--round-button .van-dialog__message:not(.van-dialog__message--has-title) {
+  padding-top: 36px;
+  padding-bottom: 36px;
+}
+
+.van-dialog--round-button .van-dialog__footer {
+  gap: 16px;
+  padding: 0 24px 24px;
+}
+
+.van-dialog--round-button .van-action-bar {
+  gap: 16px;
+}
+
+.van-dialog--round-button .van-action-bar-button {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  height: 40px;
+  border: 1px solid transparent;
+  margin: 0;
+  border-radius: var(--m-radius-pill) !important;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* 左：描边次按钮；右：主按钮（Vant round-button 默认是橙 / 红渐变） */
+.van-dialog--round-button .van-dialog__cancel {
+  color: var(--m-primary);
+  background: var(--m-bg-card);
+  border: 1px solid var(--m-primary-3);
+}
+
+.van-dialog--round-button .van-dialog__confirm:not([style*='background']) {
+  background: var(--m-primary);
+}
+
+/* 筛选栏（标题 / 箭头 / 下拉面板 / 滚动条）的全部样式已收进 MFilterBar 组件 */
+/* MDialog 自定义内容区 */
+.m-dialog__body {
+  padding: 12px 24px 24px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--m-text-1);
+  text-align: center;
+}

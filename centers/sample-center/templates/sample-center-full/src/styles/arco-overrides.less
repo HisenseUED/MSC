@@ -1,0 +1,64 @@
+/**
+ * Arco 全局样式覆盖（非 scoped，全局生效）
+ * ------------------------------------------------------------------
+ * 只放**跨页面的设计约束级**覆盖；页面局部样式请写在各自组件的 <style scoped> 里。
+ * 引入位置：src/main.ts（在主题 theme.css 之后）。
+ */
+
+/* 确认类对话框（Modal.confirm / warning / info / error / success —— simple 模式）宽度 = 400px。
+ *
+ * 为什么需要这条覆盖：Arco 的 `.arco-modal` 是 **content-box**。
+ *   - 普通对话框：水平内边距在 `.arco-modal-body` 上，根节点 padding 为 0
+ *     → `width: 520/720/1000` 就是实际视觉宽度，无需处理。
+ *   - simple 模式：Arco 把 `padding: 24px 32px 32px` 加在**根节点**上，并设 `width: 400px`
+ *     → content-box 下实际渲染成 400 + 32 + 32 = **464px**，比规范宽 64px。
+ * 改成 border-box 后，Arco 自带的 `width: 400px` 才等于规范要求的视觉宽度 400px。
+ * 因此确认类弹窗**不需要也不应该再传 width**，保持默认即可。 */
+.arco-modal-simple {
+  box-sizing: border-box;
+}
+
+/* ═══ MSC 弹窗（modal-class="pg-modal"）：四角 8px + 高度随视口自适应 ═══ */
+.arco-modal.pg-modal {
+  border-radius: var(--border-radius-large);
+  overflow: hidden;
+  top: 0;
+  max-height: calc(100vh - 80px);
+}
+.arco-modal.pg-modal .arco-modal-body {
+  border-bottom-left-radius: var(--border-radius-large);
+  border-bottom-right-radius: var(--border-radius-large);
+  max-height: calc(100vh - 80px - 56px);
+  overflow-y: auto;
+}
+/* 弹窗顶部提示条：紧贴标题栏、左右拉通、无圆角（须为 body 第一个子节点） */
+.arco-modal.pg-modal .pg-modal-alert {
+  width: calc(100% + 40px);
+  margin: -24px -20px 12px;
+  border-radius: 0;
+}
+
+/* ═══ 确认类弹窗（Modal.confirm / warning / info … simple 模式）：标题居左、按钮居右 ═══
+ * Arco 默认标题与按钮都居中（标题带 .arco-modal-title-align-center）；MSC 规范统一为：
+ * 图标 + 标题靠左，底部「取消 / 确定」靠右。选择器需叠加类提高优先级，否则被按需加载的组件样式盖住。 */
+.arco-modal.arco-modal-simple .arco-modal-header {
+  justify-content: flex-start;
+}
+.arco-modal.arco-modal-simple .arco-modal-title,
+.arco-modal.arco-modal-simple .arco-modal-title.arco-modal-title-align-center {
+  justify-content: flex-start;
+  text-align: left;
+}
+.arco-modal.arco-modal-simple .arco-modal-footer {
+  text-align: right;
+}
+
+/* ═══ 分页器宽度填充（全局统一）：「共 N 条」靠最左，页码 / 每页条数 / 跳转靠最右，整条撑满容器宽度 ═══ */
+.arco-pagination {
+  width: 100%;
+  justify-content: flex-end;
+}
+/* 叠加父类提高优先级：Arco 组件样式（按需加载、后注入）里 .arco-pagination-total 自带 margin-right:8px，同权重会被盖住 */
+.arco-pagination .arco-pagination-total {
+  margin-right: auto;
+}

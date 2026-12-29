@@ -1,0 +1,564 @@
+---
+name: pangea-msc-vue
+description: "⚠️ 硬约束（最高优先级）：任何「生成 / 新建系统、模块、页面」的需求，**必须先输出「界面架构需求文档」并经用户明确确认，确认后的下一轮才写代码；禁止同一轮里既出需求文档又动工程**（脚手架初始化、复制模板、`npm install`、写 `.vue`/路由/菜单都算）。本 skill 是海信集团 Pangea 设计体系的 Vue 3 前端参考（MSC 定制版，在标准 Pangea 基础上叠加了一套定制 UI 样式），自包含、不依赖其它 skill，面向海信集团 B 端 / 中后台产品（管理后台、业务系统、数据平台、看板/仪表盘等），基于 `@arco-design/web-vue` + 定制主题包 `@arco-themes/vue-pangea-3-linear`。当用户要求构建海信 B 端/中后台的 Vue 页面、管理后台、业务系统界面、看板/仪表盘、列表页/表单页/分步表单页/详情页/审批详情页，或使用 Pangea 主题/公司组件库编写前端代码，或需要把生成的 Vue 工程部署 / 嵌入到飞书 aily、妙搭 Miaoda、Coze 等平台（嵌入式单文件构建），或提到 Pangea、Pangea 3 Linear、`@arco-themes/vue-pangea-3-linear`、`@arco-design/web-vue`、`a-button`、`a-table`、`a-form`、`a-modal`、`a-select`、`Message`、任意 Arco Vue 组件名、VChart 图表，或涉及本定制版的样式点——弹窗四角 8px、KPI/指标卡图标芯片与分组排版、筛选区 24 栅格与单行展开收起、侧栏折叠按钮样式、AI 生成按钮/入口卡青绿→蓝渐变、AI 紫序号徽标、AI 加载动画、命中/未命中/降级状态胶囊 tag、右滑抽屉容器覆盖（header48/body20/footer64·非 scoped·去滚动条·防横向溢出）、整页外壳变体（灰底 header+菜单/白底 tab/选中 primary-6）时使用。**面向产品经理时先做「开场提问」：问清做的是哪个中心（订单中心 / 结算中心 / 样机管理中心 / 素材中心 / 其他），该中心有已完成的 demo 模板时询问是否参考，默认交付单个 HTML 文件。****结算中心的手机端（H5）需求也由本 skill 覆盖，见 mobile/GUIDE.md。**覆盖需求规格化、页面模板与选型决策、主题包接入、Pangea 设计 token（品牌青绿主色 #00AAA6、语义色、字号、间距、圆角、对话框宽度档位）、MSC 定制样式、暗黑模式、响应式布局、图表（VChart）与质量门禁。"
+---
+
+# Pangea MSC Vue Skill
+
+海信集团前端设计体系 **Pangea** 的 Vue 3 实现说明（**MSC 定制版**）。
+
+> 本 skill 在标准 Pangea（原 `pangea-design-vue`）之上，**内置了一套定制 UI 样式**（弹窗 / 指标卡 / 筛选区 / 侧栏折叠按钮）。它是**自包含**的——技术栈、脚手架、主题、组件文档全部齐备，**不依赖其它 skill**。定制样式一览见下方「🎨 MSC 定制样式」。
+
+## 🧭 第 0 步：PM 开场提问（先问中心和模板，再进两阶段门）
+
+**适用**：使用者是产品经理（或没说清身份、说的是业务需求而不是技术细节）。开发工程师直接提技术要求的，可跳过本步。
+
+**做法**：收到新建需求后，**第一条回复只做开场提问**，用业务语言、给选项、一次问完（不出现 Vite / Arco / npm 等词）。已经从对话里能确定的项不再重复问。
+
+> 参考话术：
+> 开始前先确认三件事：
+> 1. 这次做的是哪个中心？① 订单中心 ② 结算中心 ③ 样机管理中心 ④ 素材中心 ⑤ 其他（请说名称）
+> 2. （选了有模板的中心后）这个中心已有这些 demo：〈从 [centers/_index.md](centers/_index.md) 和该中心 README 列出模板名 + 一句话〉。你想：A 在某个模板上直接改 / B 参考它的风格和结构，业务按新需求做 / C 不参考，从空白开始？
+> 3. 是电脑端页面还是手机端？（手机端目前只支持结算中心）
+
+**分流规则**
+
+| PM 的回答 | 动作 |
+|---|---|
+| 素材中心 | **先展示现状，不走需求文档**：按下方「素材中心特例」直接起预览，把现有全部页面给 PM 看，再按 PM 后续的修改意见处理 |
+| 订单中心 / 样机管理中心 | 读 `centers/<中心>/README.md` 和选中模板的 `template.md`，列模板给 PM 选 A/B/C |
+| 结算中心 + 电脑端 | 读 `centers/settlement-center/README.md`：暂无代码模板，仅参考原型，走通用流程 |
+| 结算中心 + 手机端 | 读 [mobile/GUIDE.md](mobile/GUIDE.md) 与 `centers/settlement-center/templates/piso-mobile/template.md`，询问 A/B/C；此后按移动端指南执行（Vant 4，不用本文件下方的 PC 脚手架与组件） |
+| 其他 / 新中心 | 不套中心模板，直接走通用流程；做完可建议归档为新模板（见 [centers/_index.md](centers/_index.md)） |
+| 其他中心 + 手机端 | 告知移动端目前只支持结算中心，问 PM 是否改做电脑端 |
+| 选 A 或 B | 阅读所选模板的 `template.md` 与 `src/`（只读），在需求文档里写明「参考模板 + 页面映射」 |
+
+**素材中心特例（PM 说「做素材中心」时）**
+素材中心的现状已是完整可运行的 demo，先让 PM 看到再谈改动，所以这一步**不套两阶段门、不问 A/B/C**：
+1. 在工作区根目录执行 `bash .kiro/skills/pangea-msc-vue/centers/material-center/preview.sh`（已存在 `msc-material-center-demo/` 则复用，不覆盖；首次会 `npm install`）。
+2. 把脚本输出的预览链接发给 PM，并按 [centers/material-center/README.md](centers/material-center/README.md) 的页面清单列出当前所有页面和入口（工作台、需求管理、数据看板、新建需求 - 全球派发 / 区域提交、两类需求详情），说明未做的菜单进「保持原样」占位页。
+3. 然后问 PM：想改哪里？PM 提出修改后，**从这一步起恢复两阶段门**：先出需求文档并等确认，再改代码；改动直接在 `msc-material-center-demo/` 里做。
+4. 只做展示时不改任何文件，之后要看参考资料读 `templates/global-website-workbench/reference/`（海外官网原型 HTML、联系人汇总 Excel）。
+
+**模板使用边界**（详见 [centers/_index.md](centers/_index.md)）
+
+- A「基于它改」：阶段二才把模板 `src/` 覆盖进工程；改动范围以 PM 确认的需求文档为准。
+- B「参考」：只借页型、布局、交互、组件；业务字段、文案、mock 数据、状态枚举按新需求重写，不带入模板里的业务内容。
+- 模板只是参考，**不得绕过**下面的两阶段门和 MSC 定制样式；模板与规范冲突时以规范为准，并告知 PM。
+- 本步是只读的：**开场提问回合不得创建/复制任何工程文件**。
+
+**交付形态默认是单个 HTML 文件**（见下方「PM Demo 模式 → 交付」）。PM 不需要选择部署方式。
+
+## 🚦 最高优先级：两阶段强制门（先确认需求文档，再写代码）
+
+**任何「生成 / 新建系统、模块、页面」的需求，必须分两个回合完成，禁止在同一轮里既出需求文档又出工程代码。**
+
+| 阶段 | 你要做的 | 你**禁止**做的 |
+|---|---|---|
+| **阶段一（本轮）** | 有限轮澄清（最多 1–2 轮，一次性打包问）→ 输出**界面架构需求文档**（PM 场景须含「参考模板与页面映射」一节，选 C 写「无」）→ **明确请用户确认或修改** → **结束本轮回复，停下等待** | ❌ 创建 / 修改任何工程文件（含脚手架初始化、**复制 `templates/project-starter/`**、`degit`、`npm install`、起 dev server、写 `.vue`/路由/菜单）<br>❌ 在同一条回复里继续进入生成<br>❌ 说「已确认，我继续」自问自答 |
+| **阶段二（用户确认后的下一轮）** | 按已确认文档逐页生成 → 类型检查 → 质量门禁 → 交付 | ❌ 偏离已确认文档（要改先说明） |
+
+**判定「已确认」的唯一标准**：用户在**看到需求文档之后**给出明确肯定答复（如「确认」「可以」「按这个做」「开始开发」）。以下都**不算**确认：用户最初那句需求、用户回答澄清问题、用户说「继续」但还没看到文档、你自己推断"应该没问题"。
+
+**唯一可跳过本门的情形**（从严解释，拿不准就走门）：① 已确认文档下的增量（加/改一个文档里已写清的页面）；② 纯样式 / 文案 / 单点微调（如「按钮改次要」）；③ 用户**显式**要求「不用出文档，直接做」。
+
+> 违反表现：一轮回复里同时产出了 `requirement.md` 和 `src/pages/**` —— 这是**错误**，必须避免。完整流程见 [需求规格化](references/overview/requirement-intake.md)。
+
+## 🎨 MSC 定制样式（本版相对标准 Pangea 的差异，生成时默认套用）
+
+本版在标准 Pangea 之上内置了下列定制样式，**已融入脚手架模板与对应 references**。生成相关 UI 时直接按此执行（无需用户再声明）：
+
+| 定制点 | 规范要点 | 落地位置（已内置） | 详细文档 |
+|--------|---------|-------------------|----------|
+| **弹窗 Modal** | 四角统一 **8px**；无 footer 时 body 底部两角需补圆角（否则右下角直角）；`modal-class` 用同元素复合选择器 `.arco-modal.pg-modal`；高度随视口自适应（≤ 视口−80px，内部滚动）；**弹窗顶部提示条**（第一个说明类 Alert）紧贴标题栏、左右拉通、无圆角，加 `class="pg-modal-alert"`；**弹窗标题统一左对齐**（每个弹窗写 `title-align="start"`）；**确认类弹窗（Modal.confirm 等）标题居左、「取消/确定」按钮居右**（全局样式已内置） | `src/styles/arco-overrides.less` 的 `.arco-modal.pg-modal`；用法给弹窗加 `modal-class="pg-modal"` | [modal-patterns.md](references/patterns/modal-patterns.md#-msc-定制样式本-skill-覆盖项) |
+| **KPI / 指标卡** | 图标芯片=浅底（`accent+1a`）+ 同色深图标 + **无阴影** + 圆角 10px；**禁用**面性（实心渐变+白图标+投影）；多指标可按 `group` 分组、每组独占一行、组内按本组卡片数等分撑满、次级组用紧凑矮卡 | `src/pages/Dashboard/index.vue` 的 `.pg-dash__kpi-chip` | [msc-kpi-cards.md](references/patterns/msc-kpi-cards.md) |
+| **筛选区栅格**（看板/多下拉型） | **筛选面板统一浅灰底**（`fill-1` + 1px `border-3` + `radius-medium` + padding 12，已内置 `FilterGrid.vue`）；Arco 24 栅格响应式列数（`<576=1/≥576=2/≥768=3/≥992=3/≥1200=4/≥1600=6`）；默认只显示一行 + 展开/收起；收起态操作列用 `auto` 轨道防按钮溢出；展开态操作格 `grid-column:-2/-1` | 新增 pattern（看板型筛选，与共享组件 FilterBar 并存、按场景选用） | [msc-filter-grid.md](references/patterns/msc-filter-grid.md) |
+| **看板 / 强筛选列表页外框** | 页签 + 单张大白卡 + 标题折叠钮；筛选面板浅灰底；「看板总览」分区；表格上方工具栏（主操作 + 导出 + 刷新数据，带图标）；表格无外框线、带勾选与完整分页；筛选「草稿/生效」分离；并入已有工程时先对齐其现有外框 | `src/components/PageCard.vue` + `FilterGrid.vue` + `KpiCards.vue` | [msc-board-page.md](references/patterns/msc-board-page.md) |
+| **表单 / 详情页模块分区** | 新建 / 编辑 / 查看页的每个模块用 `PageSection` 包：标题左侧展开收起三角（点标题或三角切换，`v-show` 保留表单状态）、每个模块下方 1px `border-2` 横线、最后一个模块不加线；标题右侧计数 tag / 小问号放 `#tag` 插槽 | `src/components/PageSection.vue` | [msc-board-page.md](references/patterns/msc-board-page.md) |
+| **表单 / 详情整页标题栏锁顶** | 新建 / 编辑 / 查看页的标题栏（返回箭头 + 标题 + 操作按钮）固定在顶部，只有内容区滚动，滚动条不穿过标题栏；用 `FormPageShell` 包页头与内容，禁用 `position: sticky` | `src/components/FormPageShell.vue` | [msc-board-page.md](references/patterns/msc-board-page.md) |
+| **侧栏折叠按钮** | 无 border；底色 `--color-fill-2`；hover 底色转 `--color-fill-3` + 箭头主色 | `src/layouts/GlobalLayout.vue` 的 `.pg-layout__collapse-btn` | — |
+| **AI 场景视觉 + 状态 Tag** | AI 生成按钮/入口卡用青绿→蓝横向渐变（非纯色主色）；序号徽标用 AI 紫 `bluepurple`；AI 加载动画（居中卡+spark脉冲+渐变进度条）；命中/未命中/降级用 success/warning 胶囊 tag（图标+文字双通道）；降级/拦截提示用 `a-alert` 不用 toast | 参考 pattern（涉及 AI 生成/分析/命中态的界面套用；色值全部映射既有变量） | [msc-ai-scene.md](references/patterns/msc-ai-scene.md) |
+| **抽屉容器覆盖** | 右滑抽屉 header 48 / body padding 20 / footer 64；header 与 body 两独立 div；覆盖写在**非 scoped** 块（`.arco-drawer-container.xxx-drawer`，teleport 无 data-v，`:deep` 不生效）；去根容器滚动条只让 body 滚；全宽子元素 `box-sizing:border-box` 防横向溢出 | 参考 pattern（`a-drawer` 作中等体量/分步录入容器时套用） | [msc-drawer-overrides.md](references/patterns/msc-drawer-overrides.md) |
+| **整页外壳变体** | 需完整独立平台外壳时：header+左菜单灰底 `fill-2` 无分隔描边、tab-bar+内容区白底；页签/菜单选中态统一 `primary-6`；页内表单用 24 栅格响应式（不写死列宽）。默认仍优先用全局 Layout，仅形态不符时用本变体 | 参考 pattern（独立整页外壳；常规页仍走全局 Layout） | [msc-app-shell.md](references/patterns/msc-app-shell.md) |
+| **Token 速查** | 主色 `#00AAA6`；圆角 small/medium/large = 2/4/8px（弹窗/卡片统一 8px） | — | [design-tokens.md](references/theme/design-tokens.md#八圆角-tokenborder-radius) |
+
+> 这些是本版「出厂默认」样式；其余一切仍遵循下文标准 Pangea 规范。
+
+## 定位与适用范围
+
+本 skill 面向**海信集团 B 端 / 中后台产品**——管理后台、业务系统、数据平台、内部工具等企业级 Web 应用。典型页型为列表页、表单页、详情页、仪表盘等信息密集型界面，强调**一致性、规范性、可交付性**，而非营销官网 / C 端消费级视觉。生成界面时以「规范执行」为先，不做规范外的自由发挥。
+
+Pangea 在开源组件库 `@arco-design/web-vue`（Arco Design Vue）之上，套用海信定制主题包 **`@arco-themes/vue-pangea-3-linear`**（由 Arco 官方主题定制工具产出）。因此：
+
+- **组件的 API（属性/事件/插槽/用法）与 Arco Design Vue 完全一致** —— 直接沿用本 skill `references/components/` 与 `references/patterns/` 中的说明。
+- **视觉 token（颜色、字体、间距、圆角、阴影、组件尺寸）由 Pangea 主题包决定** —— 取值以 `references/theme/` 为准，不要使用 Arco 默认蓝色调色板。
+- 公司自有的**定制业务组件**将后续补充（见文末「后续补充」）。
+
+## 核心目的与受众
+
+本 skill 的产出物**始终是一个完整的 Vue 纯前端工程**，同时服务两类使用者（产物结构一致，**差别只在数据来源**）：
+
+- **产品经理（PM）**：快速产出**高保真 demo 原型**（mock 数据），用于评审、对齐、演示。
+- **开发工程师**：基于 **PRD 直接产出符合设计规范的 UI 界面**（对接既有后端接口）。
+
+生成页面时，结构 / 组件 / 主题 token 完全一致；PM demo 用内联 mock，开发交付把 mock 换成接口请求即可，页面骨架与路由层级不变。
+
+### 纯前端铁律
+
+- **产出范围仅限前端**：页面、路由、组件、样式、前端状态、mock 数据 / 调用既有接口。**不产出、不设计、不涉及任何后端代码或服务**（数据库、服务端 API 实现、鉴权后端等一律不做）。
+- 需要数据时：demo 用前端 mock（内存数据 / 假接口）；开发交付对接**既有**后端接口（`fetch`/`axios` 等前端调用），但不实现后端。
+- 若需求隐含后端能力（如"新建一个登录后端"），只产出前端部分并说明后端不在本工程范围。
+
+工程结构、依赖引用与生成层级见 [project-structure.md](references/overview/project-structure.md)；可直接复制运行的脚手架见 `templates/project-starter/`。
+
+### 工程结构与生成层级铁律
+
+- 技术栈：Vue 3 + Vite + TS + Vue Router + `@arco-design/web-vue` + Pangea 主题包/图标包。
+- **产出页面不能独立运行**，必须落在完整工程里。**始终基于脚手架 `templates/project-starter/` 起步**（已实测 install/build/dev 通过）：**首选把 skill 自带的该目录直接复制到目标位置**（不依赖外网）；拿不到本地模板时才退到 `npx degit HisenseUED/pangea-design-skill/skills/pangea-design-vue/templates/project-starter my-app`（需 GitHub 出网，沙箱/内网可能失败）。不要只交付孤立 `.vue` 文件。详见 [project-structure.md](references/overview/project-structure.md)。
+- **主题包** `@arco-themes/vue-pangea-3-linear` 通过 `@arco-plugins/vite-vue` 的 `theme` 选项接入（脚手架已内置）；`less` 为必需 devDep；`main.ts` 显式 `import` 主题 `theme.css` 以保证运行时 CSS 变量。
+- **图标分工（铁律）**：组件内建的**功能性图标**（Modal 关闭、Select 下拉箭头、DatePicker 日历等）用 **Arco 默认，不替换**（不启用 `iconBox` 全局替换，否则会破坏组件内部样式）；**业务/内容图标**从 Pangea 图标包**命名导入**（如 `import { IconGlobal } from '@arco-iconbox/vue-pangea-mobile'`），`font-size` 控制大小、`color` 控制颜色；不确定图标名就问用户，不臆造。
+- **全局 Layout 是稳定骨架，具体页面是它内部的路由子页面**：页面放 `src/pages/<PageName>/index.vue`，注册为全局 Layout 路由的 `children`，渲染在 Layout 的 `<router-view/>` 中。
+- 全局 Layout 已按 Figma 设计稿（Pangea Design PC Templates）**标准化实现**，包含：顶部 Header（48px）、左侧可折叠侧边栏（200px，自定义 Menu 样式）、右侧内容区（左上圆角 8px，背景由页面自设）。**不要重写/替换全局 Layout**（除非明确被要求）。
+- **混合菜单结构**：顶部 Header 是**横向模块菜单**、左侧是**当前模块的多级菜单**；数据模型为 `GlobalLayout.vue` 的 `modules`（`{ key, title, menu }[]`，每模块独立菜单）。**按场景判断单/多模块**：层级简单 → `modules` 只配 1 个（自动隐藏顶部模块菜单，退化为纯侧边菜单）；层级复杂需分业务域 → 配多个模块。新增页面 = 建页面 + 注册子路由 + 加进**所属模块**的 `menu`。菜单样式见 `src/layouts/layout-menu.less`（侧边选中：白底 + `primary-7` + medium；顶部模块选中：`primary-6` 文字）。详见 [project-structure.md](references/overview/project-structure.md)。
+
+## 生成前：需求规格化（第一步，先对齐再动手）
+
+**不论用户输入是「一句话需求」还是「完整 PRD」，生成任何实际代码之前，先把它转化为一份面向界面架构的需求文档并经用户确认。** 这一步消除输入颗粒度差异导致的生成质量波动。
+
+流程（参考头脑风暴的原理，但**克制、限轮**）：
+
+1. **理解意图**：从输入中提取目标用户/角色、核心场景、关键实体与数据、主要操作。
+2. **有限轮澄清**：只针对**影响界面架构**的模糊点（模块划分、页面清单、每页形态、关键字段/列、角色差异、数据来源、特殊交互）提问；**一次性打包成一组问，最多 1–2 轮**；仍不明确的用合理默认假设补齐并在文档标注，不无限追问。能按中后台常规推断的（分页、校验、CRUD、空/加载/错误态）不问。
+3. **产出需求文档**：以界面架构为中心，含①概述 ②模块划分（对应顶部模块）③菜单与导航（对应左侧菜单）④页面清单与每页结构（页型/套用模板/布局/关键内容/交互）⑤全局约定 ⑥待确认假设。
+   - ⚠️ **命中页面模板的页面，布局结构必须以该模板文档的「## 页面结构」为基准逐区块照抄**，只允许做**显式标注**的增补 `[增补]` / 删减 `[删减]`；不要在需求文档里另行设计一套结构（否则文档与模板不一致，产出会与模板存在偏差）。无模板可用时才写「自定义页型（无模板）」并自拟结构。
+4. **确认闸门（硬停止）**：输出需求文档后，**请用户确认并结束本轮回复**——不要在同一轮继续生成任何工程文件。用户明确确认（或改后确认）**模块划分、菜单设定、页面清单、每页布局与交互**，**下一轮**才进入下方决策树逐页生成 → 类型检查 → 质量门禁 → 交付。建议把需求文档留存到工程 `docs/requirement.md`。
+
+> ⛔ 参见顶部「🚦 两阶段强制门」：**同一轮里既产出需求文档又产出工程代码是错误的**。「已确认」= 用户看到文档后的明确肯定答复；用户的初始需求、对澄清问题的回答都**不算**确认。
+
+已确认文档下的增量迭代（加/改单个已说清的页面）、纯样式/文案微调、明确的单点修改，以及用户显式要求「不用出文档直接做」时可跳过本步骤（从严解释）。完整流程、澄清问题清单与需求文档模板见 [requirement-intake.md](references/overview/requirement-intake.md)。
+
+## 页面生成决策树（先选型，再动手）
+
+**在需求文档确认后**，对文档中的每个页面按其「页型」走本决策树：**先判断场景与现有页面模板的匹配度**，据此选择「套用模板」还是「AI 自主设计」。核心原则：**能套模板就套模板；套不了也必须用设计系统的组件与 token，不自由发挥。**
+
+> 走决策树**之前**先过一道：需求是否命中某产品的触发词（见[产品专属业务组件](#产品专属业务组件默认不用命中产品才用)）？命中则该产品的对应场景改用其业务组件，未命中一律用通用组件。
+
+```
+需求场景
+  │
+  ├─ 是否命中现有页面模板？（见 references/patterns/ 的页面模板）
+  │    ├─ 基础表格列表、单关键词/单条件搜索      → 套用「简单列表页」page-simple-list.md
+  │    ├─ 表格列表但需多字段同时筛选/筛选方案    → 套用「基础列表页」page-filter-list.md
+  │    ├─ 数据以卡片形式呈现（图文/资源/应用墙）  → 套用「卡片列表页」page-card-list.md
+  │    ├─ **主子表结构**（先选主数据再看其子数据） → 套用「左树右表列表页」page-tree-table.md
+  │    │    （判断：新建子数据必须指定父级=归属→用它；层级只是筛选维度→简单列表页加筛选项）
+  │    ├─ 字段少、轻量、弹窗内录入/编辑（不跳转）  → 套用「对话框表单」page-modal-form.md
+  │    ├─ 字段较多、单一表单、独立页面录入/编辑    → 套用「基础表单页」page-form.md
+  │    ├─ 字段极多、一次填完、需分组 + 锚点定位    → 套用「分组表单页」page-grouped-form.md
+  │    ├─ 大型复杂录入、需拆成阶段逐步填写 +
+  │    │  多种录入交互（含可编辑子表单/上传）      → 套用「分步表单页」page-step-form.md
+  │    ├─ 查看已录入数据（只读展示，页面/抽屉/弹窗）→ 套用「详情页」page-detail.md
+  │    ├─ **流程审批的详情与处理（公司强制）**      → 套用「审批详情页」page-approval-detail.md
+  │    │
+  │    └─ 高匹配（结构基本一致，仅字段/列不同）
+  │         → 直接复制模板，替换字段/列/数据，不改结构与样式约定
+  │
+  ├─ 部分匹配（主体像某模板，但有额外区块）
+  │    → 以最接近的模板为骨架，在其基础上增补区块；
+  │      增补部分仍只用 Arco Vue 组件 + Pangea token
+  │
+  └─ 低匹配 / 无模板可套（如仪表盘、看板、特殊交互页）
+       → 由 AI 自主设计页面布局，但【硬性约束】：
+         · 只用 Arco Vue 组件（a-*），不自造组件、不引入其它 UI 库
+         · 颜色只用语义 token / 调色板变量，圆角用 var(--border-radius-*)
+         · 字号/字重/间距落在 Pangea 档位（见 design-tokens.md）
+         · 布局遵循全局 Layout 生成层级（页面是 Layout 子路由）
+         · 需要图表时用 VChart（见下方「图表」）
+         · 参考 references/patterns/ 的既有模式（表单/表格/弹窗/响应式）
+```
+
+**判断匹配度的三个维度**：① 页面主体形态（列表 / 表单 / 展示 / 混合）；② 字段或列的规模；③ 是否需要分组、锚点、图表等特殊结构。拿不准时优先套最接近的模板并增补，而不是从零设计。
+
+页面模板清单见下方「Skill 索引 → 模式」。各模板与常用组件的**「适用任务 / 变体 / 组合边界」结构化元数据**见 [metadata-schema.md](references/overview/metadata-schema.md)（机读索引 `references/_generated/catalog.json`），可用于更精细的选型判断。
+
+> ⚑ **动手前先过 G0（需求文档已确认），生成或修改任何页面后，务必按 [质量门禁](references/overview/quality-gates.md)（G0–G9）逐项自检再交付**：编译、Token 规范、组件与图标分工、响应式、背景分层、交互四态、可访问性、生成层级、AI 代码常见陷阱（模板内 TS 注解 / 响应式用 computed / 模板 async）。
+> ⚠️ **先类型检查、再依赖 dev server**：Vite dev server 默认不做类型检查——模板内的非法语法（如内联函数带 TS 注解 `(v?: Date) =>`）不会阻止启动，却会让组件运行时编译失败、页面渲染成**空白页**。生成/修改后先跑 `vue-tsc --noEmit`（或 `npm run gate`）确认无误，**不要只凭「dev server 起来了、无报错」就判定页面正常**。
+
+## 产品专属业务组件（默认不用，命中产品才用）
+
+Pangea 是**面向企业的通用设计系统**；部分产品在它之上延展了**只属于自己**的业务组件 / 模板。这些组件按产品隔离放在 [`references/components-business/`](references/components-business/README.md)。
+
+> ⛔ **默认不用。** 只有当用户需求**命中某产品的触发词**时，该产品的对应场景才优先使用它的业务组件；否则一律用 Pangea 通用组件。
+
+| 产品 | 触发词（命中即判定为该产品场景） | 业务组件 |
+|---|---|---|
+| **MSC · 全球营销云中台** | **MSC** / **全球营销云中台** / **营销云中台** / **营销中台** | **附件上传** `MscAttachmentUpload` → [文档](references/components-business/msc/attachment-upload.md)：表单里的附件上传，用**详细表格**呈现已上传附件（附件名称 / 文件大小 / 状态 / 操作）并支持**预览 · 下载 · 删除 · 批量下载**；替代原生 `a-upload` |
+
+**判定与执行**：
+
+1. 读需求 → 匹配上表触发词。命中 → 在该产品的对应场景**优先用业务组件**（这是产品内既定规范，别再用通用组件另做一套）；未命中 → **一律用通用组件**，不要因为"业务组件功能更全"就拿去给别的产品用。
+2. **拿不准就问用户**（例如只顺带提了一次产品名、或同时提到多个产品），不要自行推断。
+3. 判定为某产品场景时，在需求文档「全局约定」写明 `产品线：<产品名>`，让后续每页的组件选型有据可依。
+4. 组件源码在脚手架 `templates/project-starter/src/components/<产品 key>/`（如 `src/components/msc/`），复制时保留子目录与产品前缀。
+5. 机读索引：`catalog.json` 的 `businessProducts`（产品 + 触发词 + 组件清单）与 `businessComponents`（组件元数据）。
+
+**为什么要设这道门**：业务组件承载了特定产品的业务约定（字段口径、状态语义、操作集合），搬到别的产品会出现用户看不懂的列、与该产品自己的规范冲突，也会把"通用设计系统 / 产品定制"的边界糊掉。新增产品或组件的做法见[业务组件总览](references/components-business/README.md)。
+
+## 图表（VChart）
+
+需要数据可视化（折线、柱状、饼图、仪表盘指标图等）时，**优先使用 VChart 图表库**（VisActor 出品，开源）：仓库 https://github.com/VisActor/VChart 。
+
+- **按需引入，不进基础依赖**：`@visactor/vchart` **不在脚手架基础依赖里**（体积约 2MB，保持 base 轻量）。需要图表时才安装：`npm i @visactor/vchart`。
+- **用脚手架的 `LazyChart` 封装**（`src/components/LazyChart.vue`）：它**动态 import** vchart——装了就渲染，没装显示占位提示且**不影响 dev/build**。`vite.config.ts` 已把该包按可选依赖处理：**build** 侧 `external` + `optimizeDeps.exclude`；**dev** 侧还额外注册了一个 `apply: 'serve'` 的解析兜底插件，把未安装的包指向「一 import 就抛错」的虚拟模块。⚠️ 这个 dev 兜底是必须的——`optimizeDeps.exclude` 只跳过预构建，**dev 的 import 分析仍会解析裸包名**，解析失败会让整个模块返回 **HTTP 500**，`LazyChart` 里的 `try/catch` 根本执行不到，结果是**引用图表的页面整页加载失败**（表现为对应菜单"点了没反应"）。用法：`<LazyChart :spec="chartSpec" height="240px" />`，`spec` 为 VChart 配置对象。
+- **图表配色接入 Pangea 调色板**：系列色取 Pangea 色板；但注意 **VChart 在 canvas 上渲染，需要字面色值**（不能用 CSS 变量 `var(--x)`）——从 design-tokens.md 基础色板取对应 `-6` 阶 hex（primary `#00aaa6`、arcoblue `#165dff`、gold `#f7ba1e`、purple `#722ed1` 等）定义系列色数组；主色系列用品牌青绿 `#00aaa6`。
+- 图表容器、卡片外框仍用 Arco 组件（`a-card` 等）+ Pangea token 承载；环形图中心文字用绝对定位 div 覆盖更稳。
+- 不确定 VChart 具体 API 时参考其官方文档；图表**数据用 mock**（demo）或对接既有接口（开发交付），不实现后端。
+- **完整可运行示例见脚手架 `templates/project-starter/src/pages/Dashboard/index.vue`**（工作台/仪表板：KPI 卡 + 表格 + 分段占比条 + 经 LazyChart 的 VChart 环形图，灰底 + 无边框白卡 + 响应式），可作为仪表板类页面的组装参考。
+
+## 关键约定
+
+编写 Pangea（Arco Design Vue + Pangea 主题）代码时始终遵守这些规则：
+
+- 使用 Vue 3。新代码优先使用 `<script setup lang="ts">` 和 Composition API。
+- 组件库完整引入：
+
+```ts
+import { createApp } from 'vue';
+import ArcoVue from '@arco-design/web-vue';
+import '@arco-design/web-vue/dist/arco.css';
+import App from './App.vue';
+
+const app = createApp(App);
+app.use(ArcoVue);
+app.mount('#app');
+```
+
+- **接入 Pangea 主题包**：在引入组件库样式之后应用 `@arco-themes/vue-pangea-3-linear`（推荐用 `@arco-plugins/vite-vue` 的 `theme` 选项自动注入；详见 [theming.md](references/overview/theming.md)）。
+- 组件与服务从根包导入：`import { Button, Table, Form, Message } from '@arco-design/web-vue'`。
+- **业务/内容图标**从 **Pangea 图标包**命名导入：`import { IconGlobal } from '@arco-iconbox/vue-pangea-mobile'`（命名导入，不依赖 `iconBox` 插件选项）。**功能性/组件内建图标用 Arco 默认，不替换、不启用 iconBox 全局替换**；也不要用 iconfont.cn。
+- 默认全局组件标签使用 `a-` 前缀：`<a-button>`、`<a-table>`、`<a-form>`、`<a-form-item>`。
+- 模板中的属性使用 kebab-case：`html-type`、`show-jumper`、`row-selection`。
+- 事件使用 Vue 语法：`@click`、`@change`、`@page-change`、`@submit-success`。
+- 双向绑定使用 `v-model` 或命名形式：`v-model:visible`、`v-model:selected-keys`、`v-model:current`。
+- 插槽使用 `#slot-name`；作用域插槽参数以组件文档为准。
+- 表单使用 `:model`、`field` 和校验规则；子输入控件用 `v-model`。
+- 日期时间组件内部使用 `dayjs`；不要引入 Moment.js。
+- 优先使用本 skill 中的 Vue 示例。不要套用 React 专属 API，例如 `Form.useForm`、JSX children 或 `Component.Sub`。
+- **`<template>` 里不写 TypeScript 类型注解**：模板中的内联函数（`v-on`/`v-bind`/作用域插槽）不能带 `: Type` / `?: Type`——如 `@click="(e: MouseEvent) => ..."`、`:disabled-date="(current?: Date) => ..."` 都会让模板编译失败、页面渲染成**空白页**（Vite dev server 不拦，只在运行时暴露）。把函数抽到 `<script setup>`（`const onClick = (e: MouseEvent) => {...}`），模板只写 `@click="onClick"`。
+- **响应式派生用 `computed()`**：对 `ref`/`reactive` 数据做过滤 / 排序 / 派生，用 `import { computed } from 'vue'` 的 `computed`，不要用普通 `function` 调用一次赋值（那样不会随依赖更新）。详见 [质量门禁 G9](references/overview/quality-gates.md)。
+
+### 全局设计规则（正文见 design.md）
+
+跨页型 / 跨组件生效的设计规则**统一收在 [references/design.md](references/design.md)**，本文件只留结论，细则不再重复：
+
+| 规则 | 一句话结论 |
+|---|---|
+| [表单承载容器决策路径](references/design.md#11-表单承载容器决策路径) | 新建/编辑场景先估完成时间：≤30s → 对话框，30s~3min → 抽屉，>3min → 表单页；再看特定场景是否覆盖 |
+| [对话框宽度档位](references/design.md#12-对话框宽度档位硬约束) | **硬约束**：只有 520 / 720 / 1000 三档且不超过 1000，1000 档仅当内含表格；确认类固定 400 不传 `width`。`npm run gate` 机检 |
+| [页面背景分层](references/design.md#13-页面背景分层) | Layout 内容区透明，背景由页面自己设：常规页白底 `--color-bg-1`；仪表板类页面根透明 + 无边框白卡 |
+| [按钮组规范](references/design.md#21-按钮组规范) | 靠左按钮组重要性从左至右、靠右从右至左；超过 3 个折叠进 dropdown；**同组最多 1 个 `type="primary"`** |
+| [控件密度](references/design.md#22-控件密度) | 按区域分档，不是全局一律 small：列表页操作栏/搜索/分页 `small`、**表格 `medium`**、表单页控件用**默认尺寸** |
+| [状态不只靠颜色传达](references/design.md#23-状态不只靠颜色传达) | 状态必须「颜色 + 文字」双通道（表格状态列用 `a-badge :status :text`）；纯图标按钮有可访问名 |
+| [单组件选型速查](references/design.md#24-单组件选型速查) | 10 个高频组件的一句话误用排除；完整边界见 `component-selection/` |
+| [主题取值铁律](references/design.md#31-主题取值铁律) | 颜色只用语义 token / 调色板变量，绝不硬编码 hex；主色青绿 `#00aaa6`（`--primary-6`），不是 Arco 默认蓝 |
+| [响应式适配](references/design.md#32-响应式适配) | 每个页面都必须适配，兼容到约 1024；栅格用断点不写死 `:span`，卡片网格用 `auto-fill` 不写死列数 |
+
+## Skill 索引
+
+需要完整属性、事件、插槽、示例和使用要点时，加载对应参考文件。
+
+### MSC 中心与参考模板（PM 开场时读）
+
+| 内容 | 文档 | 说明 |
+|---|---|---|
+| 中心总览 | [centers/_index.md](centers/_index.md) | 中心清单、模板清单、A/B/C 三种用法、使用边界 |
+| 订单中心 | [centers/order-center/README.md](centers/order-center/README.md) | 3 个模板：售后处理 / 匹配规则新建 / 集成模式配置 |
+| 样机管理中心 | [centers/sample-center/README.md](centers/sample-center/README.md) | 1 个全量模板：看板 + 上样 + 盘点 + 额度申请与审批 |
+| 素材中心 | [centers/material-center/README.md](centers/material-center/README.md) | 1 个完整可运行模板：全球官网工作台；`preview.sh` 一键起预览 |
+| 结算中心 | [centers/settlement-center/README.md](centers/settlement-center/README.md) | PC 暂无模板；移动端 1 个模板 |
+| 移动端指南 | [mobile/GUIDE.md](mobile/GUIDE.md) | 原 pangea-msc-mobile：Vant 4 规范、M* 组件、页面模板、质量门禁；仅结算中心 |
+
+### 设计规则（Pangea 专属，先读）
+
+| 主题 | 文件 | 适用场景 |
+|---|---|---|
+| **全局设计规则** | [design.md](references/design.md) | **跨页型/跨组件生效的规则唯一事实源**：表单承载容器决策路径（对话框/抽屉/表单页）、对话框宽度档位、页面背景分层、按钮组排列与主次、单组件选型速查、主题取值铁律、响应式适配 |
+
+### 主题（Pangea 专属，先读）
+
+| 主题 | 文件 | 适用场景 |
+|---|---|---|
+| 设计 Token | [design-tokens.md](references/theme/design-tokens.md) | Pangea 全部 token：品牌青绿主色、语义色、调色板、字体、间距、尺寸、圆角、阴影、过渡、层级、组件级 token、暗黑模式、CSS 变量速查 |
+| 主题接入 | [theming.md](references/overview/theming.md) | 安装并接入 `@arco-themes/vue-pangea-3-linear`、样式引入顺序、`@arco-plugins/vite-vue` 配置、Less 变量定制、暗黑模式切换 |
+
+### 安装与配置
+
+| 主题 | 文件 | 适用场景 |
+|---|---|---|
+| 需求规格化（生成前第一步） | [requirement-intake.md](references/overview/requirement-intake.md) | **生成代码前**把任意颗粒度输入转成面向界面架构的需求文档：有限轮澄清、问题清单、需求文档模板（模块/菜单/页面结构/交互）、确认闸门 |
+| 部署配置 | [deployment.md](references/overview/deployment.md) | **交付/部署前必读**：默认（Hash + 相对 base）/ 嵌入式单文件（飞书 aily·妙搭·Coze·iframe）/ History（需 SPA fallback）三种模式、**环境识别信号表**（agent 自动选命令，用户不必选）、白屏排错速查、体积权衡 |
+| 工程结构与生成层级 | [project-structure.md](references/overview/project-structure.md) | 项目脚手架、主题包/图标包引用约定、全局 Layout 下的路由页面生成层级、PM demo 与开发交付差异；脚手架样例见 `templates/project-starter/` |
+| 安装 | [getting-started.md](references/overview/getting-started.md) | 安装 `@arco-design/web-vue`、注册 ArcoVue、引入样式、接入 Pangea 主题、配置按需加载 |
+| 全局配置 | [config-provider.md](references/overview/config-provider.md) | 使用 `app.use(ArcoVue, options)` 或 `<a-config-provider>` 配置语言、前缀、尺寸等 |
+| 国际化 | [internationalization.md](references/overview/internationalization.md) | 语言包和 `<a-config-provider :locale="...">` |
+| 架构约定 | [architecture.md](references/overview/architecture.md) | Vue 3 SFC 结构、导入、`v-model`、属性、事件、插槽、组件注册 |
+| 质量门禁 | [quality-gates.md](references/overview/quality-gates.md) | **G0（生成前：需求文档已确认）+ 生成后自检清单（G1–G9）**：编译（先类型检查再依赖 dev server）/Token/组件与图标/响应式/背景分层/交互四态/可访问性/生成层级/AI 代码常见陷阱（模板内 TS 注解·computed·async） |
+| 元数据 Schema | [metadata-schema.md](references/overview/metadata-schema.md) | 页面模板/组件选型元数据的 frontmatter 规范（适用任务/变体/组合边界）+ `catalog.json` 生成约定 |
+
+### 通用
+
+| 组件 | 文件 | 适用场景 |
+|---|---|---|
+| Button | [button.md](references/components/general/button.md) | 操作按钮、加载按钮、图标按钮、按钮组 |
+| ConfigProvider | [config-provider.md](references/components/general/config-provider.md) | 全局语言、前缀、尺寸、滚动更新等配置 |
+| Icon | [icon.md](references/components/general/icon.md) | Arco `Icon` 组件的通用机制参考。**图标分工**：功能性/组件内建图标用 Arco 默认（不替换）；**业务图标**从图标包 `@arco-iconbox/vue-pangea-mobile` 命名导入，见[工程结构](references/overview/project-structure.md)。不用 iconfont.cn |
+| Link | [link.md](references/components/general/link.md) | 链接及其状态、图标链接 |
+| Typography | [typography.md](references/components/general/typography.md) | 标题、段落、文本、省略、复制、编辑 |
+
+### 布局
+
+| 组件 | 文件 | 适用场景 |
+|---|---|---|
+| Divider | [divider.md](references/components/layout/divider.md) | 水平或垂直分割线 |
+| Grid | [grid.md](references/components/layout/grid.md) | 24 栅格、响应式行列布局 |
+| Layout | [layout.md](references/components/layout/layout.md) | 页面骨架、页头、侧边栏、内容区、页脚 |
+| Space | [space.md](references/components/layout/space.md) | 行内或块级元素间距 |
+
+### 导航
+
+| 组件 | 文件 | 适用场景 |
+|---|---|---|
+| Breadcrumb | [breadcrumb.md](references/components/navigation/breadcrumb.md) | 页面层级和路由面包屑 |
+| Dropdown | [dropdown.md](references/components/navigation/dropdown.md) | 下拉菜单和命令浮层 |
+| Menu | [menu.md](references/components/navigation/menu.md) | 侧边导航、顶部导航、子菜单 |
+| PageHeader | [page-header.md](references/components/navigation/page-header.md) | 页头、返回操作、面包屑、额外操作 |
+| Pagination | [pagination.md](references/components/navigation/pagination.md) | 分页、跳转、页大小切换 |
+| Steps | [steps.md](references/components/navigation/steps.md) | 步骤流程和进度 |
+
+### 数据录入
+
+| 组件 | 文件 | 适用场景 |
+|---|---|---|
+| AutoComplete | [auto-complete.md](references/components/data-entry/auto-complete.md) | 输入建议和搜索补全 |
+| Cascader | [cascader.md](references/components/data-entry/cascader.md) | 多级级联选择 |
+| Checkbox | [checkbox.md](references/components/data-entry/checkbox.md) | 多选、全选、半选状态 |
+| ColorPicker | [color-picker.md](references/components/data-entry/color-picker.md) | 颜色选择 |
+| DatePicker | [date-picker.md](references/components/data-entry/date-picker.md) | 日期、周、月、季度、年、范围选择 |
+| Form | [form.md](references/components/data-entry/form.md) | 表单、校验、动态字段、布局、提交处理 |
+| Input | [input.md](references/components/data-entry/input.md) | 文本输入、搜索、密码、文本域相关模式 |
+| InputNumber | [input-number.md](references/components/data-entry/input-number.md) | 数字输入、精度、最小/最大值 |
+| InputTag | [input-tag.md](references/components/data-entry/input-tag.md) | 标签输入和编辑 |
+| Mention | [mention.md](references/components/data-entry/mention.md) | 在文本中提及用户或主题 |
+| Radio | [radio.md](references/components/data-entry/radio.md) | 单选和单选组 |
+| Rate | [rate.md](references/components/data-entry/rate.md) | 评分 |
+| Select | [select.md](references/components/data-entry/select.md) | 选择器、多选、搜索、选项插槽 |
+| Slider | [slider.md](references/components/data-entry/slider.md) | 滑动输入和范围输入 |
+| Switch | [switch.md](references/components/data-entry/switch.md) | 布尔开关 |
+| Textarea | [textarea.md](references/components/data-entry/textarea.md) | 多行文本输入 |
+| TimePicker | [time-picker.md](references/components/data-entry/time-picker.md) | 时间和时间范围选择 |
+| Transfer | [transfer.md](references/components/data-entry/transfer.md) | 两栏穿梭选择 |
+| TreeSelect | [tree-select.md](references/components/data-entry/tree-select.md) | 树形数据选择 |
+| Upload | [upload.md](references/components/data-entry/upload.md) | 文件上传、拖拽上传、图片上传 |
+| VerificationCode | [verification-code.md](references/components/data-entry/verification-code.md) | 验证码或 OTP 输入 |
+
+### 数据展示
+
+| 组件 | 文件 | 适用场景 |
+|---|---|---|
+| Avatar | [avatar.md](references/components/data-display/avatar.md) | 用户头像和头像组 |
+| Badge | [badge.md](references/components/data-display/badge.md) | 数字徽标、状态点、通知标记 |
+| Calendar | [calendar.md](references/components/data-display/calendar.md) | 日历展示 |
+| Card | [card.md](references/components/data-display/card.md) | 内容卡片和卡片栅格 |
+| Carousel | [carousel.md](references/components/data-display/carousel.md) | 轮播图 |
+| Collapse | [collapse.md](references/components/data-display/collapse.md) | 折叠面板 |
+| Comment | [comment.md](references/components/data-display/comment.md) | 评论展示和嵌套评论 |
+| Descriptions | [descriptions.md](references/components/data-display/descriptions.md) | 键值详情展示 |
+| Empty | [empty.md](references/components/data-display/empty.md) | 空状态 |
+| Image | [image.md](references/components/data-display/image.md) | 图片展示和预览 |
+| List | [list.md](references/components/data-display/list.md) | 列表和虚拟列表 |
+| OverflowList | [overflow-list.md](references/components/data-display/overflow-list.md) | 折叠溢出的列表项 |
+| Popover | [popover.md](references/components/data-display/popover.md) | 富内容气泡卡片 |
+| Statistic | [statistic.md](references/components/data-display/statistic.md) | 数值、倒计时、指标 |
+| Table | [table.md](references/components/data-display/table.md) | 表格、列、排序、筛选、选择、虚拟滚动 |
+| Tabs | [tabs.md](references/components/data-display/tabs.md) | 标签页、可编辑标签页、卡片式标签页 |
+| Tag | [tag.md](references/components/data-display/tag.md) | 标签、可选标签、可关闭标签 |
+| Timeline | [timeline.md](references/components/data-display/timeline.md) | 时间线和活动流 |
+| Tooltip | [tooltip.md](references/components/data-display/tooltip.md) | 悬浮或聚焦文字提示 |
+| Tree | [tree.md](references/components/data-display/tree.md) | 树形层级数据 |
+
+### 反馈
+
+| 组件 | 文件 | 适用场景 |
+|---|---|---|
+| Alert | [alert.md](references/components/feedback/alert.md) | 行内警告提示 |
+| Drawer | [drawer.md](references/components/feedback/drawer.md) | 抽屉面板和抽屉表单 |
+| Message | [message.md](references/components/feedback/message.md) | 全局轻量提示 |
+| Modal | [modal.md](references/components/feedback/modal.md) | 对话框、确认流程、弹窗表单 |
+| Notification | [notification.md](references/components/feedback/notification.md) | 富内容全局通知 |
+| Popconfirm | [popconfirm.md](references/components/feedback/popconfirm.md) | 轻量确认气泡 |
+| Progress | [progress.md](references/components/feedback/progress.md) | 线形/环形进度 |
+| Result | [result.md](references/components/feedback/result.md) | 成功、错误、404 等结果状态 |
+| Skeleton | [skeleton.md](references/components/feedback/skeleton.md) | 骨架屏加载占位 |
+| Spin | [spin.md](references/components/feedback/spin.md) | 加载中 |
+
+### 其他
+
+| 组件 | 文件 | 适用场景 |
+|---|---|---|
+| Affix | [affix.md](references/components/other/affix.md) | 滚动时固定元素 |
+| Anchor | [anchor.md](references/components/other/anchor.md) | 页内锚点导航 |
+| BackTop | [back-top.md](references/components/other/back-top.md) | 回到顶部 |
+| ResizeBox | [resize-box.md](references/components/other/resize-box.md) | 可伸缩容器和分割面板 |
+| Scrollbar | [scrollbar.md](references/components/other/scrollbar.md) | 自定义滚动条 |
+| Split | [split.md](references/components/other/split.md) | 面板分割 |
+| Trigger | [trigger.md](references/components/other/trigger.md) | 基础弹出触发和定位 |
+| Watermark | [watermark.md](references/components/other/watermark.md) | 文字或图片水印 |
+
+### 模式
+
+| 主题 | 文件 | 适用场景 |
+|---|---|---|
+| 简单列表页 | [page-simple-list.md](references/patterns/page-simple-list.md) | 基础表格列表页：标题 + 操作栏（按钮组+简单搜索）+ 表格（行选择）+ 分页；无复杂查询条件，每次只能单字段查询 |
+| 基础列表页 | [page-filter-list.md](references/patterns/page-filter-list.md) | 筛选能力更强的表格列表页：共享组件 FilterBar 页头（筛选方案+搜索框+可展开筛选面板）+ 按钮组 + 简单列表页的表格/分页；支持多字段同时查询与筛选方案 |
+| 卡片列表页 | [page-card-list.md](references/patterns/page-card-list.md) | 以卡片呈现数据列表（图文/资源/应用墙）：标题 + 操作栏（按钮组+搜索/筛选）+ 卡片网格（a-card 自适应换行）+ 分页；数据比表格更适合卡片时使用 |
+| 左树右表列表页 | [page-tree-table.md](references/patterns/page-tree-table.md) | **主子表结构**：左树选中主表主数据 → 右侧表格展示其子表数据，主子各自增删改查；左树 260px（新增+搜索+a-tree）+ 右侧（操作栏+表格+分页），未选主数据时右侧给空状态引导 |
+| 对话框表单 | [page-modal-form.md](references/patterns/page-modal-form.md) | 字段少、轻量的弹窗内录入/编辑：a-modal + 2 列栅格垂直表单 + 取消/确定；不跳转独立页面 |
+| 基础表单页 | [page-form.md](references/patterns/page-form.md) | 字段较多的独立数据录入/编辑页：顶部操作栏（返回+标题+提交）+ 可选提示 + 垂直表单（多列栅格，含 input/select/switch/datepicker/radio/子表单） |
+| 分组表单页 | [page-grouped-form.md](references/patterns/page-grouped-form.md) | 字段极多的长表单：折叠分组（a-collapse）+ 右侧锚点导航（a-anchor）快速定位 + 多样表单形态；分组多、表单长时使用 |
+| 分步表单页 | [page-step-form.md](references/patterns/page-step-form.md) | **大型复杂录入**：页头步骤条（a-steps）分步推进 + 每步折叠分组 + 多种录入交互（基础控件 / 只读子表单 / 可编辑子表单 / 上传）+ 逐步校验 + 末步复核提交 |
+| 详情页 | [page-detail.md](references/patterns/page-detail.md) | **查看已录入数据**：只读字段（label 在上/值在下）+ 长文本 + 只读附件列表 + 只读子表单表格；**内容抽成组件，可被独立页面 / a-drawer 抽屉 / a-modal 对话框复用** |
+| 审批详情页 | [page-approval-detail.md](references/patterns/page-approval-detail.md) | **流程审批场景的公司强制模板**：页头（流程标题 + 状态 tag + 打印/传阅）+ 提交人信息行 + 悬浮快速审批 + 灰底白卡（业务详情复用 DetailContent + 审批流程区：Tabs / 显示审批记录 / 审批记录表格 / 处理区） |
+| 表单模式 | [form-patterns.md](references/patterns/form-patterns.md) | 复杂表单、校验、动态字段、表单提交 |
+| 表格模式 | [table-patterns.md](references/patterns/table-patterns.md) | 远程表格、插槽、行选择、分页 |
+| 弹窗模式 | [modal-patterns.md](references/patterns/modal-patterns.md) | 弹窗表单、确认、全局反馈 |
+| 受控值 | [controlled-uncontrolled.md](references/patterns/controlled-uncontrolled.md) | `v-model`、`default-*`、受控/非受控状态 |
+| 响应式设计 | [responsive-design.md](references/patterns/responsive-design.md) | 栅格断点、响应式表单、自适应仪表盘 |
+
+### 通用共享组件
+
+多个页面模板共用、不含任何产品业务假设的可复用 UI 片段（非 Arco 原生组件、非产品业务组件），统一放在 [references/components-shared/](references/components-shared/README.md)：
+
+- **FilterBar 复合筛选器** → [文档](references/components-shared/filter-bar.md)：筛选方案 / 搜索框 / 可展开筛选面板三种筛选方式，**各有独立开关**（`show-filter-plan`、`show-search`、`show-advanced-panel`，默认全开）按场景启停；**不含操作按钮组**，与其并列由页面自己渲染；标题区域为 `#title` 插槽（可放纯文字、`a-radio-group type="button"` 等）。已用于[简单列表页](references/patterns/page-simple-list.md)、[卡片列表页](references/patterns/page-card-list.md)、[基础列表页](references/patterns/page-filter-list.md)、[左树右表列表页](references/patterns/page-tree-table.md)（4 个列表类模板的搜索/筛选区**全部**统一由它实现）。源码 `src/components/FilterBar.vue`。
+
+新增页面若需要同样的复合筛选器页头，直接复用该组件，不要重新实现一套。
+
+### 组件选型元数据
+
+选组件/模板时可查各自的**「适用任务 / 变体 / 组合边界 / 常见坑」**结构化元数据：
+
+- 页面模板：各 `references/patterns/page-*.md` 顶部 frontmatter 的 `meta`。
+- 常用组件：[references/component-selection/](references/component-selection/)（Table / Form / Modal / Card / Tabs / Select / Badge / Menu / Pagination / Alert）。
+- **通用共享组件**：[references/components-shared/](references/components-shared/README.md)（当前：FilterBar）。
+- **产品专属业务组件（默认不用）**：[references/components-business/](references/components-business/README.md)——按产品隔离，仅在需求命中该产品触发词时使用；catalog 里对应 `businessProducts` / `businessComponents`。
+- **机读汇总**：`references/_generated/catalog.json`（由 `scripts/build-catalog.mjs` 从上述 frontmatter 生成）——快速选型/过滤时读它，含 `pageTemplates` / `components` / `sharedComponents` / `businessProducts` / `businessComponents`。**改元数据后需重跑生成器**。字段规范见 [metadata-schema.md](references/overview/metadata-schema.md)。
+
+## PM Demo 模式（产品经理多轮迭代）
+
+当使用者是产品经理（PM），目标是快速产出/迭代高保真 demo 原型时，agent 必须**全权托管工程生命周期**，让 PM 只需要：对话 + 浏览器预览。PM 不应接触终端、不应处理编译错误、不应手动执行任何命令。
+
+### Agent 职责清单
+
+| 阶段 | Agent 必须做的事 | PM 需要做的事 |
+|---|---|---|
+| **首次生成**（⚠️ 仅在需求文档**已被 PM 确认**后执行；未确认时本行一律不做） | 1. 从脚手架初始化完整工程<br>2. 执行 `npm install`<br>3. 生成页面后**先跑 `vue-tsc --noEmit`（或 `npm run gate`）确认无类型/模板错误**<br>4. 再启动 `npm run dev`（后台）<br>5. 告知 PM 预览地址（如 `http://localhost:5173/`） | 打开浏览器访问地址 |
+| **每轮修改** | 1. 修改代码<br>2. **跑 `vue-tsc --noEmit` 确认无类型/模板错误**（⚠️ Vite HMR 不做类型检查，不能只看「热更新了、无控制台报错」就当没问题——模板内 TS 注解等错误会让页面空白）<br>3. 有错自动修复直到 `vue-tsc` 通过<br>4. 告知 PM「已更新，刷新浏览器即可」 | 刷新浏览器看效果 |
+| **页面空白 / 编译报错** | 优先跑 `vue-tsc --noEmit` 定位（dev server 无报错也可能已空白）；定位错误、自动修复，**不要把报错信息抛给 PM** | 无需任何操作 |
+| **Dev server 意外停止** | 自动重启 dev server，确认恢复后告知 PM | 无需任何操作 |
+| **会话结束/PM 说"完了"** | **PM 场景默认交付单个 HTML**：跑 `npm run build:embed`，把 `dist/index.html` 复制为 `<目标目录>/<需求名>.html`，**用 `file://` 实测能打开并逐个路由点一遍**；告知 PM 工程目录（后续继续迭代）和 HTML 文件路径。仅当 PM 明确要部署到服务器时才用 `npm run build`，见 [deployment.md](references/overview/deployment.md) | 双击 HTML 即可预览、转发 |
+
+> **dev 预览与交付构建是两套配置**：`npm run dev` 只管开发体验（HMR、分包快编译）；交付时按部署目标选构建命令（默认 / `build:embed` / `build:history`）。部署模式由 agent 按 [deployment.md](references/overview/deployment.md) 的环境识别信号表自动判断，**不要让用户在模式之间做选择**。
+
+### 交互话术约定
+
+Agent 对 PM 的反馈应简洁、非技术性：
+
+```
+✅ 好的用法：
+- "页面已更新，刷新浏览器看效果"
+- "预览地址：http://localhost:5173/leave/mine"
+- "已完成，你的工程在 /path/to/my-app，下次打开 Kiro 可以继续迭代"
+
+❌ 避免的用法：
+- "请在终端执行 npm run dev"
+- "编译报错：TS2345 Argument of type..."
+- "请检查 tsconfig.json 中的 strict 配置"
+```
+
+### 工程初始化流程（首次对话）
+
+当 PM 首次提出需求且当前目录无已有工程时，**严格按下面的回合边界执行**——注意「初始化工程 / `npm install` / 起 dev server」全部属于**第二回合**，第一回合只出文档：
+
+**第零回合（PM 开场提问）**：先按「🧭 第 0 步」问中心、模板、端形态，等 PM 回答；不创建任何文件。
+
+**第一回合（本轮只做这两步，然后停下）**
+
+1. **需求规格化并确认（硬停止）**：按 [需求规格化](references/overview/requirement-intake.md) 把 PM 的需求转成「界面架构需求文档」（有限轮澄清，最多 1–2 轮、一次性打包问）→ **发给 PM 请其确认或修改** → **结束本轮回复，停下等待**。问答对 PM 用非技术语言，聚焦「要哪些页面、每页长什么样」。
+2. **顺便问一下目标目录**（可与澄清问题一起打包问）：demo 放哪（或用默认路径如 `~/pangea-demos/<需求名>`）。
+   > ⚠️ 本回合**不要**创建工程、不要 `degit` / 复制脚手架、不要 `npm install`、不要起 dev server、不要写任何 `.vue`/路由/菜单——这正是[顶部两阶段门](#-最高优先级两阶段强制门先确认需求文档再写代码)禁止的行为。文档此时先放在会话里；工程建好后再落盘到 `docs/requirement.md`。
+
+**第二回合（PM 明确确认文档之后）**
+
+3. **初始化工程**：从 skill 自带的 `templates/project-starter/` **复制**到目标目录（详见下方「起步方式」）。若 PM 选了用法 A（基于模板改），再把 `centers/<中心>/templates/<模板>/src/` 覆盖到工程 `src/`，并按模板卡片补装额外依赖（如样机中心需 `@visactor/vchart`）。
+4. **安装依赖**：后台执行 `npm install`，等待完成。
+5. **生成页面**：按已确认的需求文档写页面 + 路由 + mock 数据，并把需求文档存到 `docs/requirement.md`。
+6. **类型检查把关**：跑 `vue-tsc --noEmit`（或 `npm run gate`）确认无类型/模板错误，有错先修复至通过——**不要只依赖 dev server 判断**（Vite 不做类型检查，模板内 TS 注解等错误会让页面空白）。
+7. **启动 dev server**：后台执行 `npm run dev`，监听输出确认 `Local: http://localhost:xxxx` 就绪。
+8. **交付预览地址**：告诉 PM 打开浏览器访问具体路由。
+
+若当前目录已有工程（PM 继续上次的迭代）：
+
+1. **检查 dev server 是否在运行**：是 → 直接进入修改流程；否 → 自动启动。
+2. **检查 `node_modules`**：不存在 → 先 `npm install`。
+
+#### 起步方式（优先本地复制，不要默认走网络）
+
+**首选：复制 skill 自带的模板目录**——skill 包里已经带了 `templates/project-starter/`，直接复制即可，不依赖任何外网：
+
+```bash
+cp -R <skill 目录>/templates/project-starter <目标目录> && cd <目标目录> && npm install
+```
+
+**备选（仅当拿不到本地模板时）**：`npx degit HisenseUED/pangea-design-skill/skills/pangea-design-vue/templates/project-starter my-app`。
+
+> ⚠️ `degit` 需要访问 GitHub，**在无外网出口的沙箱 / 内网环境会失败**，而此时本地模板其实就在 skill 包里——所以别把 degit 当默认路径。
+> `npm install` 仍需访问 npm registry；三个核心包（`@arco-design/web-vue`、`@arco-themes/vue-pangea-3-linear`、`@arco-iconbox/vue-pangea-mobile`）都在**公共 npm registry** 上，无需配置私有源。若 `npm install` 失败，先查网络 / 代理 / Node 版本，不要去改 registry。
+
+### 多页面路由导航提示
+
+当 demo 包含多个页面时，每次生成/修改完毕，**告知 PM 所有可访问的路由**：
+
+```
+已完成，预览地址：
+- 我的请假：http://localhost:5173/leave/mine
+- 发起请假：http://localhost:5173/leave/apply
+- 待我审批：http://localhost:5173/leave/approval
+```
+
+### 与 Kiro Hooks 协作
+
+本 skill 配套提供以下 Kiro hooks（位于 `.kiro/hooks/`），在 PM demo 模式下辅助 agent：
+
+- **`pm-compile-check`**（PostFileSave）：文件保存后检查编译 / 类型错误并自动修复。它由**用户自己的保存动作**触发，只做校验（读 dev 输出 + `vue-tsc`），不装依赖、不起服务。
+
+> ⛔ **不要新增「会话开始即自动执行」的 hook。** 曾经有一个 `pm-dev-server`（`SessionStart` → 自动 `npm install` + 自动起 dev server），**已移除**，原因有两条：
+> ① **安全**：会话一开始就自动装依赖、起服务，绕过了「用户确认后再执行」的基线，平台安全扫描会判定为**指令覆盖（P0）并拒绝分发**；
+> ② **自相矛盾**：本文件顶部的[两阶段强制门](#-最高优先级两阶段强制门先确认需求文档再写代码)明确禁止阶段一执行 `npm install` / 起 dev server，而该 hook 恰恰在会话开始就做这两件事。
+>
+> 装依赖与起 dev server 改为**在用户要求预览时、于当轮对话中执行**（流程见上文「工程初始化流程」第二回合）——PM 依然不需要碰终端，只是把「自动」换成了「你说要看效果时我就做」。新增 hook 时同样避开 `SessionStart` + 执行类动作的组合。
+
+### 注意事项
+
+- **不要让 PM 手动执行命令**。如果某个操作需要终端，agent 用工具执行。
+- **编译错误是 agent 的事**。PM 不需要知道 TypeScript 是什么。
+- **预览地址要包含具体路由路径**，不要只给根地址让 PM 自己找页面。
+- 如果 PM 的修改需求导致了架构变化（如增加新依赖），agent 自行处理安装，不要问 PM。
+- **端口冲突**：如果 5173 被占用，读取 Vite 输出中的实际端口告知 PM。
+
+## 后续补充
+
+以下内容将在后续迭代中加入本 skill（当前尚未提供）：
+
+- **定制业务组件**：公司自研、对 Arco Vue 二次封装的业务组件（属性/事件/插槽/示例），已支持产品见 [产品专属业务组件](#产品专属业务组件默认不用命中产品才用)（当前仅 MSC）。
+- **更多页面模板**：仪表盘固化模板（当前仪表板页仅作组装参考，未固化为标准模板）。
+
+在这些内容补充之前，业务组件与页面请基于上述标准 Arco Vue 组件 + Pangea 主题 token 组合实现。

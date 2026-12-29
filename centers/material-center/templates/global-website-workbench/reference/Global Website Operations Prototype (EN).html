@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hisense Global Marketing Technology Cloud Platform · Global Website Operations Prototype</title>
+  <style>
+    :root {
+      --primary: #0aa7a3;
+      --primary-dark: #078f8c;
+      --primary-light: #e8f6f5;
+      --bg: #f6f7f9;
+      --white: #ffffff;
+      --text: #1f2329;
+      --text-2: #5f6a7a;
+      --text-3: #8f959e;
+      --line: #e6e9ee;
+      --line-2: #f0f2f5;
+      --radius: 6px;
+      --radius-lg: 8px;
+      --header-h: 56px;
+      --sidebar-w: 200px;
+      --danger: #e64545;
+      --danger-bg: #fdf0f0;
+      --warn: #e6912c;
+      --warn-bg: #fdf6ec;
+      --ok: #2ba471;
+      --ok-bg: #eaf7f0;
+      --info: #1f7ad4;
+      --info-bg: #eaf3fd;
+      --purple: #7b61ff;
+      --purple-bg: #f1eefe;
+      --cyan: #0aa7a3;
+      --cyan-bg: #e8f6f5;
+      --gray: #7d8592;
+      --gray-bg: #f2f3f5;
+      --shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+      --shadow-lg: 0 12px 32px rgba(31, 35, 41, 0.16);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 13px; color: var(--text); background: var(--bg);
+    }
+    button { font-family: inherit; cursor: pointer; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { color: var(--primary-dark); }
+    input, select, textarea { font-family: inherit; }
+
+    /* ===== Header ===== */
+    .app-header { position: fixed; top: 0; left: 0; right: 0; height: var(--header-h); background: #fff; display: flex; align-items: center; padding: 0 20px 0 16px; z-index: 100; border-bottom: 1px solid var(--line); }
+    .logo { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    /* 3x3 dot mark: nine dots in one tone, no coloured accents */
+    .logo-mark { width: 22px; height: 22px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 3px; }
+    .logo-mark i { background: #33383f; border-radius: 1px; }
+    /* Hisense wordmark: use the official vector logo in brand colour #00aaa6; never change the typeface, italicise or distort it */
+    .logo-text { display: inline-flex; align-items: center; color: #00aaa6; }
+    .logo-text svg { height: 26px; width: auto; display: block; }
+    .logo-sub { font-size: 15px; font-weight: 500; color: #1f2328; margin-left: 2px; }
+    .top-nav { display: flex; align-items: center; gap: 30px; margin-left: 44px; height: 100%; }
+    .nav-item { position: relative; height: 100%; display: flex; align-items: center; color: var(--text-2); font-size: 14px; cursor: pointer; white-space: nowrap; }
+    .nav-item.active { color: var(--text); font-weight: 500; }
+    .nav-item.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--primary); }
+    .header-right { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+    .search-box { width: 230px; height: 32px; border: 1px solid var(--line); border-radius: 16px; display: flex; align-items: center; padding: 0 12px; gap: 6px; color: var(--text-3); background: #fff; }
+    .search-box input { border: none; outline: none; flex: 1; font-size: 13px; background: transparent; color: var(--text); }
+    .icon-btn { width: 30px; height: 30px; border: none; background: transparent; color: var(--text-2); border-radius: 50%; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; }
+    .icon-btn:hover { background: var(--bg); }
+    .org { position: relative; }
+    .org-trigger { display: flex; align-items: center; gap: 8px; padding: 4px 6px 4px 10px; border-radius: 18px; cursor: pointer; }
+    .org-trigger:hover { background: var(--bg); }
+    .org-name { font-size: 13px; color: var(--text-2); max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .avatar { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #0aa7a3, #3fc3bd); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0; }
+    .org-menu { position: absolute; right: 0; top: 46px; width: 220px; background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 1px solid var(--line-2); padding: 6px; display: none; }
+    .org-menu.show { display: block; }
+    .org-menu-title { font-size: 12px; color: var(--text-3); padding: 8px 10px 6px; }
+    .role-item { display: flex; align-items: center; justify-content: space-between; padding: 9px 10px; border-radius: var(--radius); cursor: pointer; font-size: 13px; color: var(--text); }
+    .role-item:hover { background: var(--bg); }
+    .role-item.active { background: var(--primary-light); color: var(--primary-dark); font-weight: 500; }
+    .role-item .sub { font-size: 11px; color: var(--text-3); font-weight: 400; }
+    .role-item.active .sub { color: var(--primary); }
+    .org-menu-divider { height: 1px; background: var(--line-2); margin: 6px 4px; }
+
+    /* ===== Shell ===== */
+    .shell { display: flex; padding-top: var(--header-h); min-height: 100vh; }
+    .sidebar { width: var(--sidebar-w); flex-shrink: 0; background: #fff; border-right: 1px solid var(--line); padding: 14px 10px 40px; height: calc(100vh - var(--header-h)); position: sticky; top: var(--header-h); overflow-y: auto; }
+    .side-brand { display: flex; align-items: center; justify-content: space-between; padding: 4px 10px 14px; font-size: 15px; font-weight: 600; }
+    .side-group { margin-bottom: 6px; }
+    .side-title { padding: 8px 10px; color: var(--text); font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; cursor: pointer; border-radius: var(--radius); }
+    .side-title:hover { background: var(--bg); }
+    .side-title .caret { font-size: 10px; color: var(--text-3); transition: transform .2s; }
+    .side-sub { padding-left: 4px; overflow: hidden; }
+    .side-sub.collapsed { display: none; }
+    .side-item { position: relative; padding: 9px 12px 9px 14px; border-radius: var(--radius); color: var(--text-2); cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 13px; margin-bottom: 2px; }
+    .side-item:hover { background: var(--bg); color: var(--text); }
+    .side-item.active { background: #f2faf9; color: var(--primary-dark); font-weight: 600; }
+    .side-item.active::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 0 2px 2px 0; background: var(--primary); }
+    .side-item.child { padding-left: 26px; }
+    .side-item .arrow { font-size: 12px; color: var(--text-3); }
+    .side-item .badge { background: var(--danger); color: #fff; font-size: 10px; border-radius: 8px; padding: 1px 5px; font-weight: 500; }
+
+    /* ===== Content ===== */
+    .content { flex: 1; min-width: 0; background: var(--bg); background-image: radial-gradient(#e9edf1 1px, transparent 1px); background-size: 16px 16px; padding: 0 24px 40px; }
+    .crumb { display: flex; align-items: center; gap: 8px; height: 42px; font-size: 12px; color: var(--text-3); }
+    .crumb .home { color: var(--primary); display: inline-flex; align-items: center; gap: 4px; }
+    .crumb .sep { color: #ccd2da; }
+    .crumb .current { color: var(--text-2); }
+    .page { background: #fff; border-radius: var(--radius-lg); padding: 20px 24px 28px; min-height: calc(100vh - 150px); box-shadow: 0 1px 2px rgba(31,35,41,.04); }
+    .page.full { padding: 0; background: transparent; box-shadow: none; }
+    .page-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+    .page-title { font-size: 22px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+    .back-btn { border: none; background: transparent; font-size: 18px; color: var(--text-2); padding: 0 4px; }
+    .page-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .page-sub { color: var(--text-3); font-size: 12px; }
+    .workbench-layout { display: flex; gap: 16px; align-items: flex-start; }
+    .workbench-main { flex: 1; min-width: 0; }
+    .rail { width: 300px; flex-shrink: 0; background: #fff; border: 1px solid var(--line-2); border-radius: var(--radius-lg); padding: 16px; position: sticky; top: 66px; }
+    .rail-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .rail-title { font-size: 15px; font-weight: 600; }
+    .rail-item { display: flex; gap: 10px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+    .rail-item:last-child { border-bottom: none; }
+    .rail-icon { width: 26px; height: 26px; border-radius: 50%; background: var(--purple-bg); color: var(--purple); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 12px; }
+    .rail-icon.warn { background: var(--danger-bg); color: var(--danger); }
+    .rail-body { flex: 1; font-size: 12.5px; line-height: 1.6; color: var(--text); }
+    .rail-time { color: var(--text-3); font-size: 11.5px; margin-top: 2px; }
+    .rail-empty { text-align: center; color: var(--text-3); padding: 40px 0; }
+    .rail-empty .ic { font-size: 30px; opacity: .35; display: block; margin-bottom: 8px; }
+
+    /* ===== Buttons ===== */
+    .btn { height: 32px; padding: 0 14px; border-radius: var(--radius); border: 1px solid transparent; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: all .15s; white-space: nowrap; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-default { background: #fff; border-color: var(--line); color: var(--text); }
+    .btn-default:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-text { background: transparent; border-color: transparent; color: var(--primary); padding: 0 6px; }
+    .btn-text:hover { background: var(--primary-light); }
+    .btn-text.danger { color: var(--danger); }
+    .btn-text.danger:hover { background: var(--danger-bg); }
+    .btn-ghost { background: var(--gray-bg); color: var(--text-2); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { height: 26px; padding: 0 10px; font-size: 12px; }
+    .btn-lg { height: 36px; padding: 0 20px; font-size: 14px; }
+
+    /* ===== Cards ===== */
+    .card { background: #fff; border: 1px solid var(--line-2); border-radius: var(--radius-lg); margin-bottom: 16px; }
+    .card-head { padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .card-title { font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .card-title .count { font-size: 12px; color: var(--text-3); font-weight: 400; }
+    .card-body { padding: 0 20px 16px; }
+    .card-body.pad { padding: 4px 20px 20px; }
+    .card-extra { display: flex; align-items: center; gap: 14px; }
+    .link { color: var(--primary); cursor: pointer; font-size: 13px; }
+    .link:hover { color: var(--primary-dark); }
+    .muted { color: var(--text-3); }
+    .small { font-size: 12px; }
+
+    /* ===== Tables ===== */
+    .table-wrap { overflow-x: auto; }
+    table.base { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.base th { background: #fafafa; color: #6b7280; font-weight: 500; text-align: left; padding: 11px 12px; white-space: nowrap; border-bottom: 1px solid var(--line); }
+    table.base td { padding: 13px 12px; border-bottom: 1px solid var(--line-2); vertical-align: middle; line-height: 1.6; white-space: nowrap; }
+    table.base td .cell-title, table.base td .cell-sub { white-space: normal; }
+    table.base td .cell-title { min-width: 150px; }
+    table.base.wide { min-width: 1120px; }
+    table.base.mid { min-width: 900px; }
+    table.base tr:hover td { background: #fbfcfd; }
+    table.base .cell-title { font-weight: 500; color: var(--text); }
+    table.base .cell-sub { color: var(--text-3); font-size: 12px; margin-top: 2px; }
+    .row-actions { display: flex; gap: 2px; flex-wrap: wrap; }
+    .progress { display: flex; align-items: center; gap: 8px; min-width: 90px; }
+    .progress .bar { flex: 1; height: 4px; border-radius: 2px; background: #eef0f3; overflow: hidden; }
+    .progress .bar i { display: block; height: 100%; background: var(--primary); }
+    .progress span { font-size: 12px; color: var(--text-2); }
+    .empty { text-align: center; padding: 48px 16px; color: var(--text-3); }
+    .empty .ic { font-size: 30px; opacity: .35; display: block; margin-bottom: 10px; }
+    .pager { display: flex; align-items: center; justify-content: space-between; padding: 14px 4px 0; color: var(--text-3); font-size: 12px; }
+    .pager-btns { display: flex; align-items: center; gap: 6px; }
+    .pager-btns .pg { min-width: 26px; height: 26px; border-radius: 4px; border: none; background: transparent; color: var(--text-2); font-size: 12px; }
+    .pager-btns .pg.active { background: var(--primary-light); color: var(--primary-dark); font-weight: 600; }
+    .pager-btns .pg:hover { background: var(--bg); }
+    .pager-btns .pg:disabled { color: #c7ccd3; cursor: not-allowed; background: transparent; }
+    .pager-btns .pg-dots { color: var(--text-3); padding: 0 2px; }
+    .pager-jump { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-3); margin-left: 4px; }
+    .pager-jump .pg-input { width: 46px; height: 26px; border: 1px solid #dfe3e8; border-radius: 4px; text-align: center; font-size: 12px; color: var(--text); outline: none; }
+    .pager-jump .pg-input:focus { border-color: var(--primary); }
+
+    /* ===== Tags ===== */
+    .tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 4px; font-size: 12px; line-height: 18px; white-space: nowrap; }
+    .tag-blue { background: var(--info-bg); color: var(--info); }
+    .tag-orange { background: var(--warn-bg); color: var(--warn); }
+    .tag-red { background: var(--danger-bg); color: var(--danger); }
+    .tag-purple { background: var(--purple-bg); color: var(--purple); }
+    .tag-cyan { background: var(--cyan-bg); color: var(--cyan); }
+    .tag-green { background: var(--ok-bg); color: var(--ok); }
+    .tag-gray { background: var(--gray-bg); color: var(--gray); }
+    .tag-solid { background: var(--primary); color: #fff; }
+
+    /* ===== Tabs ===== */
+    .tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+    .tab { padding: 10px 2px; font-size: 14px; color: var(--text-2); cursor: pointer; position: relative; }
+    .tab.active { color: var(--primary-dark); font-weight: 600; }
+    .tab.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--primary); }
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; padding: 0 20px 14px; }
+    .filters .form-input, .filters .form-select { height: 30px; font-size: 12.5px; min-width: 140px; }
+    .filters label.df-date { display: flex; align-items: center; gap: 6px; }
+    .filters label.df-date .form-input { min-width: 172px; }
+    .wb-filter { height: 28px; min-width: 118px; font-size: 12.5px; border: 1px solid #dfe3e8; border-radius: 6px; padding: 0 8px; color: var(--text-2); background: #fff; outline: none; margin-right: 12px; }
+
+    /* ===== Forms ===== */
+    .form-input, .form-select, .form-textarea { width: 100%; height: 34px; border: 1px solid #dfe3e8; border-radius: var(--radius); padding: 0 10px; font-size: 13px; color: var(--text); outline: none; background: #fff; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(10,167,163,.1); }
+    .form-input:disabled, .form-input[readonly], .form-select:disabled, .form-textarea[readonly] { background: #f6f7f9; color: var(--text-2); cursor: not-allowed; }
+    .form-textarea { height: auto; min-height: 84px; padding: 8px 10px; resize: vertical; line-height: 1.7; }
+    .form-select { appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' stroke='%238f959e' fill='none' stroke-width='1.4'/></svg>"); background-repeat: no-repeat; background-position: right 10px center; padding-right: 26px; }
+    .url-row { display: flex; align-items: center; gap: 8px; }
+    .check-inline { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-2); white-space: nowrap; cursor: pointer; }
+    /* Site block: a site is shown together with its pages to update */
+    .site-block { border: 1px solid #e6eaee; border-radius: 8px; padding: 12px 14px; margin-top: 10px; background: #fafbfc; }
+    .site-block .sb-head { display: flex; align-items: center; gap: 10px; }
+    .site-block .sb-idx { flex: 0 0 auto; font-size: 12.5px; color: var(--text-3); }
+    .site-block .sb-head .form-select { max-width: 380px; }
+    .site-block .sb-urls { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e6eaee; }
+    .site-block .sb-url-label { font-size: 12.5px; color: var(--text-2); margin-bottom: 8px; }
+    .url-row + .url-row { margin-top: 8px; }
+    .url-row .url-idx { flex: 0 0 18px; text-align: right; font-size: 12.5px; color: var(--text-3); }
+    .form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 24px; }
+    .form-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    .field .label { font-size: 13px; color: var(--text); display: flex; align-items: center; gap: 4px; }
+    .field .label.req::before { content: "*"; color: var(--danger); margin-right: 2px; }
+    .field .hint { font-size: 11.5px; color: var(--text-3); }
+    .field .err { display: none; font-size: 11.5px; color: var(--danger); }
+    .field.error .err { display: block; }
+    .field.error .form-input, .field.error .form-select, .field.error .form-textarea, .field.error .msel-box, .field.error .upload, .field.error .site-block { border-color: var(--danger); }
+    .readonly-val { height: 34px; display: flex; align-items: center; padding: 0 10px; background: #f6f7f9; border: 1px solid #eef0f3; border-radius: var(--radius); color: var(--text-2); font-size: 13px; }
+    .form-section { padding: 22px 24px; border-bottom: 1px solid var(--line-2); }
+    .form-section:last-child { border-bottom: none; }
+    .section-title { font-size: 16px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .section-title .sub { font-size: 12px; color: var(--text-3); font-weight: 400; }
+    .char-count { font-size: 11.5px; color: var(--text-3); text-align: right; }
+
+    /* multiselect */
+    .msel { position: relative; }
+    .msel-box { min-height: 34px; border: 1px solid #dfe3e8; border-radius: var(--radius); padding: 4px 26px 4px 10px; display: flex; align-items: center; background: #fff; cursor: pointer; position: relative; font-size: 13px; }
+    .msel-box::after { content: "▾"; position: absolute; right: 10px; color: var(--text-3); font-size: 11px; }
+    .msel-box .msel-val { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .msel-box .msel-val.placeholder { color: #a8b0ba; }
+    .msel-panel { display: none; position: absolute; z-index: 30; top: 38px; left: 0; right: 0; max-height: 230px; overflow-y: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: 6px; }
+    .msel.open .msel-panel { display: block; }
+    .msel.open .msel-box { border-color: var(--primary); }
+    .msel-panel label { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 4px; cursor: pointer; font-size: 13px; }
+    .msel-panel label:hover { background: var(--bg); }
+    .msel-panel input { accent-color: var(--primary); }
+
+    /* upload */
+    .upload { border: 1px dashed #d6dbe1; border-radius: var(--radius); background: #fafbfc; padding: 16px; text-align: center; color: var(--text-3); cursor: pointer; font-size: 12.5px; }
+    .upload:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+    .file-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .file-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px; background: #fafbfc; border: 1px solid var(--line-2); border-radius: var(--radius); font-size: 12.5px; }
+    .file-item .del { color: var(--text-3); cursor: pointer; }
+    .file-item .del:hover { color: var(--danger); }
+
+    /* country sender table */
+    .sender-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .sender-bar .count { margin-left: auto; font-size: 12.5px; color: var(--text-2); }
+    .sender-bar .count b { color: var(--primary-dark); font-size: 14px; }
+    table.ctable { width: 100%; border-collapse: collapse; font-size: 12.5px; border: 1px solid var(--line-2); }
+    table.ctable#senderTable { min-width: 880px; }
+    table.ctable th { background: #fafafa; font-weight: 500; color: #6b7280; text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+    table.ctable td { padding: 9px 10px; border-bottom: 1px solid var(--line-2); }
+    table.ctable tr.region-row td { background: #f7fafa; font-weight: 600; color: var(--text); }
+    table.ctable tr.sender-row { display: none; }
+    table.ctable tr.sender-row.show { display: table-row; }
+    table.ctable td { vertical-align: top; }
+    table.ctable .multi-line { line-height: 1.9; }
+    table.ctable tr.region-row .caret { display: inline-block; width: 14px; color: var(--text-3); font-size: 11px; }
+    table.ctable input[type=checkbox] { accent-color: var(--primary); }
+    .region-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--primary-dark); background: var(--primary-light); padding: 1px 8px; border-radius: 10px; }
+
+    /* ===== Detail page ===== */
+    .detail-head { position: sticky; top: var(--header-h); z-index: 40; background: #fff; border-radius: var(--radius-lg); padding: 20px 24px; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; border: 1px solid var(--line-2); margin-bottom: 16px; box-shadow: 0 4px 12px rgba(31,35,41,.06); }
+    .detail-head.form-head { position: sticky; top: var(--header-h); z-index: 40; box-shadow: 0 4px 12px rgba(31,35,41,.06); }
+    .detail-title { font-size: 20px; font-weight: 600; line-height: 1.5; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .detail-meta { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 10px; color: var(--text-3); font-size: 12.5px; }
+    .detail-meta b { color: var(--text-2); font-weight: 500; }
+    .detail-layout { display: flex; gap: 16px; align-items: flex-start; }
+    .detail-main { flex: 1; min-width: 0; }
+    .detail-aside { width: 290px; flex-shrink: 0; position: sticky; top: 66px; }
+    .sec { background: #fff; border: 1px solid var(--line-2); border-radius: var(--radius-lg); margin-bottom: 14px; }
+    .sec-head { padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
+    .sec-head .st { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .sec-head .st .caret { font-size: 10px; color: var(--text-3); transition: transform .2s; }
+    .sec.collapsed .sec-body { display: none; }
+    .sec.collapsed .caret { transform: rotate(-90deg); }
+    .sec-body { padding: 0 20px 20px; }
+    .sec-body.flush { padding: 0; }
+    .kv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 24px; }
+    .kv.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kv-item { min-width: 0; }
+    .kv-item .k { font-size: 12px; color: var(--text-3); margin-bottom: 4px; }
+    .kv-item .v { font-size: 13px; color: var(--text); line-height: 1.7; word-break: break-all; }
+    .kv-item.full { grid-column: 1 / -1; }
+    .divider { height: 1px; background: var(--line-2); margin: 16px 0; }
+    .feedback-item { border: 1px solid var(--line-2); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 10px; background: #fcfdfd; }
+    .feedback-item .fi-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .feedback-item .fi-title { font-size: 13px; font-weight: 600; }
+    .feedback-item .fi-time { font-size: 11.5px; color: var(--text-3); }
+    .feedback-item .fi-text { font-size: 13px; line-height: 1.75; color: var(--text); white-space: pre-wrap; }
+    .inline-box { background: #fafbfc; border: 1px dashed var(--line); border-radius: var(--radius); padding: 14px; margin-top: 12px; }
+    .inline-box .ib-title { font-size: 13px; font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    .inline-box .ib-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+    .timeline { position: relative; padding-left: 18px; }
+    .timeline::before { content: ""; position: absolute; left: 4px; top: 4px; bottom: 4px; width: 1px; background: var(--line); }
+    .tl-item { position: relative; margin-bottom: 14px; }
+    .tl-item::before { content: ""; position: absolute; left: -18px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: #cfd6dd; border: 2px solid #fff; }
+    .tl-item.active::before { background: var(--primary); }
+    .tl-item .tl-text { font-size: 12.5px; line-height: 1.6; }
+    .tl-item .tl-time { font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
+    .alert { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--radius); font-size: 12.5px; line-height: 1.7; margin-bottom: 14px; }
+    .alert-warn { background: var(--warn-bg); color: #9a6412; border: 1px solid #f7e0bd; }
+    .alert-danger { background: var(--danger-bg); color: #a53131; border: 1px solid #f6cdcd; }
+    .alert-info { background: var(--info-bg); color: #1a5fa8; border: 1px solid #cfe2f8; }
+    .alert b { font-weight: 600; }
+
+    /* ===== Modal / Toast ===== */
+    .modal-mask { position: fixed; inset: 0; background: rgba(20, 24, 30, .45); z-index: 300; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-mask.show { display: flex; }
+    .modal { background: #fff; border-radius: var(--radius-lg); width: 520px; max-width: 100%; max-height: 90vh; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); }
+    .modal-head { padding: 16px 20px; border-bottom: 1px solid var(--line-2); display: flex; align-items: center; justify-content: space-between; }
+    .modal-title { font-size: 15px; font-weight: 600; }
+    .modal-body { padding: 20px; overflow-y: auto; }
+    .modal-foot { padding: 14px 20px; border-top: 1px solid var(--line-2); display: flex; justify-content: flex-end; gap: 10px; }
+    .modal-close { border: none; background: transparent; font-size: 18px; color: var(--text-3); }
+    .modal-close:hover { color: var(--text); }
+    .toast-wrap { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 400; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+    .toast { background: #fff; border-radius: var(--radius); padding: 10px 18px; box-shadow: var(--shadow-lg); border: 1px solid var(--line-2); display: flex; align-items: center; gap: 8px; font-size: 13px; animation: toastIn .2s ease; }
+    .toast.success { border-left: 3px solid var(--ok); }
+    .toast.error { border-left: 3px solid var(--danger); }
+    .toast.info { border-left: 3px solid var(--info); }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* library */
+    .folder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+    .folder { border: 1px solid var(--line-2); border-radius: var(--radius-lg); padding: 16px; display: flex; gap: 12px; align-items: flex-start; cursor: pointer; background: #fff; }
+    .folder:hover { border-color: var(--primary); box-shadow: var(--shadow); }
+    .folder .ic { font-size: 22px; }
+    .folder .fn { font-weight: 600; font-size: 13.5px; }
+    .folder .fd { font-size: 11.5px; color: var(--text-3); margin-top: 4px; }
+    .folder.locked { opacity: .55; cursor: not-allowed; }
+
+    @media (max-width: 1320px) {
+      .rail, .detail-aside { display: none; }
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 1120px) {
+      :root { --sidebar-w: 168px; }
+      .search-box { display: none; }
+      .logo-sub { display: none; }
+      .top-nav { gap: 18px; margin-left: 20px; }
+      .content { padding: 0 14px 32px; }
+      .page { padding: 16px 16px 22px; }
+    }
+    @media (max-width: 860px) {
+      .org-name, .top-nav { display: none; }
+      .form-grid, .form-grid.two, .kv { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo">
+      <div class="logo-mark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="logo-text">
+        <svg viewBox="19.28 182.32 962.18 163.03" role="img" aria-label="Hisense" focusable="false">
+          <path fill="currentColor" d="m19.28 342.25c4.1-53.27 7.86-106.57 12.13-159.82 12.52.17 25.04 0 37.56.08 3.41.02 7.32 1.23 8.93 4.52 1.43 2.41 1.14 5.33 1.04 8.01-1.09 14.4-2.22 28.8-3.25 43.2 23.16.01 46.32.01 69.48 0 1.54-18.59 2.71-37.22 4.32-55.8 16.12.21 32.25-.12 48.37.16-4.15 53.19-8.03 106.4-12.06 159.61-16.12.09-32.24.01-48.36.04 1.65-23.6 3.54-47.18 5.26-70.77-23.19.09-46.39-.1-69.58.09-1.61 23.57-3.59 47.11-5.19 70.68-16.22 0-32.43-.01-48.65 0zm194.76-129.46c.79-10.12 1.3-20.27 2.34-30.36 12.85.19 25.7-.04 38.54.11 4.16-.18 8.01 3.03 7.97 7.31-.03 7.64-.96 15.26-1.42 22.89-15.81.04-31.62-.04-47.43.05zm76.33 18.53c13.91-6.39 29.48-7.47 44.56-8.05 20.74-.21 41.49 1.75 61.86 5.66-.6 8.03-1.54 16.03-2.16 24.06-18.03-3.29-36.29-6.04-54.67-5.58-5.02.18-10.15.21-15.01 1.66-1.56.57-3.53 1.17-4.02 2.96-.97 2.5 1.3 4.58 3.09 5.93 4.53 3.14 9.78 4.98 14.79 7.19 16.23 7.34 33.43 13.32 47.77 24.16 4.51 3.6 8.51 8.16 10.3 13.74 2.8 8.77.37 19.09-6.36 25.46-6.92 6.66-16.38 9.71-25.58 11.65-14.46 2.88-29.31 3.2-44 2.55-17.34-.63-34.69-1.57-51.89-3.92.33-8.82.89-17.74 1.53-26.46 1.99.91 4.18 1.22 6.33 1.56 17.27 2.65 34.68 4.92 52.19 4.85 4.71-.27 9.58-.09 14.08-1.7 2.34-.74 3.99-3.56 2.69-5.84-1.79-2.66-4.9-3.95-7.67-5.3-12.15-5.24-24.54-9.89-36.6-15.34-8.96-4.12-18.08-8.87-24.52-16.56-5.53-6.52-7.52-15.79-5.02-23.99 2.54-8.82 10.19-15.09 18.31-18.69zm457.11-6.61c27.22-3.23 54.83-.73 81.69 4.23-.7 8.04-1.53 16.08-2.23 24.12-20.3-3.91-41.03-6.72-61.74-5.34-3.88.42-8.18.64-11.33 3.23-1.65 1.86-.55 4.6 1.19 5.97 3.39 2.88 7.61 4.52 11.63 6.33 13.6 5.88 27.37 11.43 40.46 18.41 6.89 3.84 13.87 8.16 18.59 14.64 6.78 8.94 5.93 22.55-1.55 30.82-6.09 6.75-14.94 10.15-23.57 12.3-19.2 4.55-39.11 3.79-58.66 2.83-13.56-.63-27.11-1.69-40.58-3.4.31-8.69.96-17.36 1.51-26.03 21.48 3.45 43.24 6.8 65.07 5.61 3.48-.45 8.07-.3 10.27-3.54 1.86-3.78-2.35-6.45-5.26-7.8-15.38-7.15-31.59-12.45-46.68-20.24-7.98-4.31-15.97-9.75-20.26-18.01-5-9.84-2.74-22.82 5.51-30.23 9.79-8.87 23.18-12.16 35.94-13.9zm-288.67 1.53c19.41-4.34 40.59-3.92 58.66 5.11 11.76 5.68 21.78 15.5 26.24 27.93 4.08 10.88 3.9 22.81 2.17 34.15-32.25.18-64.5.01-96.75.08.56 9.3 7.38 17.04 15.58 20.82 10.93 5.1 23.36 5.81 35.24 5.16 14.13-.6 28.17-2.64 42-5.55-1.3 8.09-2.42 16.2-3.77 24.28-21.49 5.83-44.01 7.13-66.16 5.84-17.9-1.66-37-4.79-51.1-16.88-11.11-9.27-16.56-23.89-16.45-38.14-.46-15.72 6.53-31 17.17-42.32 9.79-10.6 23.2-17.37 37.17-20.48m6.76 24.28c-7.8 4.07-12.75 12.12-14.5 20.57 18.92.35 37.85.07 56.78.14.2-8.49-3.87-17.51-11.76-21.34-9.5-4.54-21.18-4.15-30.52.63zm403.98-16.05c14.33-8.15 31.1-10.99 47.41-10.92 18.52.44 37.82 6.9 50.38 21.02 11.59 13.04 14.12 31.95 10.74 48.56-1.15.78-2.75.22-4.04.4-30.83-.07-61.67-.01-92.5-.02.39 8.98 6.86 16.55 14.69 20.38 11 5.43 23.66 6.29 35.73 5.61 14.25-.61 28.42-2.6 42.35-5.6-1.27 8.05-2.53 16.1-3.65 24.18-15.11 4.49-30.95 5.91-46.65 6.41-15.11.39-30.32-.83-45.01-4.49-12.53-3.3-24.87-9.62-32.69-20.25-9.01-12.15-11.14-28.32-8.37-42.92 3.84-17.76 15.8-33.49 31.61-42.36m30.81 14.89c-9.05 3.64-15.23 12.43-16.88 21.88 18.95.01 37.91.01 56.87 0-.08-8.14-3.58-16.69-10.93-20.81-8.83-4.78-19.85-4.76-29.06-1.07zm-338.54-18.99c23.65-2.72 47.4-4.92 71.21-5.39 11.65.24 23.44.29 34.87 2.85 7.49 1.65 14.99 5.25 19.41 11.77 5.21 7.69 6.09 17.42 5.44 26.45-1.62 25.57-3.04 51.16-4.79 76.72-14.73-.03-29.46-.04-44.18.01 1.42-25.91 3.21-51.8 4.72-77.7.15-4.38-.66-9.48-4.43-12.23-4.39-3.02-9.97-3.15-15.1-3.13-8.1.01-16.19.8-24.21 1.88-1.78 30.33-3.74 60.65-5.34 90.98-14.82.4-29.65.05-44.47.18 2.08-37.48 4.54-74.93 6.87-112.39zm-357.64 111.86c2.91-38.75 5.72-77.5 8.68-116.25 15.81.05 31.62 0 47.44.03-2.82 38.72-5.75 77.43-8.57 116.16-15.85.17-31.7.05-47.55.06z"/>
+        </svg>
+      </span>
+      <span class="logo-sub">Global Marketing Technology Cloud</span>
+    </div>
+    <nav class="top-nav">
+      <div class="nav-item">Platform Admin</div>
+      <div class="nav-item">Workflow Center</div>
+      <div class="nav-item active">Campaigns</div>
+      <div class="nav-item">⋯</div>
+    </nav>
+    <div class="header-right">
+      <div class="search-box"><span>🔍</span><input placeholder="Search"></div>
+      <button class="icon-btn" title="Notifications">⬇</button>
+      <div class="org">
+        <div class="org-trigger" onclick="toggleRoleMenu(event)">
+          <span class="org-name" id="orgName">6800-Air Conditioning HQ...</span>
+          <span class="avatar" id="orgAvatar">HQ</span>
+        </div>
+        <div class="org-menu" id="roleMenu">
+          <div class="org-menu-title">Switch Role</div>
+          <div class="role-item" data-role="initiator" onclick="switchRole('initiator')"><span>HQ Initiator</span><span class="sub">Create and distribute T1</span></div>
+          <div class="role-item" data-role="owner" onclick="switchRole('owner')"><span>HQ Owner</span><span class="sub">Create T1 / Full visibility</span></div>
+          <div class="role-item" data-role="ops" onclick="switchRole('ops')"><span>HQ Operations</span><span class="sub">Receive and complete T1 / T2</span></div>
+          <div class="role-item" data-role="regional" onclick="switchRole('regional')"><span>Regional Owner</span><span class="sub">Receive T1 / Create T2</span></div>
+          <div class="org-menu-divider"></div>
+          <div class="org-menu-title" id="regionalPickerTitle" style="display:none;">Current Regional Owner</div>
+          <div id="regionalPicker" style="display:none;padding:0 6px 6px;">
+            <select class="form-select" id="managerSelect" onchange="onManagerChange(this)"></select>
+          </div>
+          <div class="org-menu-divider"></div>
+          <div class="role-item" onclick="toast('Prototype demo: Account settings','info')"><span>Account Settings</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="side-brand"><span>Asset Center</span><span class="muted" style="font-size:13px;">⌕</span></div>
+      <div class="side-group">
+        <div class="side-title" onclick="toggleGroup(this)"><span>Management</span><span class="caret">▼</span></div>
+        <div class="side-sub">
+          <div class="side-item" data-route="other" onclick="go('other')">International Marketing Workspace</div>
+          <div class="side-item" data-route="workbench" onclick="go('workbench')">Global Website Workspace</div>
+          <div class="side-item" data-route="other" onclick="go('other')">China Workspace</div>
+          <div class="side-item" data-route="demand" onclick="go('demand')"><span>Request Management</span><span class="arrow">›</span></div>
+          <div class="side-item" data-route="task" onclick="go('task')"><span>Task Management</span><span class="arrow">›</span></div>
+          <div class="side-item" data-route="dashboard" onclick="go('dashboard')">Dashboard</div>
+          <div class="side-item" data-route="product" onclick="go('product')"><span>Product Management</span><span class="arrow">›</span></div>
+        </div>
+      </div>
+      <div class="side-group">
+        <div class="side-title" onclick="toggleGroup(this)"><span>Content Management</span><span class="caret">▼</span></div>
+        <div class="side-sub">
+          <div class="side-item" data-route="library" onclick="go('library')">Content Library</div>
+          <div class="side-item" data-route="library" onclick="go('library')">Regional Asset Folders</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content" id="content"></main>
+  </div>
+
+  <div class="modal-mask" id="modalMask" onclick="if(event.target===this) closeModal()">
+    <div class="modal" id="modalBox">
+      <div class="modal-head"><span class="modal-title" id="modalTitle">Notice</span><button class="modal-close" onclick="closeModal()">×</button></div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>    /* ================= Base data ================= */
+    /* Four regions: Latin America / Middle East & Africa / Asia / India (aligned with the Regional Owners sheet: emails and global website links) */
+    const REGION_ORDER = ["Latin America", "Middle East & Africa", "Asia", "India"];
+    const REGION_CODE = { "Latin America": "LATAM", "Middle East & Africa": "MEA", "Asia": "AS", "India": "IN" };
+    /* One operations contact (m + e) may cover several countries and sites; the sender table groups rows by person */
+    const COUNTRIES = [
+      { c:"US", n:"United States", r:"Latin America", m:"Michael Brown", e:"contact48@example.com", s:[{u:"https://www.hisense-usa.com",l:"English"},{u:"https://www.hisense.com/en-us",l:"English"}] },
+      { c:"CA", n:"Canada", r:"Latin America", m:"Emily Davis", e:"contact49@example.com", s:[{u:"https://www.hisense-canada.com",l:"English"},{u:"https://www.hisense-canada.com/fr",l:"French"}] },
+      { c:"MX", n:"Mexico", r:"Latin America", m:"Sofia Hernandez", e:"contact50@example.com", s:[{u:"https://www.hisense.com.mx",l:"Spanish"}] },
+      { c:"BR", n:"Brazil", r:"Latin America", m:"Lucas Silva", e:"contact51@example.com", s:[{u:"https://www.hisense.com.br",l:"Portuguese"}] },
+      { c:"AR", n:"Argentina", r:"Latin America", m:"Martin Lopez", e:"contact52@example.com", s:[{u:"https://www.hisense.com.ar",l:"Spanish"}] },
+      { c:"CL", n:"Chile", r:"Latin America", m:"Valentina Rojas", e:"contact53@example.com", s:[{u:"https://www.hisense.cl",l:"Spanish"}] },
+      { c:"CO", n:"Colombia", r:"Latin America", m:"Andres Gomez", e:"contact54@example.com", s:[{u:"https://www.hisense.com.co",l:"Spanish"}] },
+      { c:"PE", n:"Peru", r:"Latin America", m:"Diego Vargas", e:"contact55@example.com", s:[{u:"https://www.hisense.com.pe",l:"Spanish"}] },
+      { c:"EC", n:"Ecuador", r:"Latin America", m:"Camila Torres", e:"contact56@example.com", s:[{u:"https://www.hisense.com.ec",l:"Spanish"}] },
+      { c:"CR", n:"Costa Rica", r:"Latin America", m:"Jose Ramirez", e:"contact57@example.com", s:[{u:"https://www.hisense.co.cr",l:"Spanish"}] },
+      { c:"EG", n:"Egypt", r:"Middle East & Africa", m:"Ruby Blake", e:"contact58@example.com", s:[{u:"https://www.hisense.com/eg/ar",l:"Arabic"},{u:"https://www.hisense.com/eg/en",l:"English"}] },
+      { c:"SA", n:"Saudi Arabia", r:"Middle East & Africa", m:"Ruby Blake", e:"contact58@example.com", s:[{u:"https://www.hisense.com/sa/en",l:"English"},{u:"https://www.hisense.com/sa/ar",l:"Arabic"}] },
+      { c:"AE", n:"United Arab Emirates", r:"Middle East & Africa", m:"Ruby Blake", e:"contact58@example.com", s:[{u:"https://www.hisense.com/ae/en",l:"English"}] },
+      { c:"MA", n:"Morocco", r:"Middle East & Africa", m:"Chen Xiaoting", e:"contact25@example.com", s:[{u:"https://www.hisense.com/ma/en",l:"English"},{u:"https://www.hisense.com/ma/ar",l:"Arabic"}] },
+      { c:"TN", n:"Tunisia", r:"Middle East & Africa", m:"Chen Xiaoting", e:"contact25@example.com", s:[{u:"https://www.hisense.com/tn/en",l:"English"}] },
+      { c:"DZ", n:"Algeria", r:"Middle East & Africa", m:"Chen Xiaoting", e:"contact25@example.com", s:[{u:"https://www.hisense.com/dz/en",l:"English"}] },
+      { c:"ZA", n:"South Africa", r:"Middle East & Africa", m:"Wan Jieting", e:"contact27@example.com", s:[{u:"https://www.hisense.co.za",l:"English"}] },
+      { c:"ZM", n:"Zambia", r:"Middle East & Africa", m:"Wan Jieting", e:"contact27@example.com", s:[{u:"https://www.hisense.com/zm/en",l:"English"}] },
+      { c:"NG", n:"Nigeria", r:"Middle East & Africa", m:"Wan Jieting", e:"contact27@example.com", s:[{u:"https://www.hisense.com.ng",l:"English"}] },
+      { c:"KE", n:"Kenya", r:"Middle East & Africa", m:"Wan Jieting", e:"contact27@example.com", s:[{u:"https://www.hisense.co.ke",l:"English"}] },
+      { c:"HK", n:"Hong Kong, China", r:"Asia", m:"Chen Jiaming", e:"contact59@example.com", s:[{u:"https://www.hisense.com.hk",l:"Traditional Chinese"}] },
+      { c:"TW", n:"Taiwan, China", r:"Asia", m:"Wang Zhihao", e:"contact60@example.com", s:[{u:"https://www.hisense.com.tw",l:"Traditional Chinese"}] },
+      { c:"SG", n:"Singapore", r:"Asia", m:"Lin Weiqiang", e:"contact61@example.com", s:[{u:"https://www.hisense.com.sg",l:"English"},{u:"https://www.hisense.com.sg/zh",l:"Simplified Chinese"}] },
+      { c:"MY", n:"Malaysia", r:"Asia", m:"Lin Weiqiang", e:"contact61@example.com", s:[{u:"https://www.hisense.com.my",l:"English"},{u:"https://www.hisense.com.my/zh",l:"Simplified Chinese"}] },
+      { c:"TH", n:"Thailand", r:"Asia", m:"Sompasan", e:"contact62@example.com", s:[{u:"https://www.hisense.co.th",l:"Thai"}] },
+      { c:"VN", n:"Vietnam", r:"Asia", m:"Nguyen Van Thanh", e:"contact63@example.com", s:[{u:"https://www.hisense.com.vn",l:"Vietnamese"}] },
+      { c:"ID", n:"Indonesia", r:"Asia", m:"Adi Pratama", e:"contact64@example.com", s:[{u:"https://www.hisense.co.id",l:"Indonesian"}] },
+      { c:"PH", n:"Philippines", r:"Asia", m:"Adi Pratama", e:"contact64@example.com", s:[{u:"https://www.hisense.com.ph",l:"English"}] },
+      { c:"JP", n:"Japan", r:"Asia", m:"Kenta Tanaka", e:"contact65@example.com", s:[{u:"https://www.hisense.co.jp",l:"Japanese"}] },
+      { c:"KR", n:"South Korea", r:"Asia", m:"Kim Soohyun", e:"contact66@example.com", s:[{u:"https://www.hisense.co.kr",l:"Korean"}] },
+      { c:"IN", n:"India", r:"India", m:"Sankar Kumar", e:"contact32@example.com", s:[{u:"https://www.hisense.com/in/en",l:"English"}] },
+      { c:"LK", n:"Sri Lanka", r:"India", m:"Sankar Kumar", e:"contact32@example.com", s:[{u:"https://www.hisense.com/lk/en",l:"English"}] },
+      { c:"PK", n:"Pakistan", r:"India", m:"Amit Sharma", e:"contact67@example.com", s:[{u:"https://www.hisensepakistan.com",l:"English"}] },
+      { c:"BD", n:"Bangladesh", r:"India", m:"Amit Sharma", e:"contact67@example.com", s:[{u:"https://www.hisense.com/bd/en",l:"English"}] }
+    ];
+    const countryByCode = code => COUNTRIES.find(c => c.c === code);
+    const MANAGERS = Array.from(new Set(COUNTRIES.map(c => c.m)));
+    const personKey = c => c.m + "|" + c.e;
+    /* Group countries by operations contact, keeping input order: one contact = one distribution sub-form */
+    function personGroups(list) {
+      const map = new Map();
+      list.forEach(c => {
+        const k = personKey(c);
+        if (!map.has(k)) map.set(k, { key: k, m: c.m, e: c.e, countries: [] });
+        map.get(k).countries.push(c);
+      });
+      return [...map.values()];
+    }
+    /* Request number: T1-country code-sequence; multiple countries joined with | */
+    const makeT1No = (codes, seq) => "T1-" + codes.join("|") + "-" + String(seq).padStart(3, "0");
+
+    const T1_TYPES = ["Home Hero 1", "Home Hero 2", "NLP Global Campaign Page", "About Us", "Multilingual Copy", "Global Navigation", "Brand Compliance"];
+    const T1_SECTIONS = ["Home Hero", "About Us", "Global Navigation", "Footer", "Other"];
+    const T2_TYPES = ["New", "Refresh"];
+    const T2_SECTIONS = ["Campaign Landing Page", "Topic Page", "Holiday Page", "News & Blog", "Support", "Careers", "Privacy & Legal", "Product PLP", "Product PDP"];
+
+    const T1_STATUS = {
+      pending:   { label: "Pending Review", cls: "tag-green", progress: 20 },
+      extended:  { label: "Extended - Pending Review", cls: "tag-green", progress: 20 },
+      modify:    { label: "To Be Revised", cls: "tag-green", progress: 40 },
+      second:    { label: "Revised - Pending Review", cls: "tag-green", progress: 60 },
+      confirmed: { label: "Confirmed - Pending Launch", cls: "tag-green", progress: 80 },
+      online:    { label: "Live", cls: "tag-green", progress: 100 },
+      abolished: { label: "Cancelled", cls: "tag-gray", progress: 0 }
+    };
+    /* T2 status: regional submission -> pending ops review; ops submits preview -> pending regional review;
+       ops submits comments -> materials required; ops rejects -> rejected; regional confirms -> pending launch;
+       regional comments -> pending ops revision; ops publishes -> live */
+    const T2_STATUS = {
+      wait:       { label: "Pending Ops Review", cls: "tag-green", progress: 20 },
+      supplement: { label: "Materials Required", cls: "tag-green", progress: 30 },
+      review:     { label: "Pending Regional Review", cls: "tag-green", progress: 60 },
+      modify:     { label: "Pending Ops Revision", cls: "tag-green", progress: 60 },
+      rejected:   { label: "Rejected", cls: "tag-red", progress: 0 },
+      confirmed:  { label: "Pending Launch", cls: "tag-green", progress: 85 },
+      online:     { label: "Live", cls: "tag-green", progress: 100 }
+    };
+
+    const ROLE_META = {
+      initiator: { name: "6800-Air Conditioning HQ...", avatar: "HQ", title: "HQ Initiator" },
+      owner:     { name: "6800-Air Conditioning HQ...", avatar: "HQ", title: "HQ Owner" },
+      ops:       { name: "6800-Global Website Operations Center", avatar: "OP", title: "HQ Operations" },
+      regional:  { name: "Chen Jiaming · Regional Owner", avatar: "RG", title: "Regional Owner" }
+    };
+
+    const state = {
+      role: "initiator",
+      manager: "Chen Jiaming",
+      route: "workbench",
+      demandTab: "t1",
+      detailId: null,
+      t1Seq: 37,
+      t2Seq: 7,
+      t1Draft: null,
+      t2Draft: null
+    };
+
+    /* ================= Demo data ================= */
+    function mkT1(o) {
+      return Object.assign({
+        id: "T1-US-001", parentId: "",
+        name: "", types: [], sections: [],
+        codes: [], c: "",
+        launchStart: "2026-11-20", launchEnd: "2026-11-30",
+        deadline: "2026-11-18", extendDeadline: null,
+        status: "pending", priority: "Medium",
+        desc: "",
+        attachments: [],
+        feedbacks: [], online: null,
+        initiator: "6800-Air Conditioning HQ / HQ Initiator", opsName: "Liu Yang",
+        createdAt: "2026-11-10 10:20", updatedAt: "2026-11-10 10:20",
+        logs: []
+      }, o);
+    }
+    /* A T1 sub-request may cover several countries (after splitting by operations contact); both accessors handle that */
+    const t1Countries = f => (f.codes && f.codes.length ? f.codes : [f.c]).map(countryByCode).filter(Boolean);
+    const t1CodesText = f => t1Countries(f).map(c => c.n).join(", ");
+    const t1SitesHtml = f => t1Countries(f).map(c => c.s.map(x => esc(x.u.replace("https://", "")) + " · " + esc(x.l)).join("<br>")).join("<br>");
+
+    const t1s = [
+      mkT1({ id:"T1-20261110-003", name:"NLP global campaign page launch", types:["NLP Global Campaign Page"], sections:["Home Hero","About Us"], c:"SG", status:"extended",
+        launchStart:"2026-11-25", launchEnd:"2026-12-05", deadline:"2026-11-18", extendDeadline:"2026-11-23",
+        desc:"Launch the NLP campaign page on the Singapore site; brand compliance copy and campaign footer filing information need adjustment.",
+        attachments:[{name:"SG-NLP-plan.pdf", size:"2.4 MB"}],
+        createdAt:"2026-11-08 09:30", updatedAt:"2026-11-09 15:12",
+        logs:[{t:"2026-11-08 09:30", a:"HQ initiator created and distributed the request"},{t:"2026-11-09 15:12", a:"HQ initiator resent the request, review deadline extended to 2026-11-23"}] }),
+      mkT1({ id:"T1-20261106-004", name:"About Us page: FY2026 financial highlights", types:["About Us","Multilingual Copy"], sections:["About Us"], c:"TH", status:"modify",
+        launchStart:"2026-11-22", launchEnd:"2026-11-30", deadline:"2026-11-16",
+        desc:"Add FY2026 financial highlights to the Thailand About Us page; Thai localized copy must be updated in sync.",
+        attachments:[{name:"TH-annual-report-highlight.docx", size:"1.8 MB"}],
+        feedbacks:[{round:1, role:"Regional Owner · Sompasan", type:"Feedback", text:"Financial figures need to be stated in THB, and the founding year in the company profile should follow the Thailand site wording.", attachments:[{name:"TH-feedback-01.png", size:"820 KB"}], time:"2026-11-09 11:05"}],
+        createdAt:"2026-11-06 14:10", updatedAt:"2026-11-09 11:05",
+        logs:[{t:"2026-11-06 14:10", a:"HQ initiator created and distributed the request"},{t:"2026-11-08 16:40", a:"Regional owner confirmed the assets are correct"},{t:"2026-11-09 11:05", a:"Regional owner submitted feedback; status changed to To Be Revised"}] }),
+      mkT1({ id:"T1-20261105-005", name:"Global navigation structure revamp", types:["Global Navigation"], sections:["Global Navigation"], c:"MY", status:"second",
+        launchStart:"2026-11-18", launchEnd:"2026-11-28", deadline:"2026-11-14",
+        desc:"Adjust the primary and secondary menu structure on the Malaysia site per the new HQ navigation standard.",
+        attachments:[{name:"MY-nav-spec-v2.png", size:"3.1 MB"}],
+        feedbacks:[
+          {round:1, role:"Regional Owner · Lin Weiqiang", type:"Feedback", text:"The secondary menu is missing a Support entry; please add it.", attachments:[], time:"2026-11-08 10:12"},
+          {round:1, role:"HQ Operations · Liu Yang", type:"Revision Feedback", text:"Support entry added and preview updated.", url:"https://preview.example.com/nav-v3", attachments:[], time:"2026-11-09 16:20"}
+        ],
+        createdAt:"2026-11-05 09:00", updatedAt:"2026-11-09 16:20",
+        logs:[{t:"2026-11-05 09:00", a:"HQ initiator created and distributed the request"},{t:"2026-11-08 10:12", a:"Regional owner submitted feedback"},{t:"2026-11-09 16:20", a:"HQ operations submitted revision feedback; status changed to Revised - Pending Review"}] }),
+      mkT1({ id:"T1-20261101-006", name:"Footer multilingual legal copy replacement", types:["Multilingual Copy","Brand Compliance"], sections:["Footer"], c:"VN", status:"confirmed",
+        launchStart:"2026-11-15", launchEnd:"2026-11-22", deadline:"2026-11-12",
+        desc:"Update the privacy policy and cookie statement in the Vietnam site footer to the Vietnamese versions required by local regulations.",
+        attachments:[{name:"VN-footer-copy.docx", size:"320 KB"}],
+        feedbacks:[],
+        createdAt:"2026-11-01 15:20", updatedAt:"2026-11-09 09:40",
+        logs:[{t:"2026-11-01 15:20", a:"HQ initiator created and distributed the request"},{t:"2026-11-09 09:40", a:"Regional owner confirmed the assets are correct; status changed to Confirmed - Pending Launch"}] }),
+      mkT1({ id:"T1-20261020-007", name:"Site-wide brand compliance fixes", types:["Brand Compliance"], sections:["Home Hero","About Us","Global Navigation"], c:"ID", status:"online",
+        launchStart:"2026-10-26", launchEnd:"2026-10-31", deadline:"2026-10-24",
+        desc:"Apply the site-wide brand compliance findings on the Indonesia site; replace outdated brand marks and incorrect claims.",
+        attachments:[{name:"ID-brand-checklist.xlsx", size:"640 KB"}],
+        feedbacks:[],
+        online:{ date:"2026-10-26", link:"https://www.hisense.co.id", shot:"ID-online-desktop.png" },
+        createdAt:"2026-10-20 09:15", updatedAt:"2026-10-26 18:00",
+        logs:[{t:"2026-10-20 09:15", a:"HQ initiator created and distributed the request"},{t:"2026-10-25 10:00", a:"Regional owner confirmed the assets are correct"},{t:"2026-10-26 18:00", a:"HQ operations submitted launch information; status changed to Live"}] }),
+      mkT1({ id:"T1-20261030-008", name:"Home Hero 2: campaign key visual", types:["Home Hero 2"], sections:["Home Hero"], c:"JP", status:"pending",
+        launchStart:"2026-11-08", launchEnd:"2026-11-15", deadline:"2026-11-06",
+        desc:"Replace slot 2 of the Japan site Home Hero with the campaign key visual and localize the Japanese copy.",
+        attachments:[{name:"JP-hero2-master.ai", size:"52.0 MB"}],
+        createdAt:"2026-10-30 11:00", updatedAt:"2026-11-07 00:05",
+        logs:[{t:"2026-10-30 11:00", a:"HQ initiator created and distributed the request"},{t:"2026-11-07 00:05", a:"HQ initiator resent the request, awaiting regional confirmation"}] })
+    ];
+
+    /* Group distribution example: one HQ request is split into sub-requests by operations contact; a contact covering several countries still gets one sub-request and the statuses cover the whole flow */
+    const Q4_GROUP = { name: "Q4 global Home Hero refresh", types: ["Home Hero 1", "Multilingual Copy"], sections: ["Home Hero"], launchStart: "2026-11-20", launchEnd: "2026-11-30", deadline: "2026-11-18" };
+    const Q4_STATUS_CYCLE = ["pending", "pending", "extended", "modify", "second", "pending", "confirmed", "online"];
+    const Q4_PERSONS = personGroups(COUNTRIES);
+    t1s.unshift(...Q4_PERSONS.map((p, i) => {
+      const codes = p.countries.map(c => c.c);
+      const first = p.countries[0];
+      const st = codes.includes('HK') ? 'pending' : Q4_STATUS_CYCLE[i % Q4_STATUS_CYCLE.length];
+      const regionFb = (text, time) => ({ round: 1, role: "Regional Owner · " + p.m, type: "Feedback", text: text, attachments: [], time: time });
+      const opsFb = (text, time) => ({ round: 1, role: "HQ Operations · Liu Yang", type: "Revision Feedback", text: text, url: "https://preview." + first.s[0].u.replace("https://", "") + "/q4-hero-v2", attachments: [], time: time });
+      const row = mkT1({
+        id: "", parentId: "", codes: codes, c: first.c,
+        name: Q4_GROUP.name, types: Q4_GROUP.types.slice(), sections: Q4_GROUP.sections.slice(), status: st,
+        launchStart: Q4_GROUP.launchStart, launchEnd: Q4_GROUP.launchEnd, deadline: Q4_GROUP.deadline,
+        desc: "Replace the Home Hero with the Q4 Mini LED key visual and update the headline and subhead in this region's language. Before the change the hero showed the U7 series; after the change it shows the U8N series.",
+        attachments: [{ name: (codes.length > 1 ? codes[0] + " et al. " + codes.length + " countries" : first.n) + "-Q4-hero-master.psd", size: "38.6 MB" }],
+        createdAt: "2026-11-10 10:20", updatedAt: "2026-11-10 10:21",
+        logs: [{ t: "2026-11-10 10:20", a: "HQ initiator created and distributed the request by operations contact" }, { t: "2026-11-10 10:21", a: "Request sent to " + p.m + "'s mailbox (" + p.countries.map(c => c.n).join(", ") + ")" }]
+      });
+      if (st === "extended") {
+        row.extendDeadline = "2026-11-24";
+        row.updatedAt = "2026-11-09 14:20";
+        row.logs.push({ t: "2026-11-09 14:20", a: "HQ initiator resent the request, review deadline extended to 2026-11-24" });
+      } else if (st === "modify") {
+        row.feedbacks = [regionFb("Product model numbers in the localized copy do not match the models on sale locally; please confirm and replace.", "2026-11-09 11:20")];
+        row.updatedAt = "2026-11-09 11:20";
+        row.logs.push({ t: "2026-11-09 11:20", a: "Regional owner submitted feedback; status changed to To Be Revised" });
+      } else if (st === "second") {
+        row.feedbacks = [
+          regionFb("Too much empty space in the hero headline area; on mobile the two text layers need to be compressed.", "2026-11-08 10:12"),
+          opsFb("Headline spacing adjusted per the feedback and the preview link updated.", "2026-11-09 16:20")
+        ];
+        row.updatedAt = "2026-11-09 16:20";
+        row.logs.push({ t: "2026-11-08 10:12", a: "Regional owner submitted feedback" }, { t: "2026-11-09 16:20", a: "HQ operations submitted revision feedback; status changed to Revised - Pending Review" });
+      } else if (st === "confirmed") {
+        row.updatedAt = "2026-11-09 09:40";
+        row.logs.push({ t: "2026-11-09 09:40", a: "Regional owner confirmed the assets are correct; status changed to Confirmed - Pending Launch" });
+      } else if (st === "online") {
+        row.online = { date: "2026-11-09", link: first.s[0].u, shot: first.n + "-Q4-online.png" };
+        row.updatedAt = "2026-11-09 18:00";
+        row.logs.push({ t: "2026-11-09 18:00", a: "HQ operations submitted launch information; status changed to Live" });
+      }
+      return row;
+    }));
+
+    /* Regional owner demo: one extra "Extended - Pending Review" sub-request for the Hong Kong site so the regional view starts with 2 items */
+    t1s.push(mkT1({
+      id: "", parentId: "", codes: ["HK"], c: "HK",
+      name: Q4_GROUP.name, types: Q4_GROUP.types.slice(), sections: Q4_GROUP.sections.slice(), status: "extended",
+      launchStart: Q4_GROUP.launchStart, launchEnd: Q4_GROUP.launchEnd, deadline: "2026-11-24", extendDeadline: "2026-11-24",
+      desc: "Second update of the Hong Kong site Home Hero and Traditional Chinese copy; re-export the visuals against the copy supplied by the region.",
+      attachments: [{ name: "Hong Kong, China-Q4-hero-master-v2.psd", size: "41.2 MB" }],
+      createdAt: "2026-11-10 10:20", updatedAt: "2026-11-09 14:20",
+      logs: [{ t: "2026-11-10 10:20", a: "HQ initiator created and distributed the request by operations contact" }, { t: "2026-11-09 14:20", a: "HQ initiator resent the request, review deadline extended to 2026-11-24" }]
+    }));
+
+    /* Fill in codes and re-number every request: T1-country code-sequence (multiple countries joined with |) */
+    t1s.forEach((f, i) => {
+      f.codes = t1Countries(f).map(c => c.c);
+      f.c = f.codes[0];
+      f.id = makeT1No(f.codes, i + 1);
+      if (!f.parentId) f.parentId = f.id;
+    });
+    state.t1Seq = t1s.length;
+
+    function mkT2(o) {
+      const c = countryByCode(o.c);
+      const m = Object.assign({
+        id:"T2-20261110-001", name:"", type:"New", section:"Campaign Landing Page",
+        expectDate:"2026-11-28", offline:null,
+        urls:"", desc:"", sites:[], pages:[],
+        previews:[], feedbacks:[], online:null, opsName:"Liu Yang",
+        manager:c.m, createdAt:"2026-11-10 09:00", updatedAt:"2026-11-10 09:00", status:"wait", logs:[]
+      }, o);
+      if (!m.sites || !m.sites.length) m.sites = [c.s[0].u];
+      return m;
+    }
+
+    const t2s = [
+      mkT2({ id:"T2-20261110-001", name:"2026-11 Hong Kong year-end sale landing page", type:"New", section:"Campaign Landing Page", c:"HK", status:"wait",
+        expectDate:"2026-11-28", offline:{ date:"2026-12-05", longterm:false },
+        urls:"https://www.hisense.com.hk/promo/2026-double11", desc:"Year-end sale campaign landing page for the Hong Kong site; build it from the HQ template and localize the copy.",
+        logs:[{t:"2026-11-10 09:00", a:"Regional owner created and submitted the T2 request; status: Pending Ops Review"}] }),
+      mkT2({ id:"T2-20261109-002", name:"Singapore U8N launch topic page", type:"New", section:"Topic Page", c:"SG", status:"review",
+        expectDate:"2026-11-25", urls:"https://www.hisense.com.sg/u8n", desc:"U8N launch topic page; 3 preview links required (home / product detail / buy).",
+        previews:[{url:"https://preview.example.com/u8n/home", time:"2026-11-09 17:30"},{url:"https://preview.example.com/u8n/pdp", time:"2026-11-09 17:31"},{url:"https://preview.example.com/u8n/buy", time:"2026-11-09 17:32"}],
+        createdAt:"2026-11-06 10:15",
+        logs:[{t:"2026-11-06 10:15", a:"Regional owner created the T2 request"},{t:"2026-11-09 17:32", a:"HQ operations submitted 3 previews; status changed to Pending Regional Review"}] }),
+      mkT2({ id:"T2-20261106-003", name:"Malaysia Hari Raya campaign page", type:"New", section:"Holiday Page", c:"MY", status:"modify",
+        expectDate:"2026-11-20", offline:{ date:"2026-11-30", longterm:false }, urls:"https://www.hisense.com.my/hari-raya", desc:"Hari Raya holiday page; local festive visual elements are required.",
+        previews:[{url:"https://preview.example.com/raya", time:"2026-11-08 14:00"}],
+        feedbacks:[{round:1, role:"Regional Owner · Lin Weiqiang", type:"Feedback", text:"The lantern element in the key visual is off position, and the hero exceeds one screen height on mobile.", attachments:[{name:"MY-raya-mobile.png", size:"640 KB"}], time:"2026-11-09 10:20"}],
+        createdAt:"2026-11-06 11:20",
+        logs:[{t:"2026-11-06 11:20", a:"Regional owner created the T2 request"},{t:"2026-11-08 14:00", a:"HQ operations submitted the preview"},{t:"2026-11-09 10:20", a:"Regional owner submitted feedback; status changed to Pending Ops Revision"}] }),
+      mkT2({ id:"T2-20261102-004", name:"Thailand warranty and after-sales policy page", type:"Refresh", section:"Support", c:"TH", status:"confirmed",
+        expectDate:"2026-11-18", urls:"https://www.hisense.co.th/support/warranty", desc:"Warranty policy page updated to the 2026 policy, including a Thai localized version.",
+        previews:[{url:"https://preview.example.com/warranty-v2", time:"2026-11-07 16:10"}],
+        feedbacks:[],
+        createdAt:"2026-11-02 09:40",
+        logs:[{t:"2026-11-02 09:40", a:"Regional owner created the T2 request"},{t:"2026-11-07 16:10", a:"HQ operations submitted the preview"},{t:"2026-11-08 09:30", a:"Regional owner confirmed; status changed to Pending Launch"}] }),
+      mkT2({ id:"T2-20261020-005", name:"Vietnam careers page revamp", type:"Refresh", section:"Careers", c:"VN", status:"online",
+        expectDate:"2026-10-28", offline:{ date:"", longterm:true }, urls:"https://www.hisense.com.vn/careers", desc:"Restructure the careers page and add the local recruiting mailbox and benefits module.",
+        previews:[{url:"https://preview.example.com/careers-v2", time:"2026-10-23 11:00"}],
+        online:{ date:"2026-10-26", link:"https://www.hisense.com.vn/careers", shot:"VN-careers-online.png" },
+        createdAt:"2026-10-20 08:50",
+        logs:[{t:"2026-10-20 08:50", a:"Regional owner created the T2 request"},{t:"2026-10-23 11:00", a:"HQ operations submitted the preview"},{t:"2026-10-24 09:00", a:"Regional owner confirmed"},{t:"2026-10-26 10:20", a:"HQ operations submitted launch information; status changed to Live"}] }),
+      mkT2({ id:"T2-20261108-006", name:"Hong Kong member center revamp page", type:"Refresh", section:"Topic Page", c:"HK", status:"supplement",
+        expectDate:"2026-11-22", offline:{ date:"2026-12-01", longterm:false },
+        urls:"https://www.hisense.com.hk/member", desc:"Member center revamp page; the Hong Kong privacy policy and member benefits copy still need to be supplied.",
+        feedbacks:[{round:1, role:"HQ Operations · Liu Yang", type:"Material Request", text:"Please provide the Hong Kong privacy policy link and the member benefits copy, plus a mobile preview link, then submit for review.", attachments:[], time:"2026-11-10 11:20"}],
+        createdAt:"2026-11-08 10:30", updatedAt:"2026-11-10 11:20",
+        logs:[{t:"2026-11-08 10:30", a:"Regional owner created the T2 request; status: Pending Ops Review"},{t:"2026-11-10 11:20", a:"HQ operations requested additional materials; status changed to Materials Required"}] }),
+      mkT2({ id:"T2-20261107-007", name:"Hong Kong store locator page", type:"New", section:"Campaign Landing Page", c:"HK", status:"rejected",
+        expectDate:"2026-11-30", offline:{ date:"2026-12-31", longterm:false },
+        urls:"", desc:"Store locator page built from the first draft of the regional store list.",
+        feedbacks:[{round:1, role:"HQ Operations · Liu Yang", type:"Rejection", text:"Wrong page section selected: a store locator belongs under Support. Please supply each store address and opening hours, then resubmit.", attachments:[], time:"2026-11-09 15:40"}],
+        createdAt:"2026-11-07 14:20", updatedAt:"2026-11-09 15:40",
+        logs:[{t:"2026-11-07 14:20", a:"Regional owner created the T2 request; status: Pending Ops Review"},{t:"2026-11-09 15:40", a:"HQ operations rejected the request; status changed to Rejected"}] })
+    ];
+    /* Backfill the paired "site + pages to update" structure for historical records */
+    t2s.forEach(f => {
+      if (f.pages && f.pages.length) return;
+      const urls = (f.urls || '').split('\n').filter(Boolean);
+      const sites = f.sites || [];
+      f.pages = sites.map((s, i) => ({ site: s, urls: i === 0 ? urls : [] }));
+    });
+
+    const MESSAGES = [
+      { type:"warn", text:"[Request alert] T1 \"Home Hero 2: campaign key visual\", region Japan / Kenta Tanaka, review deadline 2026-11-06, status: not confirmed.", time:"2026-11-07 00:05" },
+      { type:"info", text:"Regional owner Sompasan submitted feedback on \"About Us page: FY2026 financial highlights\".", time:"2026-11-09 11:05" },
+      { type:"info", text:"T1 \"Footer multilingual legal copy replacement\" was confirmed by Vietnam and is pending launch.", time:"2026-11-09 09:40" },
+      { type:"info", text:"T2 \"Singapore U8N launch topic page\" has 3 previews submitted and is awaiting regional review.", time:"2026-11-09 17:32" }
+    ];
+
+    const LIBRARIES = [
+      { key:"HQ Shared", desc:"Shared HQ assets; HQ roles have read and write access", total:2, locked:false },
+      { key:"Asia Region", desc:"Region-only folder; only this region can upload", total:2, locked:true },
+      { key:"Middle East & Africa Region", desc:"Region-only folder; only this region can upload", total:1, locked:true },
+      { key:"Latin America Region", desc:"Region-only folder; only this region can upload", total:1, locked:true },
+      { key:"India Region", desc:"Region-only folder; only this region can upload", total:1, locked:true }
+    ];
+    const LIBRARY_FILES = {
+      "HQ Shared": [{name:"Hisense-Brand-VI-3.0.pdf", size:"12.4 MB", time:"2026-10-12"},{name:"Homepage hero specs-2026.pdf", size:"4.8 MB", time:"2026-10-20"}],
+      "Asia Region": [{name:"HK-Q4-hero-master.psd", size:"38.6 MB", time:"2026-11-10"},{name:"SG-NLP-plan.pdf", size:"2.4 MB", time:"2026-11-08"}],
+      "Middle East & Africa Region": [{name:"AE-campaign-kv.zip", size:"26.1 MB", time:"2026-11-04"}],
+      "Latin America Region": [{name:"US-blackfriday-kv.psd", size:"44.2 MB", time:"2026-11-02"}],
+      "India Region": [{name:"IN-brand-check.xlsx", size:"640 KB", time:"2026-10-28"}]
+    };
+    const ui = { inline: null };
+
+    /* ================= Shared helpers ================= */
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const nowStr = () => "2026-11-10 " + new Date().toTimeString().slice(0, 5);
+
+    function toast(msg, type) {
+      const wrap = $("toastWrap");
+      const t = document.createElement("div");
+      t.className = "toast " + (type || "info");
+      t.innerHTML = "<span>" + (type === "success" ? "✓" : type === "error" ? "✕" : "ℹ") + "</span><span>" + esc(msg) + "</span>";
+      wrap.appendChild(t);
+      setTimeout(() => t.remove(), 3200);
+    }
+    function openModal(title, body, foot) {
+      $("modalTitle").textContent = title;
+      $("modalBody").innerHTML = body;
+      $("modalFoot").innerHTML = foot || '<button class="btn btn-default" onclick="closeModal()">Cancel</button>';
+      $("modalMask").classList.add("show");
+    }
+    function closeModal() { $("modalMask").classList.remove("show"); }
+
+    function toggleRoleMenu(e) { e.stopPropagation(); $("roleMenu").classList.toggle("show"); }
+    document.addEventListener("click", e => {
+      const menu = $("roleMenu");
+      if (menu && !menu.contains(e.target)) menu.classList.remove("show");
+      document.querySelectorAll(".msel.open").forEach(m => { if (!m.contains(e.target)) m.classList.remove("open"); });
+    });
+
+    function switchRole(r) {
+      state.role = r;
+      state.route = "workbench";
+      state.detailId = null;
+      ui.inline = null;
+      ui.wbT1Page = 1;
+      $("roleMenu").classList.remove("show");
+      render();
+      toast("Switched to the \"" + ROLE_META[r].title + "\" view", "info");
+    }
+    function onManagerChange(sel) {
+      state.manager = sel.value;
+      render();
+    }
+
+    function go(route, id) {
+      state.route = route;
+      state.detailId = id || null;
+      ui.inline = null;
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    function toggleGroup(el) {
+      const sub = el.nextElementSibling;
+      if (sub) sub.classList.toggle("collapsed");
+      const caret = el.querySelector(".caret");
+      if (caret) caret.textContent = sub.classList.contains("collapsed") ? "▶" : "▼";
+    }
+    function toggleSection(el) { el.parentElement.classList.toggle("collapsed"); }
+
+    /* ================= Permissions and filters ================= */
+    const isHq = () => state.role === "initiator" || state.role === "owner";
+
+    /* HQ operations split: each person covers one regional group and only receives that group's countries */
+    const OPS_SCOPE = { 'Liu Yang': { group: 'REGION-LATAM', region: 'Latin America', codes: COUNTRIES.filter(c => c.r === 'Latin America').map(c => c.c) } };
+    const opsScope = () => OPS_SCOPE['Liu Yang'] || { group: '', region: '', codes: [] };
+
+    function visibleT1() {
+      let list = t1s.slice();
+      if (state.role === "regional") list = list.filter(f => t1Countries(f).some(c => c.m === state.manager));
+      if (state.role === "ops") list = list.filter(f => t1Countries(f).some(c => opsScope().codes.includes(c.c)) && !["pending", "extended"].includes(f.status));
+      return list;
+    }
+    function visibleT2() {
+      let list = t2s.slice();
+      if (isHq()) return list;
+      if (state.role === "regional") return list.filter(f => f.manager === state.manager);
+      return list.filter(f => f.opsName === "Liu Yang");
+    }
+
+    /* Available T1 actions */
+    function t1Actions(f) {
+      const a = [];
+      const fixing = ui.inline === 't1fix-' + f.id;
+      const fixAction = () => fixing
+        ? { label: "Submit for Review", cls: "btn-primary", fn: "submitT1Fix('" + f.id + "')" }
+        : { label: "Revision Feedback", cls: "btn-default", fn: "openInline('t1detail','" + f.id + "','t1fix')" };
+      if (state.role === "regional") {
+        if (["pending", "extended", "second"].includes(f.status)) {
+          a.push({ label: "Assets Are Correct", cls: "btn-primary", fn: "confirmT1('" + f.id + "')" });
+          a.push({ label: "Assets Need Changes", cls: "btn-default", fn: "openInline('t1detail','" + f.id + "','t1fb')" });
+        }
+        return a;
+      }
+      if (state.role === "ops") {
+        if (f.status === "modify") a.push(fixAction());
+        if (f.status === "confirmed") a.push({ label: "Publish", cls: "btn-primary", fn: "openInline('t1detail','" + f.id + "','t1pub')" });
+        return a;
+      }
+      if (["pending", "extended"].includes(f.status)) {
+        a.push({ label: "Resend", cls: "btn-default", fn: "openResend('" + f.id + "')" });
+        a.push({ label: "Close", cls: "btn-default", fn: "closeT1('" + f.id + "')" });
+      } else if (f.status === "confirmed") {
+        a.push({ label: "Publish", cls: "btn-primary", fn: "openInline('t1detail','" + f.id + "','t1pub')" });
+      } else if (f.status === "modify") {
+        a.push(fixAction());
+      }
+      return a;
+    }
+
+    /* Available T2 actions */
+    function t2Actions(f) {
+      const a = [];
+      if (state.role === "regional") {
+        if (f.status === "review") {
+          a.push({ label: "Confirm", cls: "btn-primary", fn: "confirmT2('" + f.id + "')" });
+          a.push({ label: "Feedback", cls: "btn-default", fn: "openInline('t2detail','" + f.id + "','t2fb')" });
+        } else if (f.status === "supplement") {
+          const sup = ui.inline === 't2sup-' + f.id;
+          a.push(sup
+            ? { label: "Submit Materials", cls: "btn-primary", fn: "submitT2Supplement('" + f.id + "')" }
+            : { label: "Add Materials", cls: "btn-primary", fn: "openInline('t2detail','" + f.id + "','t2sup')" });
+        } else if (f.status === "rejected") {
+          a.push({ label: "Revise and Resubmit", cls: "btn-primary", fn: "resubmitT2('" + f.id + "')" });
+        }
+        return a;
+      }
+      if (state.role !== "ops") return a;
+      if (f.status === "wait") {
+        const pv = ui.inline === 't2pv-' + f.id;
+        a.push(pv
+          ? { label: "Submit for Review", cls: "btn-primary", fn: "submitT2Preview('" + f.id + "')" }
+          : { label: "Confirm and Add Preview", cls: "btn-primary", fn: "openInline('t2detail','" + f.id + "','t2pv')" });
+        const fb = ui.inline === 't2fb-' + f.id;
+        a.push(fb
+          ? { label: "Submit Comments", cls: "btn-default", fn: "submitT2Feedback('" + f.id + "')" }
+          : { label: "Feedback", cls: "btn-default", fn: "openInline('t2detail','" + f.id + "','t2fb')" });
+        const rj = ui.inline === 't2reject-' + f.id;
+        a.push(rj
+          ? { label: "Confirm Rejection", cls: "btn-default", fn: "submitT2Reject('" + f.id + "')" }
+          : { label: "Reject", cls: "btn-default", fn: "openInline('t2detail','" + f.id + "','t2reject')" });
+      }
+      else if (f.status === "modify") a.push({ label: "Revision Feedback", cls: "btn-default", fn: "openInline('t2detail','" + f.id + "','t2fix')" });
+      else if (f.status === "confirmed") a.push({ label: "Publish", cls: "btn-primary", fn: "openInline('t2detail','" + f.id + "','t2pub')" });
+      return a;
+    }
+
+    function setInline(key) {
+      ui.inline = (ui.inline === key) ? null : key;
+      render();
+    }
+
+    /* Actions that need a form: open the detail page first, then expand the matching inline form */
+    function openInline(route, id, prefix) {
+      go(route, id);
+      ui.inline = prefix + '-' + id;
+      render();
+    }
+
+    /* ================= Render entry ================= */
+    function render() {
+      const meta = ROLE_META[state.role];
+      $("orgName").textContent = state.role === "regional" ? state.manager + " · Regional Owner" : meta.name;
+      $("orgAvatar").textContent = state.role === "regional" ? "RG" : meta.avatar;
+      document.querySelectorAll(".role-item[data-role]").forEach(el => el.classList.toggle("active", el.dataset.role === state.role));
+      $("regionalPicker").style.display = state.role === "regional" ? "block" : "none";
+      $("regionalPickerTitle").style.display = state.role === "regional" ? "block" : "none";
+      const ms = $("managerSelect");
+      if (ms.options.length === 0) ms.innerHTML = MANAGERS.map(m => '<option value="' + m + '">' + m + '</option>').join("");
+      if (ms.value !== state.manager) ms.value = state.manager;
+
+      const el = $("content");
+      switch (state.route) {
+        case "workbench": el.innerHTML = renderWorkbench(); break;
+        case "t1new": el.innerHTML = renderT1New(); break;
+        case "t1detail": el.innerHTML = renderT1Detail(); break;
+        case "t2new": el.innerHTML = renderT2New(); break;
+        case "t2detail": el.innerHTML = renderT2Detail(); break;
+        case "demand": el.innerHTML = renderDemand(); break;
+        case "library": el.innerHTML = renderLibrary(); break;
+        case "dashboard": el.innerHTML = renderPlaceholder("Dashboard", "This prototype focuses on the T1 / T2 workspaces; dashboard definitions are documented in the field sheet \"Dashboard metrics\"."); break;
+        case "task": el.innerHTML = renderPlaceholder("Task Management", "Task management matches the existing platform and is out of scope for this prototype."); break;
+        case "product": el.innerHTML = renderPlaceholder("Product Management", "Product management is an existing feature and is unchanged in this prototype."); break;
+        default: el.innerHTML = renderPlaceholder("International Marketing Workspace", "This workspace is an existing feature. Open \"Global Website Workspace\" on the left to see the new prototype.");
+      }
+      document.querySelectorAll(".msel").forEach(updateMselLabel);
+      if (state.route === "t2new") syncSiteBlocks();
+      document.querySelectorAll(".side-item").forEach(it => {
+        const r = it.dataset.route;
+        it.classList.toggle("active", (state.route === "workbench" && r === "workbench") || (state.route === r && r !== "workbench"));
+      });
+      document.querySelectorAll(".msel").forEach(updateMselLabel);
+    }
+
+    function crumb(current, home) {
+      return '<div class="crumb"><span class="home">⌂ ' + (home || "International Marketing Workspace") + '</span><span class="sep">/</span><span class="current">' + current + '</span></div>';
+    }
+
+    function renderPlaceholder(title, text) {
+      return crumb(title) + '<div class="page"><div class="page-head"><div class="page-title">' + title + '</div></div>' +
+        '<div class="empty"><span class="ic">☰</span>' + text + '<br><span class="small">Open "Global Website Workspace" on the left to return to the new prototype.</span></div></div>';
+    }
+
+    /* ================= Workspace ================= */
+    function statusTag(meta) { return '<span class="tag ' + meta.cls + '">' + meta.label + '</span>'; }
+
+    /* T1 workspace list paging: 15 rows per page, beyond that page numbers / ellipsis / jump-to-page */
+    const WB_PAGE_SIZE = 15;
+    function pagerHtml(total, page) {
+      const pages = Math.max(1, Math.ceil(total / WB_PAGE_SIZE));
+      const cur = Math.min(Math.max(1, page), pages);
+      const nums = [];
+      for (let i = 1; i <= pages; i++) {
+        if (i === 1 || i === pages || Math.abs(i - cur) <= 1) nums.push(i);
+        else if (nums[nums.length - 1] !== '...') nums.push('...');
+      }
+      const btns = nums.map(n => n === '...'
+        ? '<span class="pg-dots">…</span>'
+        : '<button class="pg' + (n === cur ? ' active' : '') + '" onclick="setWbT1Page(' + n + ')">' + n + '</button>').join('');
+      return '<div class="pager"><span>' + total + ' items · ' + WB_PAGE_SIZE + ' per page</span><div class="pager-btns">' +
+        '<button class="pg"' + (cur <= 1 ? ' disabled' : ' onclick="setWbT1Page(' + (cur - 1) + ')"') + '>‹</button>' + btns +
+        '<button class="pg"' + (cur >= pages ? ' disabled' : ' onclick="setWbT1Page(' + (cur + 1) + ')"') + '>›</button>' +
+        '<span class="pager-jump">Go to<input class="pg-input" id="wbT1Jump" onkeydown="if(event.key===\'Enter\')jumpWbT1()"></span>' +
+        '</div></div>';
+    }
+    function setWbT1Page(p) { ui.wbT1Page = p; render(); }
+    function jumpWbT1() {
+      const el = $('wbT1Jump');
+      const pages = Math.max(1, Math.ceil((ui.wbT1Total || 0) / WB_PAGE_SIZE));
+      const n = parseInt(el ? el.value : '', 10);
+      ui.wbT1Page = isNaN(n) ? 1 : Math.min(Math.max(1, n), pages);
+      render();
+    }
+
+    function renderWorkbench() {
+      const wf1 = ui.wbT1 || '', wf2 = ui.wbT2 || '';
+      const t1All = visibleT1(), t2All = visibleT2();
+      const t1 = wf1 ? t1All.filter(f => (T1_STATUS[f.status] || {}).label === wf1) : t1All;
+      const t2 = wf2 ? t2All.filter(f => (T2_STATUS[f.status] || {}).label === wf2) : t2All;
+      /* T1 paging: 15 rows per page, clamp out-of-range page numbers */
+      const t1Pages = Math.max(1, Math.ceil(t1.length / WB_PAGE_SIZE));
+      const t1Page = Math.min(Math.max(1, ui.wbT1Page || 1), t1Pages);
+      ui.wbT1Page = t1Page;
+      ui.wbT1Total = t1.length;
+      const t1RowsData = t1.slice((t1Page - 1) * WB_PAGE_SIZE, t1Page * WB_PAGE_SIZE);
+      const statusSelect = (key, cur, meta) => '<select class="wb-filter" onchange="ui.' + key + '=this.value;' + (key === 'wbT1' ? 'ui.wbT1Page=1;' : '') + 'render()" title="Filter by status"><option value="">All statuses</option>' +
+        [...new Set(Object.values(meta).map(m => m.label))].map(l => '<option' + (cur === l ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>';
+
+      const canCreate = isHq() || state.role === "regional";
+      const createLabel = state.role === "regional" ? "+ New T2 Request" : "+ New T1 Request";
+      const headActions = canCreate ? '<button class="btn btn-primary btn-lg" onclick="go(\'' + (state.role === "regional" ? "t2new" : "t1new") + '\')">' + createLabel + '</button>' : '';
+
+      const rowsT1 = t1RowsData.map(f => {
+        const c = countryByCode(f.c);
+        const meta = T1_STATUS[f.status];
+        let quickActs = '';
+        if (isHq() && ["pending", "extended"].includes(f.status)) {
+          quickActs = '<button class="btn btn-text btn-sm" onclick="openResend(\'' + f.id + '\')">Resend</button><button class="btn btn-text btn-sm" onclick="closeT1(\'' + f.id + '\')">Close</button>';
+        } else if (state.role === 'ops' && f.status === 'confirmed') {
+          quickActs = '<button class="btn btn-text btn-sm" onclick="openInline(\'t1detail\',\'' + f.id + '\',\'t1pub\')">Publish</button>';
+        }
+        return '<tr>' +
+          '<td>' + statusTag(meta) + '</td>' +
+          '<td><div class="cell-title">' + esc(f.name) + '</div><div class="cell-sub">' + f.id + '</div></td>' +
+          '<td>' + esc(f.types.join(", ")) + '</td>' +
+          '<td>' + esc(c.m) + '</td>' +
+          '<td>' + f.deadline + (f.extendDeadline ? '<div class="cell-sub">Extended to ' + f.extendDeadline + '</div>' : '') + '</td>' +
+          '<td>' + f.launchStart + ' to ' + f.launchEnd + '</td>' +
+          '<td>' + (f.online ? f.online.date : '<span class="muted">—</span>') + '</td>' +
+          '<td><div class="row-actions"><button class="btn btn-text btn-sm" onclick="go(\'t1detail\',\'' + f.id + '\')">View</button>' + quickActs + '</div></td>' +
+          '</tr>';
+      }).join("") || '<tr><td colspan="8"><div class="empty"><span class="ic">▤</span>No T1 requests</div></td></tr>';
+
+      const rowsT2 = t2.map(f => {
+        const c = countryByCode(f.c);
+        const meta = T2_STATUS[f.status];
+        /* HQ operations gets a "Review" entry while the request is pending ops review; the detail page offers confirm, feedback or reject */
+        const auditAct = (state.role === 'ops' && f.status === 'wait')
+          ? '<button class="btn btn-text btn-sm" onclick="go(\'t2detail\',\'' + f.id + '\')">Review</button>' : '';
+        return '<tr>' +
+          '<td>' + statusTag(meta) + '</td>' +
+          '<td><div class="cell-title">' + esc(f.name) + '</div><div class="cell-sub">' + f.id + ' · ' + c.n + '</div></td>' +
+          '<td>' + esc(f.manager) + '</td>' +
+          '<td>' + esc(f.opsName) + '</td>' +
+          '<td>' + f.expectDate + '</td>' +
+          '<td><div class="row-actions"><button class="btn btn-text btn-sm" onclick="go(\'t2detail\',\'' + f.id + '\')">View</button>' + auditAct + '</div></td>' +
+          '</tr>';
+      }).join("") || '<tr><td colspan="6"><div class="empty"><span class="ic">▤</span>No T2 requests</div></td></tr>';
+
+      const msgHtml = MESSAGES.map(m => '<div class="rail-item"><div class="rail-icon ' + (m.type === "warn" ? "warn" : "") + '">' + (m.type === "warn" ? "!" : "▪") + '</div><div class="rail-body">' + esc(m.text) + '<div class="rail-time">' + m.time + '</div></div></div>').join("");
+
+      /* Order: local task workspace (T2) first, then global task workspace (T1) */
+      return crumb("Workspace") + '<div class="workbench-layout"><div class="workbench-main">' +
+        '<div class="page">' +
+          '<div class="page-head"><div><div class="page-title">Workspace</div><div class="page-sub" style="margin-top:6px;">Current view: ' + ROLE_META[state.role].title + (state.role === "regional" ? " (" + state.manager + ")" : "") + ' · T1 is a unified HQ update, T2 is raised by the region</div></div>' + headActions + '</div>' +
+          '<div class="card"><div class="card-head"><div class="card-title">Local Task Workspace <span class="count">' + t2.length + ' items' + (wf2 ? ' · ' + t2All.length + ' in total' : '') + '</span></div><div class="card-extra">' + statusSelect('wbT2', wf2, T2_STATUS) + '<span class="link" onclick="goDemand(\'t2\')">View all T2 requests</span><span class="muted">⟳</span></div></div>' +
+            '<div class="card-body"><div class="table-wrap"><table class="base mid"><thead><tr><th>Status</th><th>Name</th><th>Regional Owner</th><th>HQ Operations</th><th>Planned Update</th><th>Actions</th></tr></thead><tbody>' + rowsT2 + '</tbody></table></div></div></div>' +
+
+          '<div class="card"><div class="card-head"><div class="card-title">Global Task Workspace <span class="count">' + t1.length + ' items' + (wf1 ? ' · ' + t1All.length + ' in total' : (state.role === 'ops' ? ' · ' + opsScope().region + ', ' + opsScope().codes.length + ' countries' : ' · live requests kept for 2 weeks')) + '</span></div><div class="card-extra">' + statusSelect('wbT1', wf1, T1_STATUS) + '<span class="link" onclick="goDemand(\'t1\')">View all T1 requests</span><span class="muted">⟳</span></div></div>' +
+            '<div class="card-body"><div class="table-wrap"><table class="base wide"><thead><tr><th>Status</th><th>T1 Request Name</th><th>Request Type</th><th>Regional Owner</th><th>Review Deadline</th><th>Planned Launch</th><th>Live Date</th><th>Actions</th></tr></thead><tbody>' + rowsT1 + '</tbody></table></div>' + (t1.length ? pagerHtml(t1.length, t1Page) : '') + '</div></div>' +
+        '</div></div>' +
+        '<aside class="rail"><div class="rail-head"><span class="rail-title">Latest Activity</span><span class="link">View all messages</span></div>' + msgHtml + '</aside></div>';
+    }
+
+    /* ================= Request management ================= */
+    function matchDemandFilter(f) {
+      const df = ui.dFilter || {};
+      const cs = f.codes ? t1Countries(f) : [countryByCode(f.c)];
+      const c = cs[0] || {};
+      if (df.status) {
+        const meta = T1_STATUS[f.status] || T2_STATUS[f.status];
+        if (!meta || meta.label !== df.status) return false;
+      }
+      if (df.country && !cs.some(x => x.c === df.country)) return false;
+      if (df.manager && !cs.some(x => x.m === df.manager)) return false;
+      if (df.initiator && (f.initiator || '') !== df.initiator) return false;
+      if (df.ops && (f.opsName || '') !== df.ops) return false;
+      if (df.type) {
+        const list = f.types && f.types.length ? f.types : [f.type];
+        if (!list.includes(df.type)) return false;
+      }
+      if (df.deadline && f.deadline !== df.deadline) return false;
+      if (df.online && (!f.online || f.online.date !== df.online)) return false;
+      return true;
+    }
+    function goDemand(tab) {
+      state.demandTab = tab;
+      ui.dFilter = {};
+      go('demand');
+    }
+    function applyDemandFilter() {
+      const v = id => { const el = $(id); return el ? el.value : ''; };
+      ui.dFilter = { status: v('dfStatus'), country: v('dfCountry'), manager: v('dfManager'), initiator: v('dfInitiator'), ops: v('dfOps'), type: v('dfType'), deadline: v('dfDeadline'), online: v('dfOnline') };
+      render();
+    }
+    function renderDemand() {
+      const tab = state.demandTab;
+      const df = ui.dFilter || {};
+      const t1 = visibleT1().filter(matchDemandFilter), t2 = visibleT2().filter(matchDemandFilter);
+      const rowsT1 = t1.map(f => {
+        return '<tr><td>' + f.id + '</td><td><div class="cell-title">' + esc(f.name) + '</div></td><td>' + esc(f.types.join(", ")) + '</td><td>' + esc(t1CodesText(f)) + '</td><td>' + esc(countryByCode(f.c).m) + '</td><td>' + esc(f.sections.join(", ")) + '</td><td>' + f.deadline + (f.extendDeadline ? '<div class="cell-sub">Extended to ' + f.extendDeadline + '</div>' : '') + '</td><td>' + statusTag(T1_STATUS[f.status]) + '</td><td>' + (f.online ? f.online.date : "—") + '</td><td><button class="btn btn-text btn-sm" onclick="go(\'t1detail\',\'' + f.id + '\')">View</button></td></tr>';
+      }).join("") || '<tr><td colspan="10"><div class="empty"><span class="ic">▤</span>No T1 records</div></td></tr>';
+      const rowsT2 = t2.map(f => {
+        const c = countryByCode(f.c);
+        return '<tr><td>' + f.id + '</td><td><div class="cell-title">' + esc(f.name) + '</div></td><td>' + c.n + '</td><td>' + esc(f.manager) + '</td><td>' + esc(f.opsName) + '</td><td>' + esc(f.type) + '</td><td>' + f.expectDate + '</td><td>' + statusTag(T2_STATUS[f.status]) + '</td><td>' + (f.online ? f.online.date : "—") + '</td><td><button class="btn btn-text btn-sm" onclick="go(\'t2detail\',\'' + f.id + '\')">View</button></td></tr>';
+      }).join("") || '<tr><td colspan="10"><div class="empty"><span class="ic">▤</span>No T2 records</div></td></tr>';
+
+      const selHtml = (id, key, allLabel, list) => '<select class="form-select" id="' + id + '"><option value="">' + allLabel + '</option>' + list.map(o => '<option value="' + esc(o.v) + '"' + (df[key] === o.v ? ' selected' : '') + '>' + esc(o.t) + '</option>').join('') + '</select>';
+      const statusOpts = [...new Set(Object.values(Object.assign({}, T1_STATUS, T2_STATUS)).map(m => m.label))].map(l => ({ v: l, t: l }));
+      const countryOpts = COUNTRIES.map(c => ({ v: c.c, t: c.n }));
+      const managerOpts = MANAGERS.map(m => ({ v: m, t: m }));
+      const initiatorOpts = [...new Set(t1s.map(f => f.initiator).filter(Boolean))].map(v => ({ v: v, t: v }));
+      const opsOpts = [...new Set([...t1s, ...t2s].map(f => f.opsName).filter(Boolean))].map(v => ({ v: v, t: v }));
+      const typeOpts = (tab === 't1' ? T1_TYPES : T2_TYPES).map(t => ({ v: t, t: t }));
+      const filtersHtml = '<div class="filters">' +
+        selHtml('dfStatus', 'status', 'All statuses', statusOpts) +
+        selHtml('dfCountry', 'country', 'All countries', countryOpts) +
+        selHtml('dfManager', 'manager', 'All regional owners', managerOpts) +
+        selHtml('dfInitiator', 'initiator', 'All HQ initiators', initiatorOpts) +
+        selHtml('dfOps', 'ops', 'All HQ operations', opsOpts) +
+        selHtml('dfType', 'type', 'All request types', typeOpts) +
+        '<label class="df-date"><span class="muted small">Review deadline</span><input type="date" class="form-input" id="dfDeadline" value="' + (df.deadline || '') + '"></label>' +
+        '<label class="df-date"><span class="muted small">Live date</span><input type="date" class="form-input" id="dfOnline" value="' + (df.online || '') + '"></label>' +
+        '<button class="btn btn-primary" onclick="applyDemandFilter()">Search</button>' +
+        '</div>';
+
+      return crumb("Request Management / Global Website Request Management") + '<div class="page">' +
+        '<div class="page-head"><div class="page-title">Global Website Request Management</div><div class="page-actions"><button class="btn btn-default">Export</button></div></div>' +
+        '<div class="tabs"><div class="tab ' + (tab === "t1" ? "active" : "") + '" onclick="state.demandTab=\'t1\';render()">All T1 Requests</div><div class="tab ' + (tab === "t2" ? "active" : "") + '" onclick="state.demandTab=\'t2\';render()">All T2 Requests</div></div>' +
+        filtersHtml +
+        (tab === "t1"
+          ? '<div class="card-body"><div class="table-wrap"><table class="base wide"><thead><tr><th>Request No.</th><th>Request Name</th><th>Request Type</th><th>Country</th><th>Regional Owner</th><th>Page Section</th><th>Review Deadline</th><th>Status</th><th>Live</th><th>Actions</th></tr></thead><tbody>' + rowsT1 + '</tbody></table></div><div class="pager"><span>' + t1.length + ' items</span><div class="pager-btns"><button class="pg">‹</button><button class="pg active">1</button><button class="pg">›</button></div></div></div>'
+          : '<div class="card-body"><div class="table-wrap"><table class="base mid"><thead><tr><th>Request No.</th><th>Name</th><th>Sending Country</th><th>Regional Owner</th><th>HQ Operations</th><th>Request Type</th><th>Planned Update</th><th>Status</th><th>Live</th><th>Actions</th></tr></thead><tbody>' + rowsT2 + '</tbody></table></div><div class="pager"><span>' + t2.length + ' items</span><div class="pager-btns"><button class="pg">‹</button><button class="pg active">1</button><button class="pg">›</button></div></div></div>') +
+        '</div>';
+    }
+
+    /* ================= Content library ================= */
+    function renderLibrary() {
+      const regionKey = state.role === "regional"
+        ? (REGION_ORDER.find(r => COUNTRIES.some(c => c.r === r && c.m === state.manager)) || "Asia") + " Region"
+        : null;
+      const folders = LIBRARIES.map(lib => {
+        const locked = state.role === "regional" && lib.key !== regionKey;
+        return '<div class="folder ' + (locked ? "locked" : "") + '" onclick="' + (locked ? 'toast(\'This folder does not belong to your region and cannot be opened\',\'error\')' : 'openFolder(\'' + lib.key + '\')') + '">' +
+          '<div class="ic">📁</div><div><div class="fn">' + lib.key + '</div><div class="fd">' + lib.desc + ' · ' + lib.total + ' files</div></div></div>';
+      }).join("");
+      const openKey = ui.folderKey;
+      const files = openKey ? (LIBRARY_FILES[openKey] || []) : [];
+      const fileRows = files.map(f => '<div class="file-item"><span>📄 ' + f.name + ' <span class="muted">(' + f.size + ')</span></span><span class="muted small">' + f.time + '</span></div>').join("") || '<div class="small muted">No files in this folder</div>';
+      return crumb("Content Library") + '<div class="page">' +
+        '<div class="page-head"><div><div class="page-title">Content Library</div><div class="page-sub" style="margin-top:6px;">HQ and regional content library folders are independent; a region can only upload assets into its own folder.</div></div>' +
+        '<div class="page-actions"><button class="btn btn-primary" onclick="toast(\'Your regional folder is selected; assets can be uploaded\',\'success\')">Upload Assets</button></div></div>' +
+        '<div class="folder-grid">' + folders + '</div>' +
+        (openKey ? '<div class="card" style="margin-top:18px;"><div class="card-head"><div class="card-title">' + openKey + '</div><span class="link" onclick="ui.folderKey=null;render()">Collapse</span></div><div class="card-body">' + fileRows + '</div></div>' : '') +
+        '</div>';
+    }
+    function openFolder(key) { ui.folderKey = ui.folderKey === key ? null : key; render(); }
+
+    /* ================= Shared form components ================= */
+    function field(label, control, opts) {
+      opts = opts || {};
+      return '<div class="field' + (opts.full ? ' full' : '') + '" data-f="' + (opts.f || '') + '">' +
+        '<div class="label' + (opts.req ? ' req' : '') + '">' + label + '</div>' + control +
+        (opts.hint ? '<div class="hint">' + opts.hint + '</div>' : '') +
+        '<div class="err"></div></div>';
+    }
+    function mselHtml(name, options, selected, placeholder) {
+      selected = selected || [];
+      return '<div class="msel" data-name="' + name + '" data-placeholder="' + (placeholder || 'Select') + '">' +
+        '<div class="msel-box" onclick="toggleMsel(this)"><span class="msel-val placeholder">' + (placeholder || 'Select') + '</span></div>' +
+        '<div class="msel-panel">' + options.map(o => '<label><input type="checkbox" value="' + esc(o) + '"' + (selected.includes(o) ? ' checked' : '') + ' onchange="onMselChange(this)"><span>' + esc(o) + '</span></label>').join('') + '</div></div>';
+    }
+    function toggleMsel(box) { box.parentElement.classList.toggle('open'); }
+    function updateMselLabel(m) {
+      const vals = [...m.querySelectorAll('input:checked')].map(i => i.value);
+      const v = m.querySelector('.msel-val');
+      if (!v) return;
+      v.textContent = vals.length ? vals.join(', ') : (m.dataset.placeholder || 'Select');
+      v.classList.toggle('placeholder', vals.length === 0);
+    }
+    function onMselChange(input) { updateMselLabel(input.closest('.msel')); }
+    function mselValues(name) {
+      const m = document.querySelector('.msel[data-name="' + name + '"]');
+      return m ? [...m.querySelectorAll('input:checked')].map(i => i.value) : [];
+    }
+
+    function uploadHtml(id, text, preset) {
+      return '<div class="upload" onclick="$(' + "'" + id + "'" + ').click()">' + text + '</div>' +
+        '<input type="file" id="' + id + '" multiple style="display:none" onchange="onFilePick(this,\'' + id + '-list\')">' +
+        '<div class="file-list" id="' + id + '-list">' + (preset || []).map(n => '<div class="file-item"><span>📄 ' + esc(n) + '</span><span class="del" onclick="this.closest(\'.file-item\').remove()">×</span></div>').join('') + '</div>';
+    }
+    function onFilePick(input, listId) {
+      const list = $(listId);
+      [...input.files].forEach(f => {
+        const d = document.createElement('div');
+        d.className = 'file-item';
+        d.innerHTML = '<span>📄 ' + esc(f.name) + ' <span class="muted">(' + (f.size / 1024).toFixed(1) + ' KB)</span></span><span class="del" onclick="this.closest(\'.file-item\').remove()">×</span>';
+        list.appendChild(d);
+      });
+      input.value = '';
+    }
+    function fileCount(listId) { const el = $(listId); return el ? el.children.length : 0; }
+
+    function markErr(key, msg) {
+      const f = document.querySelector('.field[data-f="' + key + '"]');
+      if (!f) return;
+      f.classList.toggle('error', !!msg);
+      const e = f.querySelector('.err');
+      if (e && msg) e.textContent = msg;
+    }
+    function clearErrs() { document.querySelectorAll('.field.error').forEach(f => f.classList.remove('error')); }
+
+    function formHead(title, hint, submitFn, backRoute, submitLabel, saveFn) {
+      return '<div class="detail-head form-head"><div><div class="detail-title">‹ ' + title + '</div><div class="detail-meta"><span>Current role: <b>' + ROLE_META[state.role].title + (state.role === 'regional' ? ' (' + state.manager + ')' : '') + '</b></span><span>' + hint + '</span></div></div>' +
+        '<div class="page-actions"><button class="btn btn-default" onclick="cancelForm(\'' + backRoute + '\')">Cancel</button><button class="btn btn-default" onclick="' + (saveFn || "toast('Draft saved','success')") + '">Save Draft</button><button class="btn btn-primary" onclick="' + submitFn + '">' + (submitLabel || 'Submit') + '</button></div></div>';
+    }
+    function cancelForm(route) {
+      state.t1Draft = null;
+      state.t2Draft = null;
+      go(route);
+    }
+    /* Save the T1 draft: keep the initiator, initiation date and every filled field so the next visit restores them */
+    function saveT1Draft() {
+      const prev = state.t1Draft;
+      state.t1Draft = {
+        initiator: prev ? prev.initiator : '6800-Air Conditioning HQ / ' + ROLE_META[state.role].title,
+        date: prev ? prev.date : '2026-11-10',
+        savedAt: nowStr(),
+        name: $('t1Name').value.trim(),
+        types: mselValues('t1types'),
+        sections: mselValues('t1sections'),
+        start: $('t1Start').value, end: $('t1End').value,
+        deadline: $('t1Deadline').value,
+        desc: $('t1Desc').value,
+        files: [...$('t1Files-list').children].map(el => el.querySelector('span').textContent.split('（')[0].replace('📄 ', '').trim()),
+        senders: selectedSenderPersonKeys()
+      };
+      toast('Draft saved; the initiator and initiation date will be restored next time', 'success');
+    }
+
+    /* ================= T1 sender list (grouped by operations contact; one contact may cover several countries / sites) ================= */
+    function senderTableHtml(preset) {
+      const pre = (preset && preset.length) ? preset : null;
+      const isSel = p => pre ? pre.includes(p.key) : true;
+      let rows = '';
+      REGION_ORDER.forEach(r => {
+        const list = COUNTRIES.filter(c => c.r === r);
+        const groups = personGroups(list);
+        const on = groups.filter(isSel).reduce((n, p) => n + p.countries.length, 0);
+        rows += '<tr class="region-row" data-r="' + r + '"><td><input type="checkbox" class="region-cb" data-r="' + r + '"' + (on === list.length ? ' checked' : '') + ' onchange="toggleRegion(this)"></td>' +
+          '<td colspan="2" onclick="toggleRegionRows(\'' + r + '\')" style="cursor:pointer;"><span class="caret" data-r="' + r + '">▸</span><b>' + r + '</b> <span class="muted small">(' + list.length + ' countries · ' + groups.length + ' operations contacts, <span class="region-sel" data-r="' + r + '">' + on + '</span> selected) · click to expand</span></td>' +
+          '<td class="muted small" colspan="3">Region group: REGION-' + (REGION_CODE[r] || '') + '</td></tr>';
+        groups.forEach(p => {
+          const checked = isSel(p);
+          const codes = p.countries.map(c => c.c).join(',');
+          p.countries.forEach((c, ci) => {
+            rows += '<tr class="sender-row" data-r="' + r + '" data-p="' + esc(p.key) + '">' +
+              (ci === 0
+                ? '<td rowspan="' + p.countries.length + '"><input type="checkbox" class="sender-cb" data-r="' + r + '" data-p="' + esc(p.key) + '" data-codes="' + codes + '"' + (checked ? ' checked' : '') + ' onchange="onSenderChange()"></td>' +
+                  '<td rowspan="' + p.countries.length + '">' + esc(p.m) + '</td>' +
+                  '<td rowspan="' + p.countries.length + '">' + esc(p.e) + '</td>'
+                : '') +
+              '<td>' + esc(c.n) + '</td>' +
+              '<td class="multi-line">' + c.s.map(s => esc(s.u.replace('https://', ''))).join('<br>') + '</td>' +
+              '<td class="multi-line">' + c.s.map(s => esc(s.l)).join('<br>') + '</td></tr>';
+          });
+        });
+      });
+      return '<div class="table-wrap"><table class="ctable" id="senderTable"><thead><tr><th style="width:36px;"></th><th style="width:150px;">Operations Contact</th><th style="width:220px;">Email</th><th style="width:130px;">Country</th><th>Website</th><th style="width:110px;">Language</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    }
+    function onSenderChange() {
+      const all = [...document.querySelectorAll('.sender-cb')];
+      const sel = all.filter(x => x.checked).reduce((n, x) => n + x.dataset.codes.split(',').length, 0);
+      const cnt = $('senderCount');
+      if (cnt) cnt.textContent = sel;
+      const pCnt = $('senderPersonCount');
+      if (pCnt) pCnt.textContent = all.filter(x => x.checked).length;
+      document.querySelectorAll('.region-cb').forEach(rb => {
+        const kids = all.filter(k => k.dataset.r === rb.dataset.r);
+        const onC = kids.filter(k => k.checked).reduce((n, x) => n + x.dataset.codes.split(',').length, 0);
+        const allC = kids.reduce((n, x) => n + x.dataset.codes.split(',').length, 0);
+        rb.checked = allC > 0 && onC === allC;
+        rb.indeterminate = onC > 0 && onC < allC;
+        const rs = document.querySelector('.region-sel[data-r="' + rb.dataset.r + '"]');
+        if (rs) rs.textContent = onC;
+      });
+      const f = document.querySelector('.field[data-f="senders"]');
+      if (f && sel > 0) f.classList.remove('error');
+    }
+    function toggleRegion(cb) {
+      document.querySelectorAll('.sender-cb[data-r="' + cb.dataset.r + '"]').forEach(k => k.checked = cb.checked);
+      onSenderChange();
+    }
+    function toggleRegionRows(r) {
+      const rows = [...document.querySelectorAll('.sender-row[data-r="' + r + '"]')];
+      const open = !rows.length || !rows[0].classList.contains('show');
+      rows.forEach(x => x.classList.toggle('show', open));
+      const caret = document.querySelector('.region-row .caret[data-r="' + r + '"]');
+      if (caret) caret.textContent = open ? '▾' : '▸';
+    }
+    function toggleSenderTable(btn) {
+      const rows = [...document.querySelectorAll('.sender-row')];
+      const open = rows.some(x => !x.classList.contains('show'));
+      rows.forEach(x => x.classList.toggle('show', open));
+      document.querySelectorAll('.region-row .caret').forEach(c => c.textContent = open ? '▾' : '▸');
+      btn.textContent = open ? 'Collapse All' : 'Expand All';
+    }
+    function selSenderAll(v) {
+      document.querySelectorAll('.sender-cb, .region-cb').forEach(cb => cb.checked = v);
+      onSenderChange();
+    }
+    /* On submit the request is split by operations contact: one contact = one sub-request covering all their countries */
+    function selectedSenderGroups() {
+      return [...document.querySelectorAll('.sender-cb')].filter(x => x.checked).map(x => ({
+        key: x.dataset.p,
+        codes: x.dataset.codes.split(','),
+        countries: x.dataset.codes.split(',').map(countryByCode).filter(Boolean)
+      }));
+    }
+    function selectedSenderPersonKeys() {
+      return [...document.querySelectorAll('.sender-cb')].filter(x => x.checked).map(x => x.dataset.p);
+    }
+
+    /* ================= New T1 (full page) ================= */
+    function renderT1New() {
+      const d = state.t1Draft;
+      const t1NoPreview = makeT1No(['CC'], state.t1Seq + 1);
+      const initiator = d ? d.initiator : '6800-Air Conditioning HQ / ' + ROLE_META[state.role].title;
+      const initDate = d ? d.date : '2026-11-10';
+      const headHint = d
+        ? 'Draft saved at ' + d.savedAt + ' restored; initiator and initiation date taken from the draft'
+        : 'On submit the request is split into sub-requests by operations contact and emailed to each contact';
+      const selKeys = d ? d.senders : null;
+      const allGroups = personGroups(COUNTRIES);
+      const draftGroups = selKeys ? allGroups.filter(p => selKeys.includes(p.key)) : allGroups;
+      const selPersonCount = draftGroups.length;
+      const selCountryCount = draftGroups.reduce((n, p) => n + p.countries.length, 0);
+      return crumb('Request Form') +
+      formHead('New T1 Request', headHint, 'submitT1()', 'workbench', 'Submit and Distribute', 'saveT1Draft()') +
+      '<div class="page full"><div class="page" style="padding:0;">' +
+        '<div class="form-section">' +
+          '<div class="section-title">Request Basics<span class="sub">Fields marked * are required; some values are generated by the system</span></div>' +
+          '<div class="form-grid">' +
+            field('Request No.', '<div class="readonly-val">' + t1NoPreview + ' (generated on submit)</div>', { hint: 'System generated, pattern T1-country code-sequence; a sub-request covering several countries reads T1-US|CA|MX-001' }) +
+            field('Initiator', '<div class="readonly-val">' + initiator + '</div>') +
+            field('Initiation Date', '<div class="readonly-val">' + initDate + '</div>') +
+            field('Request Name', '<input class="form-input" id="t1Name" maxlength="30" placeholder="Enter the request name (max 30 characters)" value="' + esc(d ? d.name : '') + '" oninput="document.getElementById(\'t1NameCount\').textContent=this.value.length+\' / 30\'"><div class="char-count" id="t1NameCount">' + (d && d.name ? d.name.length : 0) + ' / 30</div>', { req: true, f: 'name', hint: 'Shown in lists and on the dashboard' }) +
+            field('Request Type', mselHtml('t1types', T1_TYPES, d ? d.types : [], 'Select (multiple allowed)'), { req: true, f: 'types', hint: 'Coexists with page section; neither overrides the other' }) +
+            field('Page Section', mselHtml('t1sections', T1_SECTIONS, d ? d.sections : [], 'Select (multiple allowed)'), { req: true, f: 'sections', hint: 'Used to match the regional distribution group' }) +
+            field('Planned Launch Window', '<div style="display:flex;gap:8px;align-items:center;"><input type="date" class="form-input" id="t1Start" value="' + (d ? d.start : '2026-11-20') + '"><span class="muted">to</span><input type="date" class="form-input" id="t1End" value="' + (d ? d.end : '2026-11-30') + '"></div>', { req: true, f: 'dates' }) +
+            field('Regional Owner Review Deadline', '<input type="date" class="form-input" id="t1Deadline" value="' + (d ? d.deadline : '2026-11-18') + '">', { req: true, f: 'deadline', hint: 'A warning is shown when fewer than 5 working days remain; submission is still allowed' }) +
+            field('Request Description', '<textarea class="form-textarea" id="t1Desc" placeholder="Describe what changes from the current state to the new state">' + esc(d ? d.desc : '') + '</textarea>', { req: true, full: true, f: 'desc' }) +
+          '</div>' +
+        '</div>' +
+        '<div class="form-section">' +
+          '<div class="section-title">Assets<span class="sub">Master assets are supplied by the HQ section content owner</span></div>' +
+          '<div class="form-grid">' +
+            field('Attachments', uploadHtml('t1Files', 'Click to upload (PNG / JPG / PSD / AI / PDF / Word, multiple allowed)', d ? d.files : null), { req: true, full: true, f: 'files' }) +
+          '</div>' +
+        '</div>' +
+        '<div class="form-section">' +
+          '<div class="section-title">T1 Recipients<span class="sub">Grouped by the four regions: Latin America / Middle East & Africa / Asia / India; all selected by default; one contact covering several countries is shown as a single row</span></div>' +
+          '<div class="field" data-f="senders">' +
+            '<div class="sender-bar"><button type="button" class="btn btn-default btn-sm" onclick="selSenderAll(true)">Select All</button><button type="button" class="btn btn-default btn-sm" onclick="selSenderAll(false)">Clear</button><button type="button" class="btn btn-default btn-sm" onclick="toggleSenderTable(this)">Expand All</button>' +
+              '<span class="count"><b id="senderPersonCount">' + selPersonCount + '</b> operations contacts selected · <b id="senderCount">' + selCountryCount + '</b> / ' + COUNTRIES.length + ' countries</span></div>' +
+            senderTableHtml(selKeys) +
+            '<div class="err"></div>' +
+            '<div class="hint" style="margin-top:8px;">Tip: click a region name to expand its contacts, or use "Expand All" to see every contact. When one contact covers several countries, the countries, sites and languages wrap inside their row; on submit the request is split into one sub-request per contact, numbered like T1-US|CA|MX-001.</div>' +
+          '</div>' +
+        '</div>' +
+      '</div></div>';
+    }
+
+    function submitT1() {
+      clearErrs();
+      let bad = false;
+      const name = $('t1Name').value.trim();
+      if (!name) { markErr('name', 'Enter the request name'); bad = true; }
+      else if (name.length > 30) { markErr('name', 'The request name must be 30 characters or fewer'); bad = true; }
+      const types = mselValues('t1types');
+      if (!types.length) { markErr('types', 'Select at least 1 request type'); bad = true; }
+      const sections = mselValues('t1sections');
+      if (!sections.length) { markErr('sections', 'Select at least 1 page section'); bad = true; }
+      const start = $('t1Start').value, end = $('t1End').value;
+      if (!start || !end || end < start) { markErr('dates', 'Select a planned launch window; the end date cannot be earlier than the start date'); bad = true; }
+      if (!$('t1Deadline').value) { markErr('deadline', 'Select the regional owner review deadline'); bad = true; }
+      if (!$('t1Desc').value.trim()) { markErr('desc', 'Describe the request (before / after)'); bad = true; }
+      if (!fileCount('t1Files-list')) { markErr('files', 'Upload an attachment'); bad = true; }
+      const groups = selectedSenderGroups();
+      if (!groups.length) { markErr('senders', 'Select at least 1 operations contact'); bad = true; }
+      if (bad) { toast('Complete the required fields', 'error'); return; }
+
+      const attachments = [...$('t1Files-list').children].map(el => ({ name: el.querySelector('span').textContent.split(' (')[0].replace('📄 ', ''), size: '' }));
+      /* Parent request number: every country code sent in this submission */
+      state.t1Seq += 1;
+      const allCodes = groups.flatMap(g => g.codes);
+      const parentId = makeT1No(allCodes, state.t1Seq);
+      /* Split by operations contact: one sub-request per contact, covering all their countries */
+      groups.forEach(g => {
+        state.t1Seq += 1;
+        t1s.unshift(mkT1({
+          id: makeT1No(g.codes, state.t1Seq), parentId: parentId,
+          codes: g.codes, c: g.codes[0],
+          name: name, types: types, sections: sections, status: 'pending',
+          launchStart: start, launchEnd: end, deadline: $('t1Deadline').value,
+          priority: 'Medium', desc: $('t1Desc').value.trim(),
+          attachments: attachments,
+          initiator: '6800-Air Conditioning HQ / ' + ROLE_META[state.role].title, opsName: 'Liu Yang',
+          createdAt: nowStr(), updatedAt: nowStr(),
+          logs: [{ t: nowStr(), a: 'HQ initiator created and distributed the request by operations contact' }, { t: nowStr(), a: 'Request sent to ' + g.countries[0].m + "'s mailbox (" + g.countries.map(c => c.n).join(', ') + ')' }]
+        }));
+      });
+      state.t1Draft = null;
+      ui.wbT1 = '';
+      ui.wbT1Page = 1;
+      go('workbench');
+      openModal('Distribution Confirmed',
+        '<div class="alert alert-info" style="display:block;">Parent request <b>' + parentId + '</b> was split into <b>' + groups.length + '</b> sub-requests covering <b>' + allCodes.length + '</b> countries and will be emailed to ' + groups.length + ' operations contacts.<br>A contact covering several countries or sites receives a single sub-request, numbered in the form T1-US|CA|MX-001.</div>',
+        '<button class="btn btn-default" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="closeModal();toast(\'Distribution confirmed; the sub-requests are in the Global Task Workspace\',\'success\')">OK</button>');
+    }
+
+    /* ================= Shared detail blocks ================= */
+    function sec(title, body, extra) {
+      return '<div class="sec"><div class="sec-head" onclick="toggleSection(this)"><div class="st"><span class="caret">▼</span>' + title + '</div>' +
+        '<div onclick="event.stopPropagation()">' + (extra || '') + '</div></div><div class="sec-body">' + body + '</div></div>';
+    }
+    function kvItem(k, v, full) {
+      return '<div class="kv-item' + (full ? ' full' : '') + '"><div class="k">' + k + '</div><div class="v">' + (v || '—') + '</div></div>';
+    }
+    function filesHtml(list) {
+      if (!list || !list.length) return '<span class="muted">No attachments</span>';
+      return '<div class="file-list">' + list.map(a => '<div class="file-item"><span>📄 ' + esc(a.name) + (a.size ? ' <span class="muted">(' + esc(a.size) + ')</span>' : '') + '</span><span class="link small">Download</span></div>').join('') + '</div>';
+    }
+    function feedbackListHtml(f) {
+      if (!f.feedbacks.length) return '<div class="small muted">No feedback or revision records yet</div>';
+      let seq = 0;
+      return f.feedbacks.map(x => {
+        /* Feedback and revision feedback share the same round number */
+        let no = '';
+        if (x.type === 'Feedback') { seq = x.round || (seq + 1); no = ' ' + seq; }
+        else if (x.type === 'Revision Feedback') { no = ' ' + (seq || 1); }
+        return '<div class="feedback-item"><div class="fi-head"><span class="fi-title">' + esc(x.type) + no + '</span><span class="fi-time">' + x.time + '</span></div>' +
+        '<div class="fi-text">' + esc(x.text) + '</div>' +
+        (x.url ? '<div class="small" style="margin-top:6px;">Revised link: <a href="' + esc(x.url) + '" target="_blank">' + esc(x.url) + '</a></div>' : '') +
+        (x.attachments && x.attachments.length ? '<div style="margin-top:8px;">' + filesHtml(x.attachments) + '</div>' : '') + '</div>';
+      }).join('');
+    }
+    function timelineHtml(f) {
+      return '<div class="timeline">' + f.logs.slice().reverse().map((l, i) => '<div class="tl-item' + (i === 0 ? ' active' : '') + '"><div class="tl-text">' + esc(l.a) + '</div><div class="tl-time">' + l.t + '</div></div>').join('') + '</div>';
+    }
+
+    /* ================= T1 detail ================= */
+    function renderT1Detail() {
+      const f = t1s.find(x => x.id === state.detailId);
+      if (!f) return crumb('Request Detail') + '<div class="page"><div class="empty">Request not found</div></div>';
+      const cs = t1Countries(f);
+      const c = cs[0] || { s: [] };
+      const meta = T1_STATUS[f.status];
+      const acts = t1Actions(f);
+      const inline = ui.inline;
+
+      let alertHtml = '';
+      if (f.status === 'extended') alertHtml = '<div class="alert alert-warn"><b>Extended review:</b> the HQ initiator has resent the request; the extended review deadline is <b>' + (f.extendDeadline || '—') + '</b>, sent separately to ' + esc(c.m) + ' (' + esc(c.e) + ').</div>';
+      if (f.status === 'modify' && state.role === 'ops') alertHtml = '<div class="alert alert-info"><b>To be revised:</b> the regional owner submitted feedback. Click "Revision Feedback", paste the revised link, then click "Submit for Review".</div>';
+      if (f.status === 'second' && state.role === 'regional') alertHtml = '<div class="alert alert-info"><b>Revised, pending review:</b> HQ operations submitted revision feedback; please confirm or comment again.</div>';
+      if (f.status === 'second' && state.role === 'ops') alertHtml = '<div class="alert alert-info"><b>Revised, pending review:</b> revision feedback submitted and awaiting the regional owner\'s second review; no action needed from HQ operations.</div>';
+      if (f.status === 'abolished') alertHtml = '<div class="alert alert-warn"><b>Cancelled:</b> the HQ initiator closed this request and the flow has ended; it can no longer be confirmed or published. The record is kept and searchable in request management.</div>';
+
+      /* Feedback / revision feedback block (above the basic information) */
+      let fbBody = feedbackListHtml(f);
+      if (inline === 't1fb-' + f.id) {
+        fbBody += '<div class="inline-box"><div class="ib-title">✎ Feedback</div>' +
+          '<div class="field" data-f="fb"><div class="label req">Revision Comments</div><textarea class="form-textarea" id="t1fbText" placeholder="Describe what needs to change; you may also upload attachments only"></textarea><div class="err"></div></div>' +
+          '<div class="field" style="margin-top:12px;"><div class="label">Feedback Attachments</div>' + uploadHtml('t1fbFiles', 'Upload screenshots or annotated files (optional, max 20MB each, up to 5)') + '</div>' +
+          '<div class="ib-actions"><button class="btn btn-default" onclick="setInline(null)">Cancel</button><button class="btn btn-primary" onclick="submitT1Feedback(\'' + f.id + '\')">Submit Feedback</button></div></div>';
+      }
+      if (inline === 't1fix-' + f.id) {
+        fbBody += '<div class="inline-box"><div class="ib-title">✎ Revision Feedback</div>' +
+          '<div class="field" data-f="fixurl"><div class="label req">Revised Link (URL)</div><input class="form-input" id="t1fixUrl" placeholder="https://"><div class="err"></div></div>' +
+          '<div class="field" style="margin-top:12px;"><div class="label">Revision Notes</div><textarea class="form-textarea" id="t1fixText" placeholder="Describe what was revised (optional)" style="min-height:64px;"></textarea></div>' +
+          '<div class="field" style="margin-top:12px;"><div class="label">Revised Attachments</div>' + uploadHtml('t1fixFiles', 'Upload the revised files (optional)') + '</div></div>';
+      }
+
+      /* Launch confirmation form */
+      let pubBody;
+      if (inline === 't1pub-' + f.id) {
+        pubBody = '<div class="inline-box"><div class="ib-title">✎ Publish</div><div class="form-grid two">' +
+          '<div class="field" data-f="pubdate"><div class="label req">Launch Date</div><input type="date" class="form-input" id="t1pubDate" value="2026-11-10"><div class="err"></div></div>' +
+          '<div class="field" data-f="publink"><div class="label req">Live URL</div><input class="form-input" id="t1pubLink" placeholder="https://live page URL"><div class="err"></div></div>' +
+          '<div class="field full"><div class="label">Launch Screenshots</div>' + uploadHtml('t1pubFiles', 'Upload launch screenshots (desktop + mobile, recommended)') + '</div></div>' +
+          '<div class="ib-actions"><button class="btn btn-default" onclick="setInline(null)">Cancel</button><button class="btn btn-primary" onclick="submitT1Publish(\'' + f.id + '\') ">Submit and Close</button></div></div>';
+      } else if (f.online) {
+        pubBody = '<div class="kv two">' + kvItem('Launch Date', f.online.date) + kvItem('Live URL', '<a href="' + esc(f.online.link) + '" target="_blank">' + esc(f.online.link) + '</a>') + kvItem('Launch Screenshots', f.online.shot ? '📄 ' + esc(f.online.shot) : 'Not uploaded', true) + '</div>';
+      } else if (f.status === 'abolished') {
+        pubBody = '<div class="small muted">This request was cancelled and the flow has ended; nothing to publish.</div>';
+      } else {
+        pubBody = '<div class="small muted">Not published yet. After regional confirmation, HQ operations clicks "Publish" and fills in the launch date, live URL and launch screenshots.</div>';
+      }
+
+      /* Feedback section: shown only when records exist or a feedback form is open */
+      const showFb = f.feedbacks.length > 0 || inline === 't1fb-' + f.id;
+
+      return crumb('Request Detail') +
+      '<div class="detail-head"><div><div class="detail-title">' + esc(f.name) + ' <span class="tag ' + meta.cls + '">' + meta.label + '</span></div>' +
+        '<div class="detail-meta"><span>Request No.: <b>' + f.id + '</b></span><span>Sending Countries: <b>' + esc(t1CodesText(f)) + ' / ' + esc(c.m) + '</b></span><span>Planned Launch: <b>' + f.launchStart + ' to ' + f.launchEnd + '</b></span><span>Review Deadline: <b>' + f.deadline + '</b></span></div></div>' +
+        '<div class="page-actions">' + acts.map(a => '<button class="btn ' + a.cls + '" onclick="' + a.fn + '">' + a.label + '</button>').join('') + '<button class="btn btn-default" onclick="go(\'workbench\')">Back</button></div></div>' +
+      alertHtml +
+      '<div class="detail-layout"><div class="detail-main">' +
+        (showFb ? sec('Feedback <span class="tag ' + (f.feedbacks.length ? 'tag-orange' : 'tag-gray') + '" style="margin-left:6px;">' + f.feedbacks.length + ' items</span>', fbBody) : '') +
+        sec('Basic Information', '<div class="kv">' +
+          kvItem('Request No.', f.id) + kvItem('Initiator', esc(f.initiator)) + kvItem('Current Status', '<span class="tag ' + meta.cls + '">' + meta.label + '</span>') +
+          kvItem('Request Name', esc(f.name)) + kvItem('Request Type', esc(f.types.join(', '))) + kvItem('Page Section', esc(f.sections.join(', '))) +
+          kvItem('Sending Countries', esc(t1CodesText(f))) + kvItem('Operations Contact', esc(c.m) + ' / ' + esc(c.e)) + kvItem('Site and Language Copy', t1SitesHtml(f)) +
+          kvItem('Planned Launch Window', f.launchStart + ' to ' + f.launchEnd) + kvItem('Regional Owner Review Deadline', f.deadline) +
+          kvItem('Extended Regional Review Deadline', f.extendDeadline || '—') + kvItem('Request Description', esc(f.desc), true) + '</div>') +
+        sec('Assets', '<div class="kv">' + kvItem('Attachments', filesHtml(f.attachments), true) + '</div>') +
+        sec('Launch Confirmation', pubBody) +
+        sec('Activity Log', '<div class="small" style="line-height:2;">' + f.logs.map(l => '<div><span class="muted">' + l.t + '</span> · ' + esc(l.a) + '</div>').join('') + '</div>') +
+      '</div>' +
+      '<aside class="detail-aside"><div class="sec" style="margin-bottom:0;"><div class="sec-head"><div class="st">Workflow Timeline</div></div><div class="sec-body">' + timelineHtml(f) + '</div></div></aside></div>';
+    }
+
+    /* ================= T1 actions ================= */
+    function confirmT1(id) {
+      const f = t1s.find(x => x.id === id);
+      if (!f) return;
+      const isOps = state.role === 'ops';
+      f.status = 'confirmed';
+      f.updatedAt = nowStr();
+      f.logs.push({ t: nowStr(), a: (isOps ? 'HQ operations confirmed the revision; status changed to Confirmed - Pending Launch' : 'Regional owner confirmed the assets are correct; status changed to Confirmed - Pending Launch') });
+      toast(isOps ? 'Revision confirmed; you can now publish' : 'Assets confirmed; the request has moved to HQ operations', 'success');
+      render();
+    }
+    function submitT1Feedback(id) {
+      const f = t1s.find(x => x.id === id);
+      const text = $('t1fbText').value.trim();
+      const files = [...$('t1fbFiles-list').children].map(el => ({ name: el.querySelector('span').textContent.split(' (')[0].replace('📄 ', ''), size: '' }));
+      if (!text && !files.length) { toast('Enter revision comments or attach a file', 'error'); return; }
+      const round = f.feedbacks.filter(x => x.type === 'Feedback').length + 1;
+      f.feedbacks.push({ round: round, role: 'Regional Owner · ' + countryByCode(f.c).m, type: 'Feedback', text: text || '(attachments only)', attachments: files, time: nowStr() });
+      f.status = 'modify';
+      f.updatedAt = nowStr();
+      f.logs.push({ t: nowStr(), a: 'Regional owner submitted feedback round ' + round + '; status changed to To Be Revised' });
+      ui.inline = null;
+      toast('Feedback submitted; HQ operations has been notified', 'success');
+      render();
+    }
+    function submitT1Fix(id) {
+      const f = t1s.find(x => x.id === id);
+      const url = $('t1fixUrl').value.trim();
+      if (!url) { markErr('fixurl', 'Paste the revised link'); return; }
+      const text = $('t1fixText').value.trim();
+      const files = [...$('t1fixFiles-list').children].map(el => ({ name: el.querySelector('span').textContent.split(' (')[0].replace('📄 ', ''), size: '' }));
+      const round = f.feedbacks.filter(x => x.type === 'Feedback').length;
+      f.feedbacks.push({ round: round || 1, role: 'HQ Operations · ' + (f.opsName || 'Liu Yang'), type: 'Revision Feedback', text: text || 'Revision completed and preview link updated', url: url, attachments: files, time: nowStr() });
+      f.status = 'second';
+      f.updatedAt = nowStr();
+      f.logs.push({ t: nowStr(), a: 'HQ operations submitted revision feedback; status changed to Revised - Pending Review' });
+      ui.inline = null;
+      toast('Revision feedback submitted; awaiting the regional second review', 'success');
+      render();
+    }
+    function submitT1Publish(id) {
+      const f = t1s.find(x => x.id === id);
+      const date = $('t1pubDate').value, link = $('t1pubLink').value.trim();
+      let bad = false;
+      if (!date) { markErr('pubdate', 'Select the launch date'); bad = true; }
+      if (!link) { markErr('publink', 'Enter the live URL'); bad = true; }
+      if (bad) return;
+      const shots = [...$('t1pubFiles-list').children].map(el => el.querySelector('span').textContent.split(' (')[0].replace('📄 ', ''));
+      f.online = { date: date, link: link, shot: shots[0] || '' };
+      f.status = 'online';
+      f.updatedAt = nowStr();
+      f.logs.push({ t: nowStr(), a: 'HQ operations submitted launch information; status changed to Live (kept in the workspace for 2 weeks)' });
+      ui.inline = null;
+      toast('Published; the T1 flow is closed', 'success');
+      render();
+    }
+    function openResend(id) {
+      const f = t1s.find(x => x.id === id);
+      const cs = t1Countries(f);
+      const p = cs[0];
+      openModal('Resend · Extended Review Deadline',
+        '<div class="alert alert-info">The form will be sent separately to <b>' + esc(cs.map(x => x.n).join(', ')) + ' / ' + esc(p.m) + '</b> (' + esc(p.e) + ').<br>After sending, the status changes to "Extended - Pending Review" and an extended regional review deadline is recorded.</div>' +
+        '<div class="field"><div class="label req">Extended Regional Review Deadline</div><input type="date" class="form-input" id="resendDate" value="' + f.deadline + '"></div>',
+        '<button class="btn btn-default" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="doResend(\'' + f.id + '\')">Send</button>');
+    }
+    function doResend(id) {
+      const f = t1s.find(x => x.id === id);
+      const d = $('resendDate').value;
+      if (!d) { toast('Select the extended review deadline', 'error'); return; }
+      const cs = t1Countries(f);
+      f.extendDeadline = d;
+      f.deadline = d;
+      f.status = 'extended';
+      f.updatedAt = nowStr();
+      f.logs.push({ t: nowStr(), a: 'HQ initiator resent the request, review deadline extended to ' + d });
+      closeModal();
+      ui.inline = null;
+      render();
+      openModal('Sent', '<div class="alert alert-info">Sent separately to the operations contact: <b>' + esc(cs[0].m) + '</b> (' + esc(cs[0].e) + '), covering ' + esc(cs.map(x => x.n).join(', ')) + '.<br>Current status: Extended - Pending Review.</div>',
+        '<button class="btn btn-primary" onclick="closeModal()">Got It</button>');
+    }
+    function closeT1(id) {
+      const f = t1s.find(x => x.id === id);
+      openModal('Close Request', '<div class="alert alert-warn">Close "' + esc(f.name) + '" (' + f.id + ')? The status will change to "Cancelled", the regional owner can no longer confirm it, and the record stays searchable in request management.</div>',
+        '<button class="btn btn-default" onclick="closeModal()">Cancel</button><button class="btn btn-danger" onclick="doCloseT1(\'' + id + '\')">Confirm Close</button>');
+    }
+    function doCloseT1(id) {
+      const f = t1s.find(x => x.id === id);
+      if (!f) { closeModal(); return; }
+      f.status = 'abolished';
+      f.updatedAt = nowStr();
+      f.logs.push({ t: nowStr(), a: 'HQ initiator closed the request; status changed to Cancelled' });
+      closeModal();
+      ui.inline = null;
+      toast('Request closed; status changed to Cancelled', 'info');
+      render();
+    }
+
+    /* ================= New T2 (full page, raised by the regional owner) ================= */
+    function managerRegion() {
+      const c = COUNTRIES.find(x => x.m === state.manager);
+      return c ? c.r : 'Asia';
+    }
+    /* Site selection: each site pairs with its "pages to update" links; one site can hold several page links */
+    let T2_SITE_OPTIONS = [];
+    function siteBlockHtml(idx) {
+      return '<div class="site-block"><div class="sb-head"><span class="sb-idx">Site ' + idx + '</span>' +
+        '<select class="form-select sb-site" onchange="onSiteBlockChange(this)"><option value="">Select a website URL</option>' +
+        T2_SITE_OPTIONS.map(u => '<option value="' + esc(u) + '">' + esc(u) + '</option>').join('') + '</select>' +
+        '<button class="btn btn-text btn-sm" onclick="removeSiteBlock(this)">Remove</button></div>' +
+        '<div class="sb-urls" style="display:none;"><div class="sb-url-label">Pages to update</div><div class="sb-url-rows">' + siteUrlRowHtml() + '</div>' +
+        '<button class="btn btn-default btn-sm" style="margin-top:8px;" onclick="addBlockUrl(this)">+ Add Page URL</button></div></div>';
+    }
+    function siteUrlRowHtml(val) {
+      return '<div class="url-row"><span class="url-idx">1.</span><input class="form-input sb-url" value="' + esc(val || '') + '" placeholder="https://page to update" onkeydown="sbUrlKeydown(event)"></div>';
+    }
+    /* Page links: Enter on the last row appends a row, Enter elsewhere moves focus down */
+    function sbUrlKeydown(e) {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      const rows = e.target.closest('.sb-url-rows');
+      const list = [...rows.children];
+      const row = e.target.closest('.url-row');
+      const i = list.indexOf(row);
+      if (i === list.length - 1) addBlockUrl(rows.closest('.sb-urls').querySelector('button'));
+      else list[i + 1].querySelector('input').focus();
+    }
+    function addSiteBlock() {
+      const wrap = $('t2SiteBlocks');
+      if (!wrap) return;
+      wrap.insertAdjacentHTML('beforeend', siteBlockHtml(wrap.querySelectorAll('.site-block').length + 1));
+      syncSiteBlocks();
+      const blk = wrap.lastElementChild;
+      blk.querySelector('.sb-site').focus();
+    }
+    function removeSiteBlock(btn) {
+      const wrap = $('t2SiteBlocks');
+      const blk = btn.closest('.site-block');
+      if (!wrap || !blk || wrap.querySelectorAll('.site-block').length <= 1) return;
+      blk.remove();
+      syncSiteBlocks();
+    }
+    function addBlockUrl(btn) {
+      const rows = btn.closest('.sb-urls').querySelector('.sb-url-rows');
+      rows.insertAdjacentHTML('beforeend', siteUrlRowHtml(''));
+      syncSiteBlocks();
+      rows.lastElementChild.querySelector('input').focus();
+    }
+    function onSiteBlockChange() { syncSiteBlocks(); }
+    function onT2TypeChange() { markErr('sites', ''); syncSiteBlocks(); }
+    /* Sync site and link numbering, and decide whether the "pages to update" links are shown based on the request type */
+    function syncSiteBlocks() {
+      const wrap = $('t2SiteBlocks');
+      if (!wrap) return;
+      const type = $('t2Type') ? $('t2Type').value : 'New';
+      [...wrap.querySelectorAll('.site-block')].forEach((b, i) => {
+        b.querySelector('.sb-idx').textContent = 'Site ' + (i + 1);
+        const chosen = !!b.querySelector('.sb-site').value;
+        const box = b.querySelector('.sb-urls');
+        const rows = box.querySelector('.sb-url-rows');
+        if (type === 'Refresh' && chosen) {
+          box.style.display = '';
+          if (!rows.querySelector('.sb-url')) rows.insertAdjacentHTML('beforeend', siteUrlRowHtml(''));
+        } else {
+          box.style.display = 'none';
+        }
+        [...rows.querySelectorAll('.url-row')].forEach((r, j) => { r.querySelector('.url-idx').textContent = (j + 1) + '.'; });
+      });
+    }
+    /* Collected on submit: each site is stored together with its URLs */
+    function t2SiteBlocks() {
+      const wrap = $('t2SiteBlocks');
+      if (!wrap) return [];
+      return [...wrap.querySelectorAll('.site-block')].map(b => ({
+        site: b.querySelector('.sb-site').value.trim(),
+        urls: [...b.querySelectorAll('.sb-url')].map(i => i.value.trim()).filter(Boolean)
+      })).filter(x => x.site);
+    }
+    function renderT2New() {
+      const region = managerRegion();
+      const t2No = 'T2-20261110-' + String(state.t2Seq).padStart(3, '0');
+      const regionCountries = COUNTRIES.filter(c => c.r === region);
+      T2_SITE_OPTIONS = [];
+      regionCountries.forEach(c => { if (c.s.length && !T2_SITE_OPTIONS.includes(c.s[0].u)) T2_SITE_OPTIONS.push(c.s[0].u); });
+      return crumb('Request Form') +
+      formHead('New T2 Request', 'T2 is raised by the region and appears in the local task workspace after submission; the HQ owner sees all T2 requests', 'submitT2()', 'workbench') +
+      '<div class="page full"><div class="page" style="padding:0;">' +
+        '<div class="form-section"><div class="section-title">Request Basics<span class="sub">Fields follow the merged T2/T3 field list, revision 1106</span></div>' +
+          '<div class="form-grid">' +
+            field('Request No.', '<div class="readonly-val">' + t2No + ' (generated on submit)</div>', { hint: 'Prefixed T2-YYYYMMDD-XXX; request type drives the reporting split' }) +
+            field('Regional Owner', '<div class="readonly-val">' + esc(state.manager) + '</div>') +
+            field('Originating Region', '<div class="readonly-val">' + region + ' (written from the initiator\'s group)</div>') +
+            field('Request Name', '<input class="form-input" id="t2Name" maxlength="40" placeholder="Enter the request name (max 30 characters)">', { req: true, f: 'name' }) +
+            field('Page Section', '<select class="form-select" id="t2Section">' + T2_SECTIONS.map(t => '<option>' + t + '</option>').join('') + '</select>', { req: true, hint: 'Campaign landing page / topic page / holiday page count as T2; all others as T3' }) +
+            field('Request Type', '<select class="form-select" id="t2Type" onchange="onT2TypeChange()">' + T2_TYPES.map(t => '<option>' + t + '</option>').join('') + '</select>', { req: true, hint: 'New builds a new page and needs no page links; Refresh maintains an existing page and requires the pages to update per site' }) +
+            field('Planned Update Date', '<input type="date" class="form-input" id="t2Expect" value="2026-11-28">', { req: true, f: 'expect', hint: 'At least 3 and no more than 15 working days from the submission date' }) +
+            field('Planned Offline Date', '<div style="display:flex;gap:12px;align-items:center;"><input type="date" class="form-input" id="t2Offline" value="2026-12-05" style="max-width:180px;"><label class="check-inline"><input type="checkbox" id="t2Longterm" onchange="onLongtermChange(this)"> Long-term</label></div>', { f: 'offline', hint: 'Pick a date, or check "Long-term" to keep the page online' }) +
+            field('Site Selection', '<div id="t2SiteBlocks">' + siteBlockHtml(1) + '</div>' +
+              '<button class="btn btn-default btn-sm" style="margin-top:10px;" onclick="addSiteBlock()">+ Add Site</button>',
+              { req: true, full: true, f: 'sites', hint: 'One site can map to several pages to update; click "+ Add Site" for other sites and fill in the links for each site separately' }) +
+            field('Request Description', '<textarea class="form-textarea" id="t2Desc" placeholder="Describe what changes from the current state to the new state"></textarea>', { req: true, full: true, f: 'desc' }) +
+            field('Design Assets / Localized Content Assets', uploadHtml('t2Files', 'Click to upload PSD / AI / PNG / JPG / copy / video'), { req: true, full: true, f: 'files', hint: 'Campaign hero 3840×2160; banners uploaded at 2× size' }) +
+          '</div></div>' +
+        '<div class="form-section" style="display:flex;justify-content:flex-end;gap:10px;">' +
+          '<button class="btn btn-default" onclick="go(\'workbench\')">Cancel</button><button class="btn btn-primary" onclick="submitT2()">Submit</button></div>' +
+      '</div></div>';
+    }
+
+    /* The legacy target URL list has been replaced by the paired site + page links structure */
+
+    function onLongtermChange(cb) {
+      const el = $('t2Offline');
+      if (!el) return;
+      el.disabled = cb.checked;
+      el.style.background = cb.checked ? '#f5f6f8' : '#fff';
+      el.style.color = cb.checked ? '#b6bcc4' : '';
+    }
+
+    function submitT2() {
+      clearErrs();
+      let bad = false;
+      const name = $('t2Name').value.trim();
+      if (!name) { markErr('name', 'Enter the request name'); bad = true; }
+      else if (name.length > 30) { markErr('name', 'The request name must be 30 characters or fewer'); bad = true; }
+      const type = $('t2Type').value;
+      const pages = t2SiteBlocks();
+      if (!pages.length) { markErr('sites', 'Select at least 1 site'); bad = true; }
+      else if (type === 'Refresh' && pages.some(p => !p.urls.length)) { markErr('sites', 'For a refresh request, add the pages to update for every site'); bad = true; }
+      if (!$('t2Desc').value.trim()) { markErr('desc', 'Describe the request'); bad = true; }
+      if (!$('t2Expect').value) { markErr('expect', 'Select the planned update date'); bad = true; }
+      const longterm = $('t2Longterm').checked;
+      if (!longterm && !$('t2Offline').value) { markErr('offline', 'Select a planned offline date or check Long-term'); bad = true; }
+      if (!fileCount('t2Files-list')) { markErr('files', 'Upload the design / localized content assets'); bad = true; }
+      if (bad) { toast('Complete the required fields', 'error'); return; }
+      state.t2Seq += 1;
+      const c = COUNTRIES.find(x => x.m === state.manager) || COUNTRIES[0];
+      const f = mkT2({
+        id: 'T2-20261110-' + String(state.t2Seq).padStart(3, '0'),
+        name: name, type: type, section: $('t2Section').value, c: c.c,
+        expectDate: $('t2Expect').value,
+        offline: { date: longterm ? '' : $('t2Offline').value, longterm: longterm },
+        sites: pages.map(p => p.site), pages: pages.map(p => ({ site: p.site, urls: p.urls })),
+        urls: pages.flatMap(p => p.urls).join('\n'), desc: $('t2Desc').value.trim(),
+        manager: state.manager, opsName: 'Liu Yang', createdAt: nowStr(), updatedAt: nowStr(), status: 'wait',
+        logs: [{ t: nowStr(), a: 'Regional owner created and submitted the T2 request; status: Pending Ops Review' }]
+      });
+      t2s.unshift(f);
+      ui.wbT2 = '';
+      go('workbench');
+      toast('T2 request submitted; find it in the local task workspace', 'success');
+    }
+
+    /* ================= T2 detail ================= */
+    /* Sites and their pages to update are shown as pairs: each site with its page links underneath */
+    function t2PagesHtml(f) {
+      const list = (f.pages && f.pages.length)
+        ? f.pages
+        : (f.sites || []).map(s => ({ site: s, urls: (f.urls || '').split('\n').filter(Boolean) }));
+      if (!list.length) return '—';
+      return list.map(p => '<div style="margin-bottom:6px;">' + esc(p.site || '—') +
+        (p.urls && p.urls.length ? p.urls.map(u => '<div class="muted small">↳ ' + esc(u) + '</div>').join('') : '') + '</div>').join('');
+    }
+    function renderT2Detail() {
+      const f = t2s.find(x => x.id === state.detailId);
+      if (!f) return crumb('Request Detail') + '<div class="page"><div class="empty">Request not found</div></div>';
+      const c = countryByCode(f.c);
+      const meta = T2_STATUS[f.status];
+      const acts = t2Actions(f);
+      const inline = ui.inline;
+
+      let alertHtml = '';
+      if (f.status === 'wait' && state.role === 'ops') alertHtml = '<div class="alert alert-info"><b>Pending ops review:</b> the region has submitted the request. Click "Confirm and Add Preview" to add preview links and attachments, then submit for review; if materials are missing, click "Feedback" to tell the region what to supply.</div>';
+      if (f.status === 'supplement' && state.role === 'regional') alertHtml = '<div class="alert alert-warn"><b>Materials required:</b> HQ operations listed the missing materials. Supply them and resubmit; the flow returns to ops review.</div>';
+      if (f.status === 'review' && state.role === 'regional') alertHtml = '<div class="alert alert-info"><b>Pending regional review:</b> check the previews, then choose "Confirm" or "Feedback".</div>';
+      if (f.status === 'modify' && state.role === 'ops') alertHtml = '<div class="alert alert-warn"><b>Pending ops revision:</b> the region submitted comments. Click "Revision Feedback", paste the revised link and resubmit for review.</div>';
+      if (f.status === 'confirmed' && state.role === 'ops') alertHtml = '<div class="alert alert-info"><b>Pending launch:</b> the region has confirmed. Fill in the launch date and URL in "Launch Confirmation" above, then publish.</div>';
+      if (f.status === 'rejected' && state.role === 'ops') alertHtml = '<div class="alert alert-warn"><b>Rejected:</b> the request was rejected and is waiting for the regional owner to revise and resubmit.</div>';
+      if (f.status === 'rejected' && state.role === 'regional') alertHtml = '<div class="alert alert-warn"><b>Rejected:</b> HQ operations rejected this request. Read the reason under "Feedback" below, then click "Revise and Resubmit".</div>';
+
+      const isOpsRole = state.role === 'ops';
+      const fbRound = f.feedbacks.filter(x => x.type === 'Feedback').length;
+      let fbBody = '';
+      /* Feedback / revision / material forms all live in the "Feedback" section, above the list */
+      if (inline === 't2fb-' + f.id) {
+        fbBody += '<div class="inline-box"><div class="ib-title">✎ ' + (isOpsRole ? 'Materials the Region Must Supply' : 'Feedback ' + (fbRound + 1)) + '</div>' +
+          '<div class="field"><div class="label req">' + (isOpsRole ? 'Materials the Region Must Supply' : 'Feedback') + '</div><textarea class="form-textarea" id="t2fbText" placeholder="' + (isOpsRole ? 'List the materials the region must supply before launch' : 'Describe what needs to change') + '"></textarea></div>' +
+          '<div class="field" style="margin-top:12px;"><div class="label">Attachments</div>' + uploadHtml('t2fbFiles', 'Upload screenshots or annotated files (optional)') + '</div>' +
+          '<div class="ib-actions"><button class="btn btn-default" onclick="setInline(null)">Cancel</button><button class="btn btn-primary" onclick="submitT2Feedback(\'' + f.id + '\')">' + (isOpsRole ? 'Submit Comments' : 'Submit Feedback') + '</button></div></div>';
+      }
+      if (inline === 't2fix-' + f.id) {
+        fbBody += '<div class="inline-box"><div class="ib-title">✎ Revision Feedback ' + (fbRound || 1) + '</div>' +
+          '<div class="field" data-f="t2fixurl"><div class="label req">Updated Content / Revised Link</div><input class="form-input" id="t2fixUrl" placeholder="https://revised preview link"><div class="err"></div></div>' +
+          '<div class="field" style="margin-top:12px;"><div class="label">Notes</div><textarea class="form-textarea" id="t2fixText" placeholder="Optional" style="min-height:64px;"></textarea></div>' +
+          '<div class="ib-actions"><button class="btn btn-default" onclick="setInline(null)">Cancel</button><button class="btn btn-primary" onclick="submitT2Fix(\'' + f.id + '\')">Submit for Review</button></div></div>';
+      }
+      if (inline === 't2reject-' + f.id) {
+        fbBody += '<div class="inline-box"><div class="ib-title">✎ Reject Request</div>' +
+          '<div class="field" data-f="t2rejtext"><div class="label req">Rejection Reason</div><textarea class="form-textarea" id="t2rejText" placeholder="State the reason and the required changes so the regional owner can revise and resubmit"></textarea><div class="err"></div></div>' +
+          '<div class="ib-actions"><button class="btn btn-default" onclick="setInline(null)">Cancel</button><button class="btn btn-primary" onclick="submitT2Reject(\'' + f.id + '\')">Confirm Rejection</button></div></div>';
+      }
+      if (inline === 't2sup-' + f.id) {
+        fbBody += '<div class="inline-box"><div class="ib-title">✎ Add Materials</div>' +
+          '<div class="field"><div class="label req">Notes</div><textarea class="form-textarea" id="t2supText" placeholder="Describe the materials supplied and what was updated"></textarea></div>' +
+          '<div class="field" style="margin-top:12px;"><div class="label req">Attachments</div>' + uploadHtml('t2supFiles', 'Upload the required design assets / copy / preview screenshots') + '</div></div>';
+      }
+      fbBody += f.feedbacks.length ? feedbackListHtml(f) : '';
+
+      let previewBody = '';
+      if (f.previews.length) {
+        previewBody += '<div class="file-list">' + f.previews.map((p, i) => '<div class="file-item"><span>Link ' + (i + 1) + ': <a href="' + esc(p.url) + '" target="_blank">' + esc(p.url) + '</a></span><span class="muted small">' + p.time + '</span></div>').join('') + '</div>';
+      } else {
+        previewBody = '<div class="small muted">No preview provided yet</div>';
+      }
+      if (f.reviewFiles && f.reviewFiles.length) {
+        previewBody += '<div class="file-list" style="margin-top:10px;">' + f.reviewFiles.map(x => '<div class="file-item"><span>📄 ' + esc(x.name) + '</span><span class="muted small">' + esc(x.time) + '</span></div>').join('') + '</div>';
+      }
+
+      /* Launch confirmation: shows what was filled in at the launch step */
+      let pubBody = '';
+      if (f.online) {
+        pubBody = '<div class="kv two">' + kvItem('Launch Date', f.online.date || '—') + kvItem('Live URL', f.online.link ? '<a href="' + esc(f.online.link) + '" target="_blank">' + esc(f.online.link) + '</a>' : '—') + kvItem('Launch Screenshots', f.online.shot ? '📄 ' + esc(f.online.shot) : 'Not uploaded', true) + '</div>';
+      } else {
+        pubBody = '<div class="small muted">No launch information recorded yet.</div>';
+      }
+
+      /* Stage-triggered forms render at the top of the page (first row); a pending-launch request shows the publish form on open */
+      let inlineSec = '';
+      const pubHidden = inline === 't2pubclosed-' + f.id;
+      if (inline === 't2pub-' + f.id || (f.status === 'confirmed' && !pubHidden)) {
+        inlineSec = sec('Launch Confirmation', '<div class="inline-box"><div class="ib-title">✎ Publish</div><div class="form-grid two">' +
+          '<div class="field" data-f="t2pubdate"><div class="label req">Launch Date</div><input type="date" class="form-input" id="t2pubDate" value="2026-11-10"><div class="err"></div></div>' +
+          '<div class="field" data-f="t2publink"><div class="label req">Live URL</div><input class="form-input" id="t2pubLink" placeholder="https://live URL"><div class="err"></div></div>' +
+          '<div class="field full"><div class="label">Launch Screenshots</div>' + uploadHtml('t2pubFiles', 'Upload launch screenshots (desktop + mobile)') + '</div></div>' +
+          '<div class="ib-actions"><button class="btn btn-default" onclick="setInline(\'t2pubclosed-' + f.id + '\')">Cancel</button><button class="btn btn-primary" onclick="submitT2Publish(\'' + f.id + '\')">Publish</button></div></div>');
+      } else if (inline === 't2pv-' + f.id) {
+        inlineSec = sec('Preview · Entry', '<div class="inline-box"><div class="ib-title">✎ Preview</div><div id="t2pvRows">' +
+          '<input class="form-input pv-input" placeholder="https://preview link 1"></div>' +
+          '<button class="btn btn-default btn-sm" style="margin-top:10px;" onclick="addPreviewInput()">+ Add Preview Link</button>' +
+          '<div class="field" style="margin-top:12px;"><div class="label">Preview Attachments</div>' + uploadHtml('t2pvFiles', 'Upload preview screenshots (optional)') + '</div>' +
+          '<div class="ib-actions"><button class="btn btn-default" onclick="setInline(null)">Cancel</button><button class="btn btn-primary" onclick="submitT2Preview(\'' + f.id + '\')">Submit for Review</button></div></div>');
+      }
+
+      /* Feedback section: only when records exist; launch confirmation (result): only once live */
+      const showFb = f.feedbacks.length > 0 || inline === 't2fix-' + f.id || inline === 't2fb-' + f.id || inline === 't2sup-' + f.id || inline === 't2reject-' + f.id;
+      const showPub = f.status === 'online' || !!f.online;
+      const showPreview = f.previews.length > 0 || !!(f.reviewFiles && f.reviewFiles.length);
+
+      return crumb('Request Detail') +
+      '<div class="detail-head"><div><div class="detail-title">' + esc(f.name) + ' <span class="tag ' + meta.cls + '">' + meta.label + '</span></div>' +
+        '<div class="detail-meta"><span>Request No.: <b>' + f.id + '</b></span><span>Originating Region: <b>' + c.r + ' / ' + c.n + '</b></span><span>Regional Owner: <b>' + esc(f.manager) + '</b></span><span>HQ Operations: <b>' + esc(f.opsName) + '</b></span><span>Planned Update: <b>' + f.expectDate + '</b></span></div></div>' +
+        '<div class="page-actions">' + acts.map(a => '<button class="btn ' + a.cls + '" onclick="' + a.fn + '">' + a.label + '</button>').join('') + '<button class="btn btn-default" onclick="go(\'workbench\')">Back</button></div></div>' +
+      alertHtml +
+      '<div class="detail-layout"><div class="detail-main">' +
+        inlineSec +
+        (showPub ? sec('Launch Confirmation', pubBody) : '') +
+        (showFb ? sec('Feedback' + (f.feedbacks.length ? ' <span class="tag tag-orange" style="margin-left:6px;">' + f.feedbacks.length + ' items</span>' : ''), fbBody) : '') +
+        (showPreview ? sec('Previews', previewBody) : '') +
+        sec('Basic Information', '<div class="kv">' +
+          kvItem('Request No.', f.id) + kvItem('Request Name', esc(f.name)) + kvItem('Current Status', '<span class="tag ' + meta.cls + '">' + meta.label + '</span>') +
+          kvItem('Request Type', esc(f.type)) + kvItem('Page Section', esc(f.section)) +
+          kvItem('Originating Region', c.r) + kvItem('Regional Owner', esc(f.manager) + ' / ' + esc(c.e)) + kvItem('HQ Operations', esc(f.opsName)) +
+          kvItem('Planned Update Date', f.expectDate) + kvItem('Planned Offline Date', f.offline ? (f.offline.longterm ? 'Long-term' : (f.offline.date || '—')) : '—') +
+          kvItem('Sites and Pages to Update', t2PagesHtml(f), true) +
+          kvItem('Request Description', esc(f.desc), true) +
+          kvItem('Design Assets / Localized Content Assets', filesHtml(f.attachments), true) + '</div>') +
+        sec('Activity Log', '<div class="small" style="line-height:2;">' + f.logs.map(l => '<div><span class="muted">' + l.t + '</span> · ' + esc(l.a) + '</div>').join('') + '</div>') +
+      '</div>' +
+      '<aside class="detail-aside"><div class="sec" style="margin-bottom:0;"><div class="sec-head"><div class="st">Workflow Timeline</div></div><div class="sec-body">' + timelineHtml(f) + '</div></div></aside></div>';
+    }
+
+    /* ================= T2 actions ================= */
+    function addPreviewInput() {
+      const wrap = $('t2pvRows');
+      const n = wrap.querySelectorAll('.pv-input').length + 1;
+      const inp = document.createElement('input');
+      inp.className = 'form-input pv-input';
+      inp.style.marginTop = '8px';
+      inp.placeholder = 'https://preview link ' + n;
+      wrap.appendChild(inp);
+    }
+    function submitT2Preview(id) {
+      const f = t2s.find(x => x.id === id);
+      const urls = [...document.querySelectorAll('.pv-input')].map(i => i.value.trim()).filter(Boolean);
+      if (!urls.length) { toast('Add at least 1 preview link', 'error'); return; }
+      urls.forEach(u => f.previews.push({ url: u, time: nowStr() }));
+      const files = [...$('t2pvFiles-list').children].map(el => ({ name: el.querySelector('span').textContent.split(' (')[0].replace('📄 ', ''), time: nowStr() }));
+      if (files.length) f.reviewFiles = (f.reviewFiles || []).concat(files);
+      f.status = 'review';
+      f.updatedAt = nowStr();
+      f.logs.push({ t: nowStr(), a: 'HQ operations submitted ' + urls.length + ' preview link(s); status changed to Pending Regional Review' });
+      ui.inline = null;
+      toast('Submitted for review; awaiting the regional owner\'s confirmation', 'success');
+      render();
+    }
+    function confirmT2(id) {
+      const f = t2s.find(x => x.id === id);
+      f.status = 'confirmed';
+      f.updatedAt = nowStr();
+      f.logs.push({ t: nowStr(), a: 'Regional owner confirmed; status changed to Pending Launch' });
+      toast('Confirmed; awaiting HQ operations to publish', 'success');
+      render();
+    }
+    function submitT2Feedback(id) {
+      const f = t2s.find(x => x.id === id);
+      const isOps = state.role === 'ops';
+      const text = $('t2fbText').value.trim();
+      const files = [...$('t2fbFiles-list').children].map(el => ({ name: el.querySelector('span').textContent.split(' (')[0].replace('📄 ', ''), size: '' }));
+      if (!text && !files.length) { toast('Enter the ' + (isOps ? 'material request' : 'feedback') + ' or attach a file', 'error'); return; }
+      const round = isOps ? f.feedbacks.length + 1 : f.feedbacks.filter(x => x.type === 'Feedback').length + 1;
+      f.feedbacks.push({ round: round, role: isOps ? ('HQ Operations · ' + f.opsName) : ('Regional Owner · ' + f.manager), type: isOps ? 'Material Request' : 'Feedback', text: text || '(attachments only)', attachments: files, time: nowStr() });
+      f.status = isOps ? 'supplement' : 'modify';
+      f.updatedAt = nowStr();
+      f.logs.push({ t: nowStr(), a: isOps ? 'HQ operations requested additional materials; status changed to Materials Required' : 'Regional owner submitted feedback; status changed to Pending Ops Revision' });
+      ui.inline = null;
+      toast(isOps ? 'The region has been asked to supply materials; status: Materials Required' : 'Feedback submitted; status: Pending Ops Revision', 'success');
+      render();
+    }
+    function submitT2Supplement(id) {
+      const f = t2s.find(x => x.id === id);
+      const text = $('t2supText').value.trim();
+      const files = [...$('t2supFiles-list').children].map(el => ({ name: el.querySelector('span').textContent.split(' (')[0].replace('📄 ', ''), size: '' }));
+      if (!text && !files.length) { toast('Enter notes or attach a file', 'error'); return; }
+      f.feedbacks.push({ round: f.feedbacks.length + 1, role: 'Regional Owner · ' + f.manager, type: 'Additional Materials', text: text || '(attachments only)', attachments: files, time: nowStr() });
+      if (files.length) f.attachments = (f.attachments || []).concat(files);
+      f.status = 'wait';
+      f.updatedAt = nowStr();
+      f.logs.push({ t: nowStr(), a: 'Regional owner supplied the additional materials; status changed to Pending Ops Review' });
+      ui.inline = null;
+      toast('Materials submitted; awaiting HQ operations review', 'success');
+      render();
+    }
+    function submitT2Reject(id) {
+      const f = t2s.find(x => x.id === id);
+      const text = $('t2rejText').value.trim();
+      if (!text) { markErr('t2rejtext', 'Enter the rejection reason'); return; }
+      const round = f.feedbacks.filter(x => x.type === 'Feedback').length || 1;
+      f.feedbacks.push({ round: round, role: 'HQ Operations · ' + f.opsName, type: 'Rejection', text: text, attachments: [], time: nowStr() });
+      f.status = 'rejected';
+      f.updatedAt = nowStr();
+      f.logs.push({ t: nowStr(), a: 'HQ operations rejected the request; status changed to Rejected' });
+      ui.inline = null;
+      toast('Request rejected; the regional owner can revise and resubmit', 'success');
+      render();
+    }
+    function resubmitT2(id) {
+      const f = t2s.find(x => x.id === id);
+      f.status = 'wait';
+      f.updatedAt = nowStr();
+      f.logs.push({ t: nowStr(), a: 'Regional owner revised per the rejection reason and resubmitted; status changed to Pending Ops Review' });
+      toast('Resubmitted; awaiting HQ operations review', 'success');
+      render();
+    }
+    function submitT2Fix(id) {
+      const f = t2s.find(x => x.id === id);
+      const url = $('t2fixUrl').value.trim();
+      if (!url) { markErr('t2fixurl', 'Paste the revised link'); return; }
+      const text = $('t2fixText').value.trim();
+      const round = f.feedbacks.filter(x => x.type === 'Feedback').length || 1;
+      f.feedbacks.push({ round: round, role: 'HQ Operations · ' + f.opsName, type: 'Revision Feedback', text: text || 'Revised per the comments and updated the preview', url: url, attachments: [], time: nowStr() });
+      f.previews.push({ url: url, time: nowStr() });
+      f.status = 'review';
+      f.updatedAt = nowStr();
+      f.logs.push({ t: nowStr(), a: 'HQ operations submitted revision feedback; status changed to Pending Regional Review' });
+      ui.inline = null;
+      toast('Revision feedback submitted; awaiting regional re-review', 'success');
+      render();
+    }
+    function submitT2Publish(id) {
+      const f = t2s.find(x => x.id === id);
+      const date = $('t2pubDate').value, link = $('t2pubLink').value.trim();
+      let bad = false;
+      if (!date) { markErr('t2pubdate', 'Select the launch date'); bad = true; }
+      if (!link) { markErr('t2publink', 'Enter the live URL'); bad = true; }
+      if (bad) return;
+      const shots = [...$('t2pubFiles-list').children].map(el => el.querySelector('span').textContent.split(' (')[0].replace('📄 ', ''));
+      f.online = { date: date, link: link, shot: shots[0] || '' };
+      f.status = 'online';
+      f.updatedAt = nowStr();
+      f.logs.push({ t: nowStr(), a: 'HQ operations published the page; status changed to Live (kept in the workspace for 2 weeks)' });
+      ui.inline = null;
+      toast('T2 published; the flow is closed', 'success');
+      render();
+    }
+
+    /* ================= Init ================= */
+    render();
+
+  </script>
+</body>
+</html>
