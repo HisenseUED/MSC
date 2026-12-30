@@ -1,4 +1,4 @@
-# pangea-msc-vue
+# msc
 
 海信 MSC 产品线 B 端 / 中后台界面生成 skill（Vue 3 + Arco Design Vue + Pangea 主题），面向产品经理快速产出高保真 HTML demo。
 
@@ -9,7 +9,7 @@
 
 ## 安装
 
-把本仓库（https://github.com/HisenseUED/MSC）克隆到 `<工作区>/.kiro/skills/pangea-msc-vue/`（目录名需为 `pangea-msc-vue`），仓库目录即 skill 目录，在这里直接修改和提交。
+把本仓库（https://github.com/HisenseUED/MSC）克隆到 `<工作区>/.kiro/skills/msc/`（目录名需为 `msc`），仓库目录即 skill 目录，在这里直接修改和提交。
 
 ## 版本管理
 

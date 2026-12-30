@@ -34,7 +34,7 @@ Vue 3 + Vite + TypeScript + Vue Router + `@arco-design/web-vue` + Pangea 主题�
 skill 包里已经带了 `templates/project-starter/`，直接复制即可：
 
 ```bash
-cp -R <skill 目录>/skills/pangea-msc-vue/templates/project-starter my-pangea-app
+cp -R <skill 目录>/skills/msc/templates/project-starter my-pangea-app
 cd my-pangea-app
 npm install
 npm run dev          # 本地预览

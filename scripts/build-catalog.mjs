@@ -8,7 +8,7 @@
  * 消费方：① AI「页面生成决策树」选型；② 官网 showcase 目录（经同步脚本快照）。
  * 无第三方依赖：内置一个针对本项目 meta 子集（内联数组/内联对象/标量）的解析器。
  *
- * 运行：node scripts/build-catalog.mjs   （在 skills/pangea-msc-vue/ 下）
+ * 运行：node scripts/build-catalog.mjs   （在 skills/msc/ 下）
  */
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';

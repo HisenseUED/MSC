@@ -94,7 +94,7 @@ meta:
 
 ## 生成产物：`references/_generated/catalog.json`
 
-- **生成器**：`scripts/build-catalog.mjs`（已实现，零依赖）——扫描 `references/patterns/*.md`、`references/component-selection/*.md`、`references/components-shared/*.md`、`references/components-business/**/*.md` 的 frontmatter `meta`，按 `kind` 归组输出。运行：在 `skills/pangea-msc-vue/` 下 `node scripts/build-catalog.mjs`。
+- **生成器**：`scripts/build-catalog.mjs`（已实现，零依赖）——扫描 `references/patterns/*.md`、`references/component-selection/*.md`、`references/components-shared/*.md`、`references/components-business/**/*.md` 的 frontmatter `meta`，按 `kind` 归组输出。运行：在 `skills/msc/` 下 `node scripts/build-catalog.mjs`。
 - **消费方**：① AI「页面生成决策树」快速选型；② 官网组件/模板目录（通过同步脚本快照到 website，见 `docs/plan-gates-metadata-website.md`）。
 - **形态**（约定）：
 

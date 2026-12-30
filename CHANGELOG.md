@@ -1,4 +1,4 @@
-# pangea-msc-vue · CHANGELOG
+# msc · CHANGELOG
 ## v1.4.1 · 2026-12-29
 ### 修复
 - 脚手架仪表板与样机管理中心模板的 KPI 图标芯片圆角由写死 `10px` 改为 `calc(var(--border-radius-large) + 2px)`（同为 10px），脚手架 `npm run gate` 恢复通过；`msc-kpi-cards.md`、`msc-ai-scene.md` 示例同步。

@@ -1,4 +1,4 @@
-# MSC 移动端 H5 指南（并入 pangea-msc-vue）
+# MSC 移动端 H5 指南（并入 msc）
 
 > 本文件由原 `pangea-msc-mobile` skill 合并而来，**不是独立 skill**，入口是上级目录的 `SKILL.md`。**目前移动端只用于结算中心**；其他中心选手机端时，说明暂不支持，不要硬套。
 

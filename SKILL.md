@@ -1,5 +1,5 @@
 ---
-name: pangea-msc-vue
+name: msc
 description: "⚠️ 硬约束（最高优先级）：任何「生成 / 新建系统、模块、页面」的需求，**必须先输出「界面架构需求文档」并经用户明确确认，确认后的下一轮才写代码；禁止同一轮里既出需求文档又动工程**（脚手架初始化、复制模板、`npm install`、写 `.vue`/路由/菜单都算）。本 skill 是海信集团 Pangea 设计体系的 Vue 3 前端参考（MSC 定制版，在标准 Pangea 基础上叠加了一套定制 UI 样式），自包含、不依赖其它 skill，面向海信集团 B 端 / 中后台产品（管理后台、业务系统、数据平台、看板/仪表盘等），基于 `@arco-design/web-vue` + 定制主题包 `@arco-themes/vue-pangea-3-linear`。当用户要求构建海信 B 端/中后台的 Vue 页面、管理后台、业务系统界面、看板/仪表盘、列表页/表单页/分步表单页/详情页/审批详情页，或使用 Pangea 主题/公司组件库编写前端代码，或需要把生成的 Vue 工程部署 / 嵌入到飞书 aily、妙搭 Miaoda、Coze 等平台（嵌入式单文件构建），或提到 Pangea、Pangea 3 Linear、`@arco-themes/vue-pangea-3-linear`、`@arco-design/web-vue`、`a-button`、`a-table`、`a-form`、`a-modal`、`a-select`、`Message`、任意 Arco Vue 组件名、VChart 图表，或涉及本定制版的样式点——弹窗四角 8px、KPI/指标卡图标芯片与分组排版、筛选区 24 栅格与单行展开收起、侧栏折叠按钮样式、AI 生成按钮/入口卡青绿→蓝渐变、AI 紫序号徽标、AI 加载动画、命中/未命中/降级状态胶囊 tag、右滑抽屉容器覆盖（header48/body20/footer64·非 scoped·去滚动条·防横向溢出）、整页外壳变体（灰底 header+菜单/白底 tab/选中 primary-6）时使用。**面向产品经理时先做「开场提问」：问清做的是哪个中心（订单中心 / 结算中心 / 样机管理中心 / 素材中心 / 其他），该中心有已完成的 demo 模板时询问是否参考，默认交付单个 HTML 文件。****结算中心的手机端（H5）需求也由本 skill 覆盖，见 mobile/GUIDE.md。**覆盖需求规格化、页面模板与选型决策、主题包接入、Pangea 设计 token（品牌青绿主色 #00AAA6、语义色、字号、间距、圆角、对话框宽度档位）、MSC 定制样式、暗黑模式、响应式布局、图表（VChart）与质量门禁。"
 ---
 
@@ -35,7 +35,7 @@ description: "⚠️ 硬约束（最高优先级）：任何「生成 / 新建�
 
 **素材中心特例（PM 说「做素材中心」时）**
 素材中心的现状已是完整可运行的 demo，先让 PM 看到再谈改动，所以这一步**不套两阶段门、不问 A/B/C**：
-1. 在工作区根目录执行 `bash .kiro/skills/pangea-msc-vue/centers/material-center/preview.sh`（已存在 `msc-material-center-demo/` 则复用，不覆盖；首次会 `npm install`）。
+1. 在工作区根目录执行 `bash .kiro/skills/msc/centers/material-center/preview.sh`（已存在 `msc-material-center-demo/` 则复用，不覆盖；首次会 `npm install`）。
 2. 把脚本输出的预览链接发给 PM，并按 [centers/material-center/README.md](centers/material-center/README.md) 的页面清单列出当前所有页面和入口（工作台、需求管理、数据看板、新建需求 - 全球派发 / 区域提交、两类需求详情），说明未做的菜单进「保持原样」占位页。
 3. 然后问 PM：想改哪里？PM 提出修改后，**从这一步起恢复两阶段门**：先出需求文档并等确认，再改代码；改动直接在 `msc-material-center-demo/` 里做。
 4. 只做展示时不改任何文件，之后要看参考资料读 `templates/global-website-workbench/reference/`（海外官网原型 HTML、联系人汇总 Excel）。
